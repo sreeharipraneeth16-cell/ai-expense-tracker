@@ -239,6 +239,11 @@
     .nutri-box{background:var(--ivory);border-radius:16px;padding:16px 10px;text-align:center}
     .nutri-box b{display:block;font-size:1.3rem;color:var(--forest)} .nutri-box span{font-size:.8rem;color:var(--muted);font-weight:600}
     .disclaimer{font-size:.82rem;color:var(--muted);margin-top:12px;font-style:italic}
+    /* Cook's tip card + tip line on recipe cards */
+    .tip-card{background:linear-gradient(135deg,#FFF7EA,#F7EAD7);border:1px solid #EBD6B8}
+    .tip-card p{line-height:1.6;margin:0;color:var(--ink);font-size:.97rem}
+    .tip-ico{font-size:1.3rem;margin-right:8px}
+    .card-tip{background:var(--ivory);border-left:4px solid var(--terra);border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:.88rem;color:var(--forest);line-height:1.5}
     .sub-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F5EBDC}
     .sub-row:last-child{border-bottom:none}
     .sub-arrow{color:var(--terra);font-weight:700}
@@ -489,6 +494,10 @@
           <div class="nutrition-grid" id="nutritionGrid"></div>
           <p class="disclaimer">Estimates only — not laboratory-tested. Calculated from ingredient types, per serving at the current serving size.</p>
         </div>
+        <div class="detail-card tip-card" id="tipCard" style="margin-bottom:26px">
+          <h2>Cook's tip</h2>
+          <p id="tipText"><span class="tip-ico">💡</span></p>
+        </div>
         <div class="detail-card">
           <h2>Easy substitutions</h2>
           <div id="subList"></div>
@@ -697,16 +706,14 @@ Filters:`;
       if (selectedSpice !== 'Any') {
         prompt += `\n- Spice level: ${selectedSpice}`;
       }
-      if (selectedServings !== 2) {
-        prompt += `\n- Servings: ${selectedServings}`;
-      }
+      prompt += `\n- Servings: exactly ${selectedServings}`;
       if (selectedMeal !== 'Any') {
         prompt += `\n- Meal type: ${selectedMeal}`;
       }
 
       // Tell the AI exactly what JSON to return
       prompt += `
-Suggest exactly 3 recipes the user can make.
+Suggest exactly 3 detailed recipes the user can really cook.
 Return ONLY valid JSON (no markdown code fences, no extra text).
 Format:
 {
@@ -715,16 +722,25 @@ Format:
       "name": "Recipe name",
       "time": "25 min",
       "style": "Stir-fry",
+      "servings": 2,
       "ingredients": [
         {"item": "potato", "quantity": "200 g (2 medium)", "have": true},
         {"item": "onion", "quantity": "100 g (1 medium)", "have": true},
         {"item": "mustard seeds", "quantity": "5 ml (1 tsp)", "have": false}
       ],
-      "steps": ["Heat oil in a pan.", "Add mustard seeds and let them splutter.", "Add potatoes and cook until tender."]
+      "steps": [
+        "Heat the oil in a wide pan over medium heat.",
+        "Add mustard seeds and wait until they start to splutter.",
+        "Add onion and potato, then cook for 8 minutes.",
+        "Season with salt, cover, and simmer until tender."
+      ],
+      "tip": "Cut the potatoes into even pieces so they cook at the same speed."
     }
   ]
 }
 
+Use at most 7 ingredients per recipe. Write 4 clear steps, each 16 words or fewer, in the order you would actually cook them.
+"servings" must be a number. Give one short, genuinely useful cooking tip per recipe.
 For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").
 For each ingredient, set "have": true if it is in the user's ingredient list above, otherwise false.
 Assume the user already has salt, oil, water and basic spices.
@@ -839,6 +855,8 @@ Assume the user already has salt, oil, water and basic spices.
           if (match) { try { recipes = JSON.parse(match[0]).recipes; } catch (e) {} }
         }
         if (!recipes) throw new Error('Could not understand the API response.');
+        recipes = recipes.map(normalizeRecipe).filter(Boolean);
+        recipes = markHaveFlags(recipes, getIngredientList());
 
         // Show the recipes on the page
         renderRecipes(recipes);
@@ -990,15 +1008,17 @@ Assume the user already has salt, oil, water and basic spices.
             <div class="badges">
               <span class="badge">⏱ ${escapeHtml(recipe.time)}</span>
               <span class="badge">🍳 ${escapeHtml(recipe.style || 'Any')}</span>
+              <span class="badge">🍽 Serves ${recipe.servings || selectedServings}</span>
             </div>
           </div>
           <div class="ingredients-section">
-            <h3>Ingredients (for ${selectedServings})</h3>
+            <h3>Ingredients (for ${recipe.servings || selectedServings})</h3>
             <ul class="ingredients-list">${ingredientsHtml}</ul>
           </div>
           <div class="steps-section">
             <h3>Instructions</h3>
             <ol class="steps-list">${stepsHtml}</ol>
+            ${recipe.tip ? '<p class="card-tip">💡 <b>Tip:</b> ' + escapeHtml(recipe.tip) + '</p>' : ''}
             <button type="button" class="btn-primary" data-open-recipe="${index}" style="margin-top:16px;width:100%;justify-content:center">View full recipe →</button>
           </div>
         `;
@@ -1172,7 +1192,7 @@ Assume the user already has salt, oil, water and basic spices.
       (recipes || []).forEach(r => {
         if (!r || !r.name) return;
         recent = recent.filter(x => x.name !== r.name);
-        recent.unshift({ name: r.name, time: r.time || '—', style: r.style || 'Any', ingredients: r.ingredients || [], steps: r.steps || [], at: Date.now() });
+        recent.unshift({ name: r.name, time: r.time || '—', style: r.style || 'Any', servings: r.servings || 2, ingredients: r.ingredients || [], steps: r.steps || [], tip: r.tip || '', at: Date.now() });
       });
       recent = recent.slice(0, 9);
       try { localStorage.setItem('ruvia_recent', JSON.stringify(recent)); } catch (e) {}
@@ -1299,7 +1319,9 @@ Assume the user already has salt, oil, water and basic spices.
     function openRecipeDetails(recipe) {
       if (!recipe || !recipe.name) return;
       detailRecipe = recipe;
-      detailBaseServings = selectedServings || 2;
+      // Use the servings the quantities were written for; fall back to the
+      // user's chosen size for older saved recipes.
+      detailBaseServings = Math.max(1, Math.min(12, parseInt(recipe.servings, 10) || selectedServings || 2));
       detailServings = detailBaseServings;
       currentStep = 0;
       if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
@@ -1325,7 +1347,7 @@ Assume the user already has salt, oil, water and basic spices.
       document.getElementById('totalTime').textContent = total + ' min';
       document.getElementById('difficulty').textContent = total <= 15 ? 'Easy' : (total <= 35 ? 'Medium' : 'Hard');
 
-      renderIngredients(); renderSteps(); renderNutrition(); renderSubs(); updateSaveBtn();
+      renderIngredients(); renderSteps(); renderNutrition(); renderSubs(); renderTip(); updateSaveBtn();
       document.getElementById('shareStatus').textContent = '';
       const view = document.getElementById('detailsView');
       view.classList.add('open');
@@ -1422,6 +1444,25 @@ Assume the user already has salt, oil, water and basic spices.
       document.getElementById('subList').innerHTML = subs.length
         ? subs.map(s => '<div class="sub-row"><span style="font-weight:700">' + escapeHtml(s.from) + '</span><span class="sub-arrow">→</span><span><b>' + escapeHtml(s.to) + '</b> <span style="color:var(--muted)">(' + escapeHtml(s.qty) + ')</span><br><span style="font-size:.88rem;color:var(--muted)">' + escapeHtml(s.note) + '</span></span></div>').join('')
         : '<p style="color:var(--muted)">No common substitutions needed — you have everything for this recipe.</p>';
+    }
+
+    // A useful tip even when a recipe came from an older save or the
+    // offline fallback and has no tip of its own.
+    function fallbackTip(recipe) {
+      const text = String((recipe && (recipe.name + ' ' + (recipe.style || ''))) || '').toLowerCase();
+      if (/pasta|noodle|spaghetti|macaroni/.test(text)) return 'Keep a cup of the pasta water — it loosens the sauce if it looks dry.';
+      if (/egg|omelette|omelet|scramble/.test(text)) return 'Take the pan off the heat a little early; eggs keep cooking as they rest.';
+      if (/rice|biryani|pilaf/.test(text)) return 'Cool the cooked rice first so the grains stay separate when you fry them.';
+      if (/curry|masala|stew|soup|dal/.test(text)) return 'Let it rest for two minutes off the heat so the flavours settle.';
+      if (/roast|bake|oven|grill/.test(text)) return 'Leave space between pieces on the tray so they roast instead of steam.';
+      return 'Taste just before serving and adjust the salt — the amounts are a starting point.';
+    }
+
+    function renderTip() {
+      const text = (detailRecipe && (detailRecipe.tip || fallbackTip(detailRecipe))) || '';
+      const card = document.getElementById('tipCard');
+      document.getElementById('tipText').innerHTML = '<span class="tip-ico">💡</span> ' + escapeHtml(text);
+      if (card) card.style.display = text ? '' : 'none';
     }
 
     // Servings + / -
@@ -1553,13 +1594,55 @@ Assume the user already has salt, oil, water and basic spices.
       const steps = Array.isArray(r.steps) ? r.steps.map(function (s) {
         return typeof s === 'string' ? s : String((s && (s.text || s.step)) || '');
       }).filter(Boolean) : [];
+      // How many people the written quantities are for (1-12, default 2).
+      const servings = Math.max(1, Math.min(12, parseInt(r.servings, 10) || 2));
       return {
         name: String(r.name),
         time: String(r.time || ''),
         style: String(r.style || ''),
+        servings: servings,
         ingredients: ingredients,
-        steps: steps
+        steps: steps,
+        tip: String(r.tip || r.tipText || r.note || '')
       };
+    }
+
+    // Compare ingredient names loosely: "eggs" = "egg", "tomatoes" = "tomato",
+    // and "chicken" matches "chicken breast".
+    function ingredientKey(text) {
+      return String(text || '').toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(function (word) {
+          return word.replace(/ies$/, 'y').replace(/es$/, '').replace(/s$/, '');
+        })
+        .join(' ');
+    }
+
+    // Things we can safely assume every kitchen has.
+    const PANTRY_WORDS = ['salt', 'oil', 'water', 'pepper', 'sugar', 'cumin', 'turmeric',
+      'chilli', 'chili', 'paprika', 'coriander', 'masala', 'oregano', 'thyme', 'cinnamon'];
+
+    // The AI can be wrong about what the user has. We decide it ourselves:
+    // true only when the ingredient is in the user's list or is a pantry basic.
+    function markHaveFlags(recipes, userItems) {
+      const listed = (userItems || []).map(ingredientKey).filter(Boolean);
+      (recipes || []).forEach(function (recipe) {
+        (recipe.ingredients || []).forEach(function (ing) {
+          const key = ingredientKey(ing.item);
+          if (!key) { ing.have = true; return; }
+          const inList = listed.some(function (u) {
+            return u === key || (' ' + u + ' ').indexOf(' ' + key + ' ') >= 0 ||
+              (' ' + key + ' ').indexOf(' ' + u + ' ') >= 0;
+          });
+          const isPantry = PANTRY_WORDS.some(function (w) {
+            return (' ' + key + ' ').indexOf(' ' + w + ' ') >= 0;
+          });
+          ing.have = inList || isPantry;
+        });
+      });
+      return recipes;
     }
 
     // Forgiving JSON parser for the free AI. It may return:
@@ -1788,7 +1871,17 @@ Assume the user already has salt, oil, water and basic spices.
         });
         fi++;
       }
-      return recipes.slice(0, 3);
+      // Give fallback recipes the same shape as AI recipes, so the details
+      // page always has servings, a cook's tip and four steps to show.
+      return recipes.slice(0, 3).map(function (r) {
+        const steps = (r.steps || []).slice();
+        if (steps.length && steps.length < 4) steps.push('Taste, adjust the seasoning, and serve.');
+        return Object.assign({}, r, {
+          servings: selectedServings || 2,
+          steps: steps,
+          tip: r.tip || 'Taste before serving and adjust the salt — the amounts are a starting point.'
+        });
+      });
     }
 
     // Pollinations free tier allows about 1 reply every 45 seconds per IP.
@@ -1853,13 +1946,15 @@ Assume the user already has salt, oil, water and basic spices.
           selectedSpice !== 'Any' ? selectedSpice : '',
           selectedMeal !== 'Any' ? selectedMeal : ''
         ].filter(Boolean).join(', ');
-        // Compact prompt: 3 recipes fit inside the free tier's 1,500-token
-        // cap even when the ingredient list is very long.
-        const prompt = "Pick 3 quick dishes using these ingredients: " + ingredients +
+        // Detailed prompt: still compact enough for the free tier's 1,500-token
+        // cap, but each recipe now has real steps, servings and a cook's tip.
+        const prompt = "Create 3 detailed recipes using these ingredients: " + ingredients +
           (filters ? ". Filters: " + filters : "") +
-          ". Use at most 5 listed ingredients per dish. User has salt, oil, water. " +
-          "Reply with ONLY a JSON array. Each recipe: name, time (like 20 min), style, " +
-          "ingredients (array of {item, quantity, have}), steps (2 steps, max 10 words each). No other text.";
+          ". Make exactly " + selectedServings + " servings per recipe. Use up to 7 listed ingredients per dish. " +
+          "User also has salt, oil, water and basic spices. " +
+          "Reply with ONLY a JSON array. Each recipe: name, time (like 25 min), style, servings (number), " +
+          "ingredients (array of {item, quantity, have}), steps (4 clear steps, max 16 words each), " +
+          "tip (one short, useful sentence). No other text.";
 
         function rateLimitError(seconds) {
           const e = new Error('Free AI allows about one request every 45 seconds to stay free for everyone.');
@@ -1939,6 +2034,7 @@ Assume the user already has salt, oil, water and basic spices.
         }
         clearTimeout(timer);
         if (!recipes) throw new Error('Could not understand the Free AI answer (it gave messy data twice). Please try again — shorter ingredient list helps.');
+        recipes = markHaveFlags(recipes, uniqueItems);
         renderRecipes(recipes);
         // Politely pause for the next free request.
         startFreeAiCooldown(FREE_AI_COOLDOWN_SECONDS);
