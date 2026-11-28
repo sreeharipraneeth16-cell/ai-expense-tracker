@@ -691,7 +691,7 @@
 
       // Start building the instructions for the AI
       let prompt = `You are a helpful cooking assistant. The user has these ingredients: ${userIngredients.join(', ')}.
-The user also already has salt, oil, water and basic spices, so you do not need to list those unless they are a main ingredient.
+The user also has salt, oil, water and basic spices at home. You must still list each one you use with a quantity, so the recipe is complete.
 
 Filters:`;
 
@@ -718,7 +718,7 @@ Filters:`;
 
       // Tell the AI exactly what JSON to return
       prompt += `
-Suggest exactly 3 detailed recipes the user can really cook.
+Suggest exactly 3 complete recipes the user can really cook.
 Return ONLY valid JSON (no markdown code fences, no extra text).
 Format:
 {
@@ -729,9 +729,13 @@ Format:
       "style": "Stir-fry",
       "servings": 2,
       "ingredients": [
-        {"item": "potato", "quantity": "200 g (2 medium)", "have": true},
-        {"item": "onion", "quantity": "100 g (1 medium)", "have": true},
-        {"item": "mustard seeds", "quantity": "5 ml (1 tsp)", "have": false}
+        {"item": "potato", "quantity": "200 g (2 medium)"},
+        {"item": "onion", "quantity": "100 g (1 medium)"},
+        {"item": "mustard seeds", "quantity": "5 g (1 tsp)"},
+        {"item": "ground turmeric", "quantity": "1 g (1/2 tsp)"},
+        {"item": "salt", "quantity": "3 g (1/2 tsp)"},
+        {"item": "oil", "quantity": "15 ml (1 tbsp)"},
+        {"item": "water", "quantity": "100 ml"}
       ],
       "steps": [
         {"text": "Heat the oil in a wide pan over medium heat.", "minutes": 2, "cue": "Oil shimmers but does not smoke"},
@@ -745,12 +749,11 @@ Format:
   ]
 }
 
-Use at most 7 ingredients per recipe. Write exactly 5 clear steps, in the order you would actually cook them.
+Include EVERY ingredient the cook needs — salt, oil, water and every spice (turmeric, cumin, chilli powder, garam masala, etc.) — each with an exact quantity. Use up to 9 ingredients per recipe, most from the user's list; the basics you list can come from the pantry.
+Write exactly 5 clear steps, in the order you would actually cook them.
 Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.
 "servings" must be a number. Give one short, genuinely useful cooking tip per recipe.
 For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").
-For each ingredient, set "have": true if it is in the user's ingredient list above, otherwise false.
-Assume the user already has salt, oil, water and basic spices.
 `;
 
       return prompt;
@@ -1659,9 +1662,10 @@ Assume the user already has salt, oil, water and basic spices.
         .join(' ');
     }
 
-    // Things we can safely assume every kitchen has.
+    // Things we can safely assume every kitchen has (the prompt says so).
     const PANTRY_WORDS = ['salt', 'oil', 'water', 'pepper', 'sugar', 'cumin', 'turmeric',
-      'chilli', 'chili', 'paprika', 'coriander', 'masala', 'oregano', 'thyme', 'cinnamon'];
+      'chilli', 'chili', 'paprika', 'coriander', 'masala', 'oregano', 'thyme', 'cinnamon',
+      'mustard', 'cardamom', 'clove', 'bay', 'fenugreek', 'asafoetida', 'hing', 'nutmeg'];
 
     // The AI can be wrong about what the user has. We decide it ourselves:
     // true only when the ingredient is in the user's list or is a pantry basic.
@@ -1985,14 +1989,15 @@ Assume the user already has salt, oil, water and basic spices.
           selectedSpice !== 'Any' ? selectedSpice : '',
           selectedMeal !== 'Any' ? selectedMeal : ''
         ].filter(Boolean).join(', ');
-        // Detailed prompt: still compact enough for the free tier's 1,500-token
-        // cap, but each recipe now has real steps, servings and a cook's tip.
-        const prompt = "Create 3 detailed recipes using these ingredients: " + ingredients +
+        // Complete-recipe prompt: every spice, salt, oil and water must be
+        // listed with a quantity. Still fits the free tier's 1,500-token cap.
+        const prompt = "Create 3 complete recipes using these ingredients: " + ingredients +
           (filters ? ". Filters: " + filters : "") +
-          ". Make exactly " + selectedServings + " servings per recipe. Use up to 7 listed ingredients per dish. " +
-          "User also has salt, oil, water and basic spices. " +
+          ". Make exactly " + selectedServings + " servings per recipe. " +
+          "Include EVERY ingredient the cook needs - including salt, oil, water and every spice (such as turmeric, cumin, chilli powder, garam masala) with an exact quantity. " +
+          "Use up to 9 ingredients per dish, most from the list. The user has basic spices at home, but they must still appear in the list. " +
           "Reply with ONLY a JSON array. Each recipe: name, time (like 25 min), style, servings (number), " +
-          "ingredients (array of {item, quantity, have}), steps (exactly 5 objects with keys text (one clear action, max 18 words), minutes (whole number, 0 if instant), cue (what to look for, max 8 words)), " +
+          "ingredients (array of {item, quantity}), steps (exactly 5 objects with keys text (one clear action, max 18 words), minutes (whole number, 0 if instant), cue (what to look for, max 8 words)), " +
           "tip (one short, useful sentence). No other text.";
 
         function rateLimitError(seconds) {
