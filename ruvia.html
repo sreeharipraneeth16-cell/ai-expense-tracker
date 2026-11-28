@@ -187,6 +187,14 @@
     /* ---------- Recipe details ---------- */
     .details-view{display:none;max-width:1160px;margin:0 auto;padding:28px 20px 60px}
     .details-view.open{display:block;animation:fadeUp .4s ease both}
+    /* Focus mode: hide the homepage while a recipe is open. */
+    body.viewing-details .navbar,
+    body.viewing-details .banner,
+    body.viewing-details main#create,
+    body.viewing-details #discover,
+    body.viewing-details #how,
+    body.viewing-details #recent,
+    body.viewing-details #footer{display:none !important}
     .back-btn{background:none;border:none;color:var(--forest);font-weight:700;font-size:.95rem;cursor:pointer;padding:8px 0}
     .back-btn:hover{color:var(--terra)}
     .detail-hero{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);margin:14px 0 28px}
@@ -1321,6 +1329,7 @@ Assume the user already has salt, oil, water and basic spices.
       document.getElementById('shareStatus').textContent = '';
       const view = document.getElementById('detailsView');
       view.classList.add('open');
+      document.body.classList.add('viewing-details');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1468,7 +1477,17 @@ Assume the user already has salt, oil, water and basic spices.
     // Back + openers (generated cards + recent cards)
     document.getElementById('detailsBack').addEventListener('click', () => {
       document.getElementById('detailsView').classList.remove('open');
-      document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
+      document.body.classList.remove('viewing-details');
+      // Wait one frame so the homepage is visible before scrolling to it.
+      setTimeout(function () {
+        document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
+      }, 0);
+    });
+    // Esc also leaves the recipe view.
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('viewing-details')) {
+        document.getElementById('detailsBack').click();
+      }
     });
     let lastGenerated = [];
     const origRender = renderRecipes;
