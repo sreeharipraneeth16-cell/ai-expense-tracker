@@ -228,6 +228,10 @@
     .cook-step.done{opacity:.6} .cook-step.done .step-text{text-decoration:line-through}
     .cook-step .step-number{width:34px;height:34px}
     .cook-step.done .step-number{background:var(--terra)}
+    .step-cue{margin-top:8px;font-size:.88rem;color:var(--forest);background:#F1F7EE;border-radius:10px;padding:8px 10px;line-height:1.45}
+    .step-cue b{color:var(--forest-2)}
+    .step-min{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;color:var(--terra-dark);background:#FBEFE6;border-radius:999px;padding:3px 9px}
+    .cook-summary{color:var(--muted);font-size:.9rem;margin:-6px 0 14px}
     .timer-btn{margin-top:8px;background:var(--sand);border:none;color:var(--ink);font-weight:700;font-size:.82rem;padding:7px 13px;border-radius:999px;cursor:pointer}
     .timer-btn:hover{background:var(--terra);color:#fff}
     .timer-display{font-variant-numeric:tabular-nums;font-weight:700;color:var(--forest);margin-left:8px}
@@ -518,6 +522,7 @@
         </div>
         <div class="detail-card">
           <h2>Let's cook — step by step</h2>
+          <p class="cook-summary" id="cookSummary"></p>
           <div class="progress-label" id="stepProgressLabel">0 of 0 steps done</div>
           <div class="progress-track"><div class="progress-fill" id="stepProgress"></div></div>
           <div id="cookSteps"></div>
@@ -729,17 +734,19 @@ Format:
         {"item": "mustard seeds", "quantity": "5 ml (1 tsp)", "have": false}
       ],
       "steps": [
-        "Heat the oil in a wide pan over medium heat.",
-        "Add mustard seeds and wait until they start to splutter.",
-        "Add onion and potato, then cook for 8 minutes.",
-        "Season with salt, cover, and simmer until tender."
+        {"text": "Heat the oil in a wide pan over medium heat.", "minutes": 2, "cue": "Oil shimmers but does not smoke"},
+        {"text": "Add mustard seeds and wait until they start to splutter.", "minutes": 1, "cue": "Seeds pop and smell nutty"},
+        {"text": "Add onion and potato, then cook for 8 minutes.", "minutes": 8, "cue": "Onion turns golden at the edges"},
+        {"text": "Season with salt, cover, and simmer until tender.", "minutes": 10, "cue": "A knife slides through easily"},
+        {"text": "Uncover, raise the heat, and toss until dry.", "minutes": 2, "cue": "No watery sauce left"}
       ],
       "tip": "Cut the potatoes into even pieces so they cook at the same speed."
     }
   ]
 }
 
-Use at most 7 ingredients per recipe. Write 4 clear steps, each 16 words or fewer, in the order you would actually cook them.
+Use at most 7 ingredients per recipe. Write exactly 5 clear steps, in the order you would actually cook them.
+Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.
 "servings" must be a number. Give one short, genuinely useful cooking tip per recipe.
 For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").
 For each ingredient, set "have": true if it is in the user's ingredient list above, otherwise false.
@@ -980,12 +987,15 @@ Assume the user already has salt, oil, water and basic spices.
         }).join('');
 
         // Build the steps HTML: numbered green circles
-        const stepsHtml = (recipe.steps || []).map((step, i) => `
+        const stepsHtml = (recipe.steps || []).map((raw, i) => {
+          const step = normalizeStep(raw);
+          return `
           <div class="step-item">
             <div class="step-number">${i + 1}</div>
-            <div class="step-text">${escapeHtml(step)}</div>
+            <div class="step-text">${escapeHtml(step.text)}${step.minutes ? '<span class="step-min">⏱ ' + step.minutes + ' min</span>' : ''}</div>
           </div>
-        `).join('');
+        `;
+        }).join('');
 
         // Set the background gradient based on card index
         card.style.background = gradientThemes[index % 3] + '; color: #ffffff;';
@@ -1319,6 +1329,8 @@ Assume the user already has salt, oil, water and basic spices.
     function openRecipeDetails(recipe) {
       if (!recipe || !recipe.name) return;
       detailRecipe = recipe;
+      // Normalise old saved steps (plain text) and new ones ({text, minutes, cue}).
+      detailRecipe.steps = (recipe.steps || []).map(normalizeStep);
       // Use the servings the quantities were written for; fall back to the
       // user's chosen size for older saved recipes.
       detailBaseServings = Math.max(1, Math.min(12, parseInt(recipe.servings, 10) || selectedServings || 2));
@@ -1386,14 +1398,18 @@ Assume the user already has salt, oil, water and basic spices.
     function renderSteps() {
       const wrap = document.getElementById('cookSteps');
       wrap.innerHTML = '';
-      (detailRecipe.steps || []).forEach((step, i) => {
+      const steps = (detailRecipe.steps || []).map(normalizeStep);
+      steps.forEach((step, i) => {
         const el = document.createElement('div');
         el.className = 'cook-step' + (i === currentStep ? ' current' : '');
         el.dataset.step = i;
-        const dur = String(step).match(/(\d+)\s*(min|minute|seconds?|sec)/i);
         el.innerHTML = '<div class="step-number">' + (i + 1) + '</div>' +
-          '<div><div class="step-text">' + escapeHtml(step) + '</div>' +
-          (dur ? '<button type="button" class="timer-btn" data-timer="' + dur[1] + '">⏱ Start ' + dur[1] + ' ' + dur[2] + ' timer</button><span class="timer-display" data-timer-display></span>' : '') +
+          '<div class="step-body">' +
+          '<div class="step-text">' + escapeHtml(step.text) + '</div>' +
+          (step.cue ? '<div class="step-cue">👀 <b>Look for:</b> ' + escapeHtml(step.cue) + '</div>' : '') +
+          (step.minutes > 0
+            ? '<button type="button" class="timer-btn" data-timer="' + step.minutes + '">⏱ Start ' + step.minutes + ' min timer</button><span class="timer-display" data-timer-display></span>'
+            : '') +
           '</div>';
         el.addEventListener('click', (e) => {
           if (e.target.closest('.timer-btn')) return;
@@ -1404,7 +1420,14 @@ Assume the user already has salt, oil, water and basic spices.
       });
       wrap.querySelectorAll('[data-timer]').forEach(btn => btn.addEventListener('click', () => startTimer(btn)));
       document.getElementById('stepPrev').disabled = currentStep <= 0;
-      document.getElementById('stepNext').disabled = currentStep >= (detailRecipe.steps || []).length - 1;
+      document.getElementById('stepNext').disabled = currentStep >= steps.length - 1;
+      const timed = steps.filter(function (s) { return s.minutes > 0; }).length;
+      const summary = document.getElementById('cookSummary');
+      if (summary) {
+        summary.textContent = steps.length + ' steps' +
+          (timed ? ' · ' + timed + ' with one-tap timers' : '') +
+          " · tick each one off as you go";
+      }
       updateStepProgress();
     }
     function updateStepProgress() {
@@ -1579,6 +1602,22 @@ Assume the user already has salt, oil, water and basic spices.
   <script>
     // Free AI handler: uses Pollinations POST, no key, good quality.
     // POST is better than GET for long prompts (no URL length limit).
+    // Turn one AI step (plain text or {text, minutes, cue}) into a consistent
+    // object. Older saved recipes used plain text, so they keep working.
+    function normalizeStep(step) {
+      const raw = typeof step === 'string'
+        ? step
+        : String((step && (step.text || step.step || step.instruction)) || '');
+      const found = String(raw).match(/(\d+)\s*(?:min|minute)/i);
+      let minutes = (step && typeof step === 'object') ? parseInt(step.minutes, 10) : NaN;
+      if (!isFinite(minutes) || minutes < 0) minutes = found ? parseInt(found[1], 10) : 0;
+      return {
+        text: String(raw).trim(),
+        minutes: Math.min(180, minutes),
+        cue: String((step && typeof step === 'object' && (step.cue || step.look_for || step.lookFor)) || '').trim()
+      };
+    }
+
     // Clean up one recipe object so the page always gets usable data,
     // even if the AI forgets a field or writes ingredients as plain text.
     function normalizeRecipe(r) {
@@ -1591,9 +1630,9 @@ Assume the user already has salt, oil, water and basic spices.
           have: i.have !== false
         };
       }).filter(function (i) { return i.item; }) : [];
-      const steps = Array.isArray(r.steps) ? r.steps.map(function (s) {
-        return typeof s === 'string' ? s : String((s && (s.text || s.step)) || '');
-      }).filter(Boolean) : [];
+      const steps = Array.isArray(r.steps) ? r.steps.map(normalizeStep).filter(function (s) {
+        return s.text;
+      }) : [];
       // How many people the written quantities are for (1-12, default 2).
       const servings = Math.max(1, Math.min(12, parseInt(r.servings, 10) || 2));
       return {
@@ -1953,7 +1992,7 @@ Assume the user already has salt, oil, water and basic spices.
           ". Make exactly " + selectedServings + " servings per recipe. Use up to 7 listed ingredients per dish. " +
           "User also has salt, oil, water and basic spices. " +
           "Reply with ONLY a JSON array. Each recipe: name, time (like 25 min), style, servings (number), " +
-          "ingredients (array of {item, quantity, have}), steps (4 clear steps, max 16 words each), " +
+          "ingredients (array of {item, quantity, have}), steps (exactly 5 objects with keys text (one clear action, max 18 words), minutes (whole number, 0 if instant), cue (what to look for, max 8 words)), " +
           "tip (one short, useful sentence). No other text.";
 
         function rateLimitError(seconds) {
