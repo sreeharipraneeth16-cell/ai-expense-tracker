@@ -1390,6 +1390,137 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
       .cooking-loader-message{font-size:1.15rem}
       .cooking-loader-note{font-size:.75rem}
     }
+
+    /* ---------------------------------------------
+       MY RECIPES — PERSONAL DIGITAL COOKBOOK
+       --------------------------------------------- */
+    .cookbook{
+      background:
+        radial-gradient(circle at 92% 0%,rgba(168,185,160,.20),transparent 32%),
+        radial-gradient(circle at 3% 100%,rgba(217,130,91,.10),transparent 30%),
+        linear-gradient(180deg,var(--ivory) 0%,#F7F2E9 55%,var(--ivory) 100%);
+    }
+    .cookbook [hidden]{display:none !important}
+    .cookbook-toast{
+      position:fixed;top:86px;left:50%;transform:translateX(-50%) translateY(-10px);
+      background:var(--forest);color:var(--white);padding:12px 24px;border-radius:999px;
+      font-size:.88rem;font-weight:600;box-shadow:0 18px 44px rgba(24,61,50,.30);
+      opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:140;
+      max-width:calc(100vw - 40px);text-align:center;
+    }
+    .cookbook-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .cookbook-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:38px}
+    .cookbook-stat{
+      display:flex;align-items:center;gap:15px;background:var(--white);border:1px solid var(--line);
+      border-radius:var(--radius-lg);padding:18px 20px;box-shadow:0 12px 34px rgba(24,61,50,.06);
+    }
+    .cookbook-stat-ico{
+      width:48px;height:48px;flex-shrink:0;border-radius:16px;background:var(--sage-soft);
+      color:var(--forest);display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    }
+    .cookbook-stat b{font-family:'Fraunces',Georgia,serif;font-size:2rem;color:var(--forest);line-height:1;font-weight:600;display:block}
+    .cookbook-stat-label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+    .cookbook-tabs{
+      display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:100%;margin:0 auto 40px;
+      background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px;
+      box-shadow:0 12px 34px rgba(24,61,50,.06);
+    }
+    .cookbook-tab{
+      border:0;background:none;color:var(--muted);font-weight:700;font-size:.9rem;
+      padding:11px 20px;border-radius:999px;transition:all .2s ease;
+    }
+    .cookbook-tab:hover{color:var(--forest)}
+    .cookbook-tab.active{background:var(--forest);color:var(--white);box-shadow:0 10px 22px rgba(24,61,50,.22)}
+    .cookbook-toolbar{
+      display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+      background:var(--white);border:1px solid var(--line);border-radius:999px;
+      padding:7px 7px 7px 18px;box-shadow:0 12px 34px rgba(24,61,50,.07);max-width:100%;margin-bottom:40px;
+    }
+    .cookbook-toolbar:focus-within{border-color:var(--sage);box-shadow:0 16px 44px rgba(24,61,50,.12)}
+    .cookbook-search{
+      display:flex;align-items:center;gap:10px;flex:1;min-width:220px;max-width:420px;
+      background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 16px;
+    }
+    .cookbook-search svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:var(--forest);stroke-width:2;stroke-linecap:round}
+    .cookbook-search input{
+      flex:1;min-width:0;border:0;background:none;outline:none;padding:9px 0;font-size:.92rem;color:var(--ink);
+    }
+    .cookbook-search input::placeholder{color:#8C948C}
+    .cookbook-search-clear{
+      border:0;background:var(--sage-soft);color:var(--forest);width:28px;height:28px;border-radius:50%;
+      font-size:1rem;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;
+    }
+    .cookbook-sort{
+      display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--muted);
+      text-transform:uppercase;letter-spacing:.08em;
+    }
+    .cookbook-sort select{
+      font:inherit;font-size:.88rem;color:var(--forest);font-weight:600;background:var(--ivory);
+      border:1px solid var(--line);border-radius:999px;padding:9px 12px;outline:none;
+    }
+    .cookbook-count{font-size:.85rem;color:var(--muted);font-weight:600}
+    .cookbook-panel-head{text-align:center;max-width:640px;margin:0 auto 30px}
+    .cookbook-panel-head h3{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--forest);line-height:1.15;margin-bottom:8px;letter-spacing:-.02em}
+    .cookbook-panel-head p{color:var(--muted);font-size:.95rem;line-height:1.65}
+    .cookbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+    .cookbook-grid .dish-card{padding:0}
+    .cookbook-actions{
+      display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
+      border-top:1px dashed var(--line);
+    }
+    .cookbook-actions .action-btn{padding:10px 15px;font-size:.8rem;border-radius:999px}
+    .cookbook-card .fav-btn{top:12px;right:12px;width:36px;height:36px}
+    .cookbook-create{display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto 36px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 12px 34px rgba(24,61,50,.07)}
+    .cookbook-create input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:.95rem;color:var(--ink);padding:9px 0}
+    .cookbook-create .btn-primary{padding:12px 22px;font-size:.9rem}
+    .cookbook-collections{display:grid;gap:18px}
+    .cookbook-collection{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:0 12px 34px rgba(24,61,50,.06)}
+    .cookbook-collection-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .cookbook-collection-head input{
+      flex:1;min-width:180px;border:1.5px solid var(--line);background:var(--ivory);border-radius:12px;
+      padding:10px 14px;font:inherit;font-size:.95rem;color:var(--ink);outline:none;
+    }
+    .cookbook-collection-head input:focus{border-color:var(--forest)}
+    .cookbook-mini-btn{
+      border:1.5px solid var(--forest);background:var(--white);color:var(--forest);border-radius:999px;
+      padding:8px 14px;font-size:.78rem;font-weight:700;transition:all .18s;
+    }
+    .cookbook-mini-btn:hover{background:var(--forest);color:var(--white)}
+    .cookbook-mini-btn.danger{border-color:var(--terra);color:var(--terra-dark);background:var(--white)}
+    .cookbook-mini-btn.danger:hover{background:var(--terra);border-color:var(--terra);color:var(--white)}
+    .cookbook-mini-btn[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:var(--white)}
+    .cookbook-collection-recipes{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+    .cookbook-collection-recipes li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;color:var(--ink)}
+    .cookbook-collection-recipes li .cookbook-mini-btn{padding:6px 12px;font-size:.72rem}
+    .cookbook-add-row{display:flex;gap:10px;flex-wrap:wrap}
+    .cookbook-add-row select{
+      flex:1;min-width:200px;font:inherit;font-size:.9rem;color:var(--ink);background:var(--ivory);
+      border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;
+    }
+    .cookbook-add-row .cookbook-mini-btn{align-self:center}
+    .cookbook-toolbar .cookbook-count{margin-left:auto}
+    @media (max-width:1020px){
+      .cookbook-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:820px){
+      .cookbook-tabs{width:100%}
+      .cookbook-tab{flex:1;text-align:center;padding:11px 8px;font-size:.84rem}
+      .cookbook-toolbar{flex-direction:column;align-items:stretch;border-radius:26px;padding:14px}
+      .cookbook-search{max-width:none}
+      .cookbook-sort{justify-content:space-between}
+      .cookbook-count{text-align:center}
+    }
+    @media (max-width:640px){
+      .cookbook-grid{grid-template-columns:1fr}
+      .cookbook-stat{padding:15px}
+      .cookbook-stat b{font-size:1.7rem}
+      .cookbook-create{flex-direction:column;align-items:stretch;border-radius:26px;padding:14px}
+      .cookbook-create .btn-primary{width:100%}
+      .cookbook-collection-head{flex-direction:column;align-items:stretch}
+      .cookbook-add-row{flex-direction:column}
+      .cookbook-add-row .cookbook-mini-btn{width:100%}
+    }
     @media print{
       @page{margin:14mm}
       body{background:#fff!important;color:#000!important}
@@ -1825,14 +1956,116 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     </div>
   </section>
 
-  <!-- Recently generated (real user data) -->
-  <section class="section" id="recent">
+  <!-- My Recipes — personal digital cookbook (real user data) -->
+  <section class="section cookbook" id="recent" aria-label="My Recipes">
+    <div class="cookbook-toast" id="cookbookToast" role="status" aria-live="polite"></div>
     <div class="section-head">
       <div class="section-label">Your kitchen</div>
-      <h2>Recent recipes</h2>
-      <p>Dishes you created with Ruvia, saved on this device.</p>
+      <h2>Your personal cookbook.</h2>
+      <p>All your favourite flavours, saved in one place.</p>
     </div>
-    <div id="recentWrap"></div>
+
+    <div class="cookbook-stats" id="cookbookStats" aria-label="Your cookbook statistics">
+      <div class="cookbook-stat" role="listitem">
+        <span class="cookbook-stat-ico" aria-hidden="true">🍽️</span>
+        <div><b id="cookbookStatSaved">0</b><span class="cookbook-stat-label">Saved recipes</span></div>
+      </div>
+      <div class="cookbook-stat" role="listitem">
+        <span class="cookbook-stat-ico" aria-hidden="true">♥️</span>
+        <div><b id="cookbookStatFavs">0</b><span class="cookbook-stat-label">Favourites</span></div>
+      </div>
+      <div class="cookbook-stat" role="listitem">
+        <span class="cookbook-stat-ico" aria-hidden="true">✨</span>
+        <div><b id="cookbookStatRecent">0</b><span class="cookbook-stat-label">Recently generated</span></div>
+      </div>
+      <div class="cookbook-stat" role="listitem" hidden>
+        <span class="cookbook-stat-ico" aria-hidden="true">🍳</span>
+        <div><b id="cookbookStatCooked">0</b><span class="cookbook-stat-label">Recipes cooked</span></div>
+      </div>
+    </div>
+
+    <div class="cookbook-tabs" id="cookbookTabs" role="tablist" aria-label="Your personal cookbook sections">
+      <button type="button" class="cookbook-tab active" data-cookbook-tab="saved" id="cookbookTabSaved" role="tab" aria-selected="true" aria-controls="cookbookSaved">Saved</button>
+      <button type="button" class="cookbook-tab" data-cookbook-tab="favs" id="cookbookTabFavs" role="tab" aria-selected="false" aria-controls="cookbookFavs">Favourites</button>
+      <button type="button" class="cookbook-tab" data-cookbook-tab="recent" id="cookbookTabRecent" role="tab" aria-selected="false" aria-controls="recentWrap">Recently generated</button>
+      <button type="button" class="cookbook-tab" data-cookbook-tab="collections" id="cookbookTabCollections" role="tab" aria-selected="false" aria-controls="cookbookCollections">Collections</button>
+    </div>
+
+    <div class="cookbook-toolbar" id="cookbookToolbar">
+      <label class="cookbook-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="cookbookSearchInput" type="search" placeholder="Search your recipes" autocomplete="off" aria-label="Search your saved recipes" />
+        <button type="button" class="cookbook-search-clear" id="cookbookSearchClear" aria-label="Clear search" hidden>×</button>
+      </label>
+      <label class="cookbook-sort">Sort
+        <select id="cookbookSort" aria-label="Sort your recipes">
+          <option value="newest">Newest first</option>
+          <option value="quickest">Quickest first</option>
+          <option value="alpha">Alphabetical</option>
+        </select>
+      </label>
+      <span class="cookbook-count" id="cookbookCount" role="status"></span>
+    </div>
+
+    <div class="cookbook-panel" id="cookbookSaved" data-cookbook-panel="saved" role="tabpanel" aria-labelledby="cookbookTabSaved" hidden>
+      <div class="cookbook-panel-head">
+        <h3>Saved recipes</h3>
+        <p>Tap open to cook a saved favourite, or remove it from your cookbook.</p>
+      </div>
+      <div class="cookbook-grid" id="cookbookSavedGrid"></div>
+      <div class="empty-state cookbook-empty" data-cookbook-empty="saved">
+        <div class="big">📖</div>
+        <h3>Your cookbook is waiting for its first delicious addition.</h3>
+        <p>When you save a recipe from Explore or your generated results, it lands here — ready when you are.</p>
+        <p style="margin-top:16px"><a class="btn-primary" href="#discover" style="display:inline-flex">✨ Explore recipes</a></p>
+      </div>
+    </div>
+
+    <div class="cookbook-panel" id="cookbookFavs" data-cookbook-panel="favs" role="tabpanel" aria-labelledby="cookbookTabFavs" hidden>
+      <div class="cookbook-panel-head">
+        <h3>Your favourites</h3>
+        <p>The dishes you keep coming back to, saved with a tap.</p>
+      </div>
+      <div class="cookbook-grid" id="cookbookFavsGrid"></div>
+      <div class="empty-state cookbook-empty" data-cookbook-empty="favs">
+        <div class="big">💛</div>
+        <h3>Every great cookbook starts with a favourite.</h3>
+        <p>Tap the heart on any recipe you love and it will wait for you here.</p>
+        <p style="margin-top:16px"><a class="btn-primary" href="#discover" style="display:inline-flex">✨ Explore recipes</a></p>
+      </div>
+    </div>
+
+    <div class="cookbook-panel" id="recentWrap" data-cookbook-panel="recent" role="tabpanel" aria-labelledby="cookbookTabRecent" hidden>
+      <div class="cookbook-panel-head">
+        <h3>Recently explored.</h3>
+        <p>The dishes you created or loved, in the order you explored them.</p>
+      </div>
+      <div class="cookbook-grid" id="recentGrid"></div>
+      <div class="empty-state cookbook-empty" data-cookbook-empty="recent">
+        <div class="big">🧭</div>
+        <h3>No recently explored dishes yet.</h3>
+        <p>Generate a recipe or save one from Explore and it will show up here.</p>
+        <p style="margin-top:16px"><a class="btn-primary" href="#create" style="display:inline-flex">✨ Create your first recipe</a></p>
+      </div>
+    </div>
+
+    <div class="cookbook-panel" id="cookbookCollections" data-cookbook-panel="collections" role="tabpanel" aria-labelledby="cookbookTabCollections" hidden>
+      <div class="cookbook-panel-head">
+        <h3>Your collections</h3>
+        <p>Gather saved recipes into collections like breakfast ideas, healthy meals, or weekend cooking.</p>
+      </div>
+      <form class="cookbook-create" id="cookbookCreateForm">
+        <input type="text" id="cookbookCreateInput" placeholder="New collection name, e.g. Breakfast ideas" maxlength="42" autocomplete="off" aria-label="New collection name" />
+        <button type="submit" class="btn-primary" id="cookbookCreateBtn">Add collection</button>
+      </form>
+      <div class="cookbook-collections" id="cookbookCollectionsList"></div>
+      <div class="empty-state cookbook-empty" data-cookbook-empty="collections">
+        <div class="big">📚</div>
+        <h3>Your collection box is empty.</h3>
+        <p>Create your first collection and start gathering the dishes you love.</p>
+        <p style="margin-top:16px"><button type="button" class="btn-primary" id="cookbookCreateEmptyBtn">＋ Create a collection</button></p>
+      </div>
+    </div>
   </section>
 
   <!-- Recipe details view (filled by JS from real generated data) -->
@@ -2800,6 +3033,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         b.setAttribute('aria-pressed', favs.includes(name) ? 'true' : 'false');
       });
       refreshProfileCounts();
+      if (typeof renderCookbook === 'function') renderCookbook();
     }
     function favButton(name) {
       const active = getFavs().includes(name);
@@ -3885,7 +4119,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       });
       recent = recent.slice(0, 9);
       try { localStorage.setItem('ruvia_recent', JSON.stringify(recent)); } catch (e) {}
-      renderRecent();
+      renderCookbook();
     }
 
     // Saved recipes — full recipe objects, separate from the favourite names
@@ -3916,6 +4150,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       else list.unshift(snapshot);
       try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) { return false; }
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
+      if (typeof renderCookbook === 'function') renderCookbook();
       return true;
     }
     function removeRecipeFromSaved(recipe) {
@@ -3924,31 +4159,468 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const next = getSavedRecipes().filter(function (r) { return String(r.name).toLowerCase() !== name; });
       try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(next)); } catch (e) { return false; }
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
+      if (typeof renderCookbook === 'function') renderCookbook();
       return true;
     }
-    function renderRecent() {
-      const wrap = document.getElementById('recentWrap');
-      if (!wrap) return;
-      let recent = [];
-      try { recent = JSON.parse(localStorage.getItem('ruvia_recent') || '[]'); } catch (e) {}
-      refreshProfileCounts();
-      if (!recent.length) {
-        wrap.innerHTML = '<div class="empty-state"><div class="big">🥕</div><h3>No recipes yet</h3><p>Generate your first recipes above and they will appear here, saved on this device.</p><p style="margin-top:14px"><a class="btn-primary" href="#create" style="display:inline-flex">✨ Create your first recipe</a></p></div>';
+    // ---------------------------------------------
+    // MY RECIPES — PERSONAL DIGITAL COOKBOOK
+    // Saved recipes, favourites, recently generated and collections
+    // all live behind one dashboard with its own search / sort / stats.
+    // ---------------------------------------------
+    const COOKBOOK_KEY = 'ruvia_collections';
+    const COOKBOOK_TABS = [
+      { id: 'saved', label: 'Saved', icon: '📖' },
+      { id: 'favs', label: 'Favourites', icon: '♥️' },
+      { id: 'recent', label: 'Recently generated', icon: '✨' },
+      { id: 'collections', label: 'Collections', icon: '📚' }
+    ];
+    const COOKBOOK_STATE = { tab: 'saved', query: '', sort: 'newest' };
+
+    function getCollections() { try { const value = JSON.parse(localStorage.getItem(COOKBOOK_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch (e) { return []; } }
+    function saveCollections(list) { try { localStorage.setItem(COOKBOOK_KEY, JSON.stringify(list || [])); } catch (e) {} }
+
+    function cookbookRecent() {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem('ruvia_recent') || '[]'); } catch (e) { list = []; }
+      return Array.isArray(list) ? list.filter(function (r) { return r && r.name; }) : [];
+    }
+    function cookbookFavs() { return (getFavs() || []).map(function (n) { return String(n); }); }
+
+    function resolveCookbookRecipe(name) {
+      const needle = String(name || '').trim().toLowerCase();
+      if (!needle) return null;
+      const saved = getSavedRecipes().find(function (r) { return String(r.name || '').toLowerCase() === needle; });
+      if (saved) return saved;
+      const explored = (EXPLORE_RECIPES || []).find(function (r) { return String(r.name || '').toLowerCase() === needle; });
+      if (explored) return explored;
+      const recent = cookbookRecent().find(function (r) { return String(r.name || '').toLowerCase() === needle; });
+      if (recent) return recent;
+      return null;
+    }
+
+    function cookbookTimeLabel(recipe) {
+      const total = recipe.totalTime || recipe.time;
+      if (total) return String(total);
+      const t = getDetailTimes(recipe).total;
+      return t ? formatMinutes(t) : '—';
+    }
+    function cookbookDifficultyLabel(recipe) {
+      const total = getDetailTimes(recipe).total;
+      if (recipe.difficulty) return titleCase(recipe.difficulty);
+      if (!total) return '—';
+      return total <= 15 ? 'Easy' : (total <= 35 ? 'Medium' : 'Hard');
+    }
+    function cookbookCuisineLabel(recipe) {
+      if (recipe.cuisine) return String(recipe.cuisine);
+      if (recipe.style) return String(recipe.style);
+      return 'Chef’s choice';
+    }
+    function cookbookDescription(recipe) {
+      const desc = recipe && recipe.description ? String(recipe.description) : '';
+      if (desc) return desc;
+      const ingNames = ((recipe && recipe.ingredients) || []).map(function (i) { return i.item; }).filter(Boolean);
+      if (!ingNames.length) return 'A simple, home-style dish made from everyday ingredients.';
+      return 'A home-style dish built from ' + ingNames.slice(0, 4).join(', ') + (ingNames.length > 4 ? ' and more' : '') + '.';
+    }
+    function cookbookGeneratedLabel(recipe) {
+      const t = Number(recipe && recipe.at);
+      if (!t || t <= 0) return '';
+      const d = new Date(t);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function cookbookCardHtml(recipe, type) {
+      const name = String(recipe.name || '');
+      const fav = getFavs().includes(name);
+      const saved = isRecipeSaved(recipe);
+      const img = recipe.image || dishImage(name);
+      const timeLabel = cookbookTimeLabel(recipe);
+      const difficultyLabel = cookbookDifficultyLabel(recipe);
+      const cuisineLabel = cookbookCuisineLabel(recipe);
+      const desc = cookbookDescription(recipe);
+      const isRecent = type === 'recent';
+      const generated = isRecent ? cookbookGeneratedLabel(recipe) : '';
+      const actions = [];
+      actions.push('<button type="button" class="action-btn" data-cookbook-open' + (type === 'recent' ? ' data-view-recent="' + escapeHtml(name) + '"' : '') + '>Open recipe →</button>');
+      if (type === 'saved') {
+        actions.push('<button type="button" class="action-btn ghost" data-cookbook-share>Share</button>');
+        actions.push('<button type="button" class="action-btn ghost" data-cookbook-remove>Remove from saved</button>');
+      } else if (type === 'favs') {
+        actions.push('<button type="button" class="action-btn ghost" data-cookbook-save>' + (saved ? 'Saved ✓' : 'Add to cookbook') + '</button>');
+        actions.push('<button type="button" class="action-btn ghost" data-cookbook-unfav>Unfavourite</button>');
+      } else {
+        actions.push('<button type="button" class="action-btn ghost" data-cookbook-save>' + (saved ? 'Saved ✓' : 'Save recipe') + '</button>');
+      }
+      const generatedRow = isRecent && generated ? '<div class="dish-meta"><span>🕘 Generated ' + escapeHtml(generated) + '</span></div>' : '';
+      return `
+        <article class="dish-card cookbook-card" data-cookbook-card="" data-cookbook-name="${escapeHtml(name)}">
+          <div class="dish-img-wrap">
+            <img class="dish-img" src="${escapeHtml(img)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" />
+            <span class="cat-badge">${escapeHtml(cuisineLabel)}</span>
+            ${favButton(name)}
+          </div>
+          <div class="dish-body">
+            <h3>${escapeHtml(name)}</h3>
+            <p class="dish-desc">${escapeHtml(desc)}</p>
+            <div class="dish-meta">
+              <span>⏱ ${escapeHtml(timeLabel)}</span>
+              <span>👨‍🍳 ${escapeHtml(difficultyLabel)}</span>
+              <span>🍴 ${escapeHtml(cuisineLabel)}</span>
+            </div>
+            ${generatedRow}
+            <div class="cookbook-actions">${actions.join('')}</div>
+          </div>
+        </article>`;
+    }
+
+    function cookbookVisible(list) {
+      const query = String(COOKBOOK_STATE.query || '').trim().toLowerCase();
+      const tokens = query.split(/\s+/).filter(Boolean);
+      let out = (list || []).slice();
+      if (tokens.length) {
+        out = out.filter(function (r) {
+          const hay = [
+            r.name, r.description, r.cuisine, r.style, (r.meals || []).join(' '),
+            (r.ingredients || []).map(function (i) { return i.item; }).join(' ')
+          ].join(' ').toLowerCase();
+          return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+        });
+      }
+      const sort = COOKBOOK_STATE.sort || 'newest';
+      out.sort(function (a, b) {
+        if (sort === 'alpha') return String(a.name).localeCompare(String(b.name));
+        if (sort === 'quickest') {
+          const ta = getDetailTimes(a).total || 0;
+          const tb = getDetailTimes(b).total || 0;
+          return ta - tb;
+        }
+        const ka = a.savedAt || a.at || 0;
+        const kb = b.savedAt || b.at || 0;
+        return kb - ka;
+      });
+      return out;
+    }
+
+    function setCookbookEmpty(panelId, visible) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const empty = panel.querySelector('[data-cookbook-empty]');
+      if (empty) empty.hidden = visible;
+    }
+
+    function renderCookbookSaved() {
+      const grid = document.getElementById('cookbookSavedGrid');
+      if (!grid) return;
+      const list = cookbookVisible(getSavedRecipes());
+      grid.innerHTML = list.map(function (r) { return cookbookCardHtml(r, 'saved'); }).join('');
+      setCookbookEmpty('cookbookSaved', list.length > 0);
+    }
+
+    function renderCookbookFavs() {
+      const grid = document.getElementById('cookbookFavsGrid');
+      if (!grid) return;
+      const resolved = [];
+      cookbookFavs().forEach(function (name) {
+        const recipe = resolveCookbookRecipe(name);
+        if (recipe && !resolved.some(function (r) { return String(r.name).toLowerCase() === String(recipe.name).toLowerCase(); })) resolved.push(recipe);
+      });
+      const list = cookbookVisible(resolved);
+      grid.innerHTML = list.map(function (r) { return cookbookCardHtml(r, 'favs'); }).join('');
+      setCookbookEmpty('cookbookFavs', list.length > 0);
+    }
+
+    function renderCookbookRecent() {
+      const grid = document.getElementById('recentGrid');
+      if (!grid) return;
+      const list = cookbookVisible(cookbookRecent());
+      grid.innerHTML = list.map(function (r) { return cookbookCardHtml(r, 'recent'); }).join('');
+      setCookbookEmpty('recentWrap', list.length > 0);
+    }
+
+    function renderCookbookCollections() {
+      const listEl = document.getElementById('cookbookCollectionsList');
+      if (!listEl) return;
+      const collections = getCollections();
+      const empty = document.querySelector('#cookbookCollections [data-cookbook-empty]');
+      if (!collections.length) {
+        listEl.innerHTML = '';
+        if (empty) empty.hidden = false;
         return;
       }
-      const imgs = EXPLORE_RECIPES.map(d => d.image);
-      wrap.innerHTML = '<div class="discover-grid">' + recent.map((r, i) => `
-        <article class="dish-card">
-          <div class="dish-img-wrap">
-            <img class="dish-img" src="${imgs[i % imgs.length]}" alt="${escapeHtml(r.name)}" loading="lazy" />
-            <span class="cat-badge">${escapeHtml(r.style || 'Recipe')}</span>
-            ${favButton(r.name)}
-          </div>
-          <div class="dish-body"><h3>${escapeHtml(r.name)}</h3>
-          <div class="dish-meta"><span>⏱ ${escapeHtml(r.time)}</span></div>
-          <button type="button" class="explore-link" data-view-recent="${escapeHtml(r.name)}" style="background:none;border:none;cursor:pointer;font-size:.95rem;font-family:inherit">View full recipe →</button></div>
-        </article>`).join('') + '</div>';
-      wrap.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', () => toggleFav(b.dataset.fav, b)));
+      if (empty) empty.hidden = true;
+      listEl.innerHTML = collections.map(function (col) {
+        const colId = String(col.id || '');
+        const recipesIn = (col.recipes || []).map(String);
+        const options = getCookbookAddableRecipes().filter(function (r) {
+          return !recipesIn.some(function (n) { return String(n).toLowerCase() === String(r.name).toLowerCase(); });
+        }).map(function (r) { return '<option value="' + escapeHtml(r.name) + '">' + escapeHtml(r.name) + '</option>'; });
+        const items = recipesIn.map(function (name) {
+          return '<li>' + escapeHtml(name) + '<button type="button" class="cookbook-mini-btn" data-collection-action="remove" data-collection-id="' + escapeHtml(colId) + '" data-collection-recipe="' + escapeHtml(name) + '">Remove</button></li>';
+        }).join('');
+        return '<div class="cookbook-collection" data-collection-id="' + escapeHtml(colId) + '">' +
+          '<div class="cookbook-collection-head">' +
+            '<input type="text" value="' + escapeHtml(col.name || '') + '" maxlength="42" aria-label="Collection name" data-collection-name-input="' + escapeHtml(colId) + '" />' +
+            '<button type="button" class="cookbook-mini-btn" data-collection-action="rename" data-collection-id="' + escapeHtml(colId) + '">Save name</button>' +
+            '<button type="button" class="cookbook-mini-btn danger" data-collection-action="delete" data-collection-id="' + escapeHtml(colId) + '">Delete</button>' +
+          '</div>' +
+          '<ul class="cookbook-collection-recipes">' + (items || '<li class="cookbook-collection-empty-note">No recipes in this collection yet.</li>') + '</ul>' +
+          '<div class="cookbook-add-row">' +
+            '<select data-collection-add-select="' + escapeHtml(colId) + '"><option value="">Add a saved recipe…</option>' + options.join('') + '</select>' +
+            '<button type="button" class="cookbook-mini-btn" data-collection-action="add" data-collection-id="' + escapeHtml(colId) + '">Add</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function getCookbookAddableRecipes() {
+      const out = [];
+      const seen = {};
+      const push = function (r) {
+        if (!r || !r.name) return;
+        const k = String(r.name).toLowerCase();
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push(r);
+      };
+      cookbookRecent().forEach(push);
+      getSavedRecipes().forEach(push);
+      cookbookFavs().forEach(function (name) { const r = resolveCookbookRecipe(name); if (r) push(r); });
+      return out;
+    }
+
+    function renderCookbookStats() {
+      const savedCount = getSavedRecipes().length;
+      const favCount = cookbookFavs().length;
+      const recentCount = cookbookRecent().length;
+      let cookedCount = null;
+      try { const raw = localStorage.getItem('ruvia_cooked'); if (raw) { const c = JSON.parse(raw); cookedCount = Array.isArray(c) ? c.length : 0; } } catch (e) { cookedCount = null; }
+      const savedEl = document.getElementById('cookbookStatSaved');
+      const favsEl = document.getElementById('cookbookStatFavs');
+      const recentEl = document.getElementById('cookbookStatRecent');
+      const cookedEl = document.getElementById('cookbookStatCooked');
+      if (savedEl) savedEl.textContent = String(savedCount);
+      if (favsEl) favsEl.textContent = String(favCount);
+      if (recentEl) recentEl.textContent = String(recentCount);
+      if (cookedEl) cookedEl.hidden = cookedCount === null;
+    }
+
+    let cookbookToastTimer = null;
+    function showCookbookToast(message) {
+      const toast = document.getElementById('cookbookToast');
+      if (!toast) return;
+      toast.textContent = message || '';
+      toast.classList.add('show');
+      clearTimeout(cookbookToastTimer);
+      cookbookToastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+    }
+
+    function switchCookbookTab(tab) {
+      COOKBOOK_STATE.tab = tab;
+      document.querySelectorAll('[data-cookbook-tab]').forEach(function (btn) {
+        const on = btn.getAttribute('data-cookbook-tab') === tab;
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.classList.toggle('active', on);
+      });
+      document.querySelectorAll('[data-cookbook-panel]').forEach(function (panel) {
+        const on = panel.getAttribute('data-cookbook-panel') === tab;
+        panel.hidden = !on;
+      });
+    }
+
+    function bindCookbookToolbar() {
+      const input = document.getElementById('cookbookSearchInput');
+      const clear = document.getElementById('cookbookSearchClear');
+      const sort = document.getElementById('cookbookSort');
+      if (input) {
+        input.addEventListener('input', function () {
+          COOKBOOK_STATE.query = input.value;
+          if (clear) clear.hidden = !input.value;
+          renderCookbook();
+        });
+      }
+      if (clear) clear.addEventListener('click', function () {
+        COOKBOOK_STATE.query = '';
+        if (input) input.value = '';
+        clear.hidden = true;
+        renderCookbook();
+      });
+      if (sort) sort.addEventListener('change', function () { COOKBOOK_STATE.sort = sort.value; renderCookbook(); });
+    }
+
+    function bindCookbookCreate() {
+      const form = document.getElementById('cookbookCreateForm');
+      const input = document.getElementById('cookbookCreateInput');
+      const submit = document.getElementById('cookbookCreateBtn');
+      const emptyBtn = document.getElementById('cookbookCreateEmptyBtn');
+      function doCreate() {
+        const value = String((input && input.value) || '').trim();
+        if (!value) { if (input) input.focus(); return; }
+        const collections = getCollections();
+        collections.push({ id: 'col_' + Date.now(), name: value, recipes: [], createdAt: Date.now() });
+        saveCollections(collections);
+        if (input) input.value = '';
+        renderCookbookCollections();
+        switchCookbookTab('collections');
+        showCookbookToast('Collection “' + value + '” created.');
+      }
+      if (form) form.addEventListener('submit', function (e) { e.preventDefault(); doCreate(); });
+      if (submit) submit.addEventListener('click', function (e) { e.preventDefault(); doCreate(); });
+      if (emptyBtn) emptyBtn.addEventListener('click', function () {
+        if (input) { if (!input.value.trim()) input.value = 'My collection'; input.focus(); }
+        doCreate();
+      });
+    }
+
+    function bindCookbookCollections() {
+      const listEl = document.getElementById('cookbookCollectionsList');
+      if (!listEl) return;
+      listEl.addEventListener('click', function (e) {
+        const actionBtn = e.target.closest('[data-collection-action]');
+        if (!actionBtn) return;
+        const action = actionBtn.getAttribute('data-collection-action');
+        const colId = actionBtn.getAttribute('data-collection-id');
+        const collections = getCollections();
+        const col = collections.filter(function (c) { return String(c.id) === String(colId); })[0];
+        if (!col) return;
+        if (action === 'rename') {
+          const input = listEl.querySelector('[data-collection-name-input="' + colId + '"]');
+          const nextName = String((input && input.value) || '').trim();
+          if (!nextName) return;
+          col.name = nextName;
+          saveCollections(collections);
+          renderCookbookCollections();
+          showCookbookToast('Collection renamed.');
+        } else if (action === 'delete') {
+          const btn = actionBtn;
+          if (btn.getAttribute('data-confirmed') !== '1') {
+            btn.setAttribute('data-confirmed', '1');
+            btn.textContent = 'Confirm delete?';
+            setTimeout(function () {
+              if (btn.getAttribute('data-collection-id') === colId && btn.getAttribute('data-confirmed') === '1') {
+                btn.setAttribute('data-confirmed', '');
+                btn.textContent = 'Delete';
+              }
+            }, 4000);
+            return;
+          }
+          saveCollections(collections.filter(function (c) { return String(c.id) !== String(colId); }));
+          renderCookbookCollections();
+          showCookbookToast('Collection deleted. Your recipes are safe.');
+        } else if (action === 'remove') {
+          const recipeName = actionBtn.getAttribute('data-collection-recipe');
+          col.recipes = (col.recipes || []).filter(function (n) { return String(n) !== String(recipeName); });
+          saveCollections(collections);
+          renderCookbookCollections();
+        } else if (action === 'add') {
+          const select = listEl.querySelector('[data-collection-add-select="' + colId + '"]');
+          const value = select ? String(select.value || '') : '';
+          if (value) {
+            const next = (col.recipes || []).map(String);
+            if (!next.some(function (n) { return String(n).toLowerCase() === String(value).toLowerCase(); })) next.push(value);
+            col.recipes = next;
+            saveCollections(collections);
+            renderCookbookCollections();
+          }
+        }
+      });
+    }
+
+    function bindCookbookActions() {
+      const root = document.getElementById('recent');
+      if (!root) return;
+      root.addEventListener('click', function (e) {
+        const openBtn = e.target.closest('[data-cookbook-open]');
+        if (openBtn) {
+          e.stopPropagation();
+          const card = openBtn.closest('[data-cookbook-card]');
+          const name = card ? card.getAttribute('data-cookbook-name') : null;
+          const recipe = resolveCookbookRecipe(name);
+          if (recipe) openRecipeDetails(recipe, 'cookbook', card || null);
+          return;
+        }
+        const saveBtn = e.target.closest('[data-cookbook-save]');
+        if (saveBtn) {
+          e.stopPropagation();
+          const card = saveBtn.closest('[data-cookbook-card]');
+          const name = card ? card.getAttribute('data-cookbook-name') : null;
+          const recipe = resolveCookbookRecipe(name);
+          if (!recipe) return;
+          const wasSaved = isRecipeSaved(recipe);
+          if (wasSaved) showCookbookToast('“' + recipe.name + '” is already in your cookbook.');
+          else {
+            const ok = saveRecipeToSaved(recipe);
+            showCookbookToast(ok ? 'Saved “' + recipe.name + '” to your cookbook.' : 'Could not save — your browser storage may be full.');
+          }
+          return;
+        }
+        const removeBtn = e.target.closest('[data-cookbook-remove]');
+        if (removeBtn) {
+          e.stopPropagation();
+          const card = removeBtn.closest('[data-cookbook-card]');
+          const name = card ? card.getAttribute('data-cookbook-name') : null;
+          const recipe = resolveCookbookRecipe(name);
+          if (!recipe) return;
+          removeRecipeFromSaved(recipe);
+          renderCookbook();
+          showCookbookToast('Removed “' + recipe.name + '” from your cookbook.');
+          return;
+        }
+        const unfavBtn = e.target.closest('[data-cookbook-unfav]');
+        if (unfavBtn) {
+          e.stopPropagation();
+          const card = unfavBtn.closest('[data-cookbook-card]');
+          const name = card ? card.getAttribute('data-cookbook-name') : null;
+          if (name) {
+            toggleFav(name);
+            renderCookbook();
+            showCookbookToast(getFavs().includes(name) ? 'Removed from favourites.' : 'Added to favourites.');
+          }
+          return;
+        }
+        const shareBtn = e.target.closest('[data-cookbook-share]');
+        if (shareBtn) {
+          e.stopPropagation();
+          const card = shareBtn.closest('[data-cookbook-card]');
+          const name = card ? card.getAttribute('data-cookbook-name') : null;
+          const recipe = resolveCookbookRecipe(name);
+          if (!recipe) return;
+          const servings = getDetailTimes(recipe).total ? Math.max(1, parseInt(recipe.servings, 10) || 2) : 2;
+          const lines = (recipe.ingredients || []).map(function (i) { return '- ' + (i.quantity || '') + ' ' + (i.item || ''); });
+          const text = 'Ruvia — ' + recipe.name + '\n' + servings + (servings === 1 ? ' serving' : ' servings') + '\n\nIngredients\n' + lines.join('\n') + '\n\nMade with Ruvia: ' + location.href.split('#')[0] + '#recipe=' + encodeURIComponent(recipe.name);
+          const shareData = { title: 'Ruvia — ' + recipe.name, text: text };
+          const done = function (ok) { showCookbookToast(ok ? 'Recipe copied — share it with your people. 🔗' : 'Could not copy — copy the link from the address bar instead.'); };
+          if (navigator.share) {
+            navigator.share(shareData).then(function () { done(true); }).catch(function () { done(false); });
+            return;
+          }
+          copyText(text).then(function (ok) { done(ok); });
+          return;
+        }
+        const fav = e.target.closest('[data-fav]');
+        if (fav && root.contains(fav)) {
+          e.stopPropagation();
+          toggleFav(fav.getAttribute('data-fav'), fav);
+          renderCookbook();
+          return;
+        }
+      });
+    }
+
+    function renderCookbook() {
+      renderCookbookStats();
+      renderCookbookSaved();
+      renderCookbookFavs();
+      renderCookbookRecent();
+      renderCookbookCollections();
+      const countEl = document.getElementById('cookbookCount');
+      const activePanel = document.querySelector('[data-cookbook-panel]:not([hidden])');
+      let n = 0;
+      if (activePanel) {
+        const grid = activePanel.querySelector('.cookbook-grid');
+        if (grid) n = grid.querySelectorAll('.cookbook-card').length;
+      }
+      if (countEl) countEl.textContent = String(n);
     }
 
     // Mobile nav + hero CTA focus
@@ -4115,7 +4787,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (backBtn) {
         backBtn.textContent = detailsOrigin === 'explore'
           ? '← Back to Explore'
-          : (detailsOrigin === 'recent' ? '← Back to recent recipes' : '← Back to recipes');
+          : (detailsOrigin === 'cookbook' || detailsOrigin === 'recent' ? '← Back to My Recipes' : '← Back to recipes');
       }
 
       // Copy so the saved/generated object is never mutated by the detail view.
@@ -4598,8 +5270,8 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
             if (detailsReturnEl && document.body.contains(detailsReturnEl)) target = detailsReturnEl;
             if (!target) target = document.getElementById('exploreResults');
             if (!target) target = document.getElementById('discover');
-          } else if (detailsOrigin === 'recent') {
-            target = document.getElementById('recent');
+          } else if (detailsOrigin === 'cookbook' || detailsOrigin === 'recent') {
+            target = (detailsReturnEl && document.body.contains(detailsReturnEl)) ? detailsReturnEl : document.getElementById('recent');
           } else {
             target = document.getElementById('generatedHeading');
           }
@@ -4631,7 +5303,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       let recent = [];
       try { recent = JSON.parse(localStorage.getItem('ruvia_recent') || '[]'); } catch (err) {}
       const found = recent.find(r => r.name === btn.dataset.viewRecent);
-      if (found && found.ingredients && found.ingredients.length) openRecipeDetails(found, 'recent');
+      if (found && found.ingredients && found.ingredients.length) openRecipeDetails(found, 'cookbook');
       else document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -4640,7 +5312,12 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     initFilterButtons();
     renderSelectedChips();
     initExplore();
-    renderRecent();
+    bindCookbookActions();
+    bindCookbookToolbar();
+    bindCookbookCollections();
+    bindCookbookCreate();
+    switchCookbookTab('saved');
+    renderCookbook();
 
   </script>
 
