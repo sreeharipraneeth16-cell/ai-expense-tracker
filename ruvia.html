@@ -361,48 +361,97 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 /* Error / notice */
 .error-box{
   background:#FFF1E8;color:#8A3B1F;border:1px solid #F0C4A8;border-radius:14px;
-  padding:16px 18px;margin-bottom:22px;font-size:.92rem;white-space:pre-wrap;display:none;
+  padding:16px 18px;margin-bottom:22px;font-size:.92rem;display:none;
 }
 .error-box.notice{background:var(--sage-soft);color:var(--forest);border-color:#CBDAC3}
+.error-text{white-space:pre-wrap;line-height:1.6}
+.error-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.error-retry{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+  border:1.5px solid var(--forest);background:var(--white);color:var(--forest);
+  font-weight:700;font-size:.82rem;transition:background .18s,color .18s;
+}
+.error-retry:hover{background:var(--forest);color:var(--white)}
 
 /* ---------------------------------------------
    GENERATED RECIPE CARDS
    --------------------------------------------- */
-.results-heading{font-size:1.75rem;font-weight:600;color:var(--forest);margin:38px 0 22px;letter-spacing:-.02em}
+.results-heading{font-size:clamp(1.6rem,3vw,2rem);font-weight:600;color:var(--forest);margin:38px 0 22px;letter-spacing:-.02em;scroll-margin-top:96px}
 .results-heading::after{content:"";display:block;width:44px;height:2.5px;background:var(--terra);border-radius:3px;margin-top:10px}
-#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-bottom:18px}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px;margin-bottom:18px;transition:opacity .3s ease,filter .3s ease;scroll-margin-top:96px}
+#results.is-loading{opacity:.36;filter:saturate(.75);pointer-events:none}
 .card{
   display:flex;flex-direction:column;overflow:hidden;background:var(--white);
-  border:1px solid var(--line);border-radius:var(--radius-lg);
-  box-shadow:0 10px 30px rgba(24,61,50,.07);
+  border:1px solid var(--line);border-radius:28px;
+  box-shadow:0 14px 38px rgba(24,61,50,.08);
   animation:fadeUp .55s ease both;
   transition:transform .3s ease,box-shadow .3s ease;
+  min-width:0;
 }
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
 .card:nth-child(2){animation-delay:.08s}
 .card:nth-child(3){animation-delay:.16s}
-.recipe-img{width:100%;height:210px;object-fit:cover;transition:transform .6s ease}
+.recipe-media{position:relative;height:220px;overflow:hidden;background:var(--forest)}
+.recipe-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,42,34,.52),transparent 58%);pointer-events:none}
+.recipe-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card:hover .recipe-img{transform:scale(1.05)}
-.card-header{color:var(--white);padding:20px 20px 16px;position:relative;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end}
-.card-header h2{margin:0 0 10px;font-size:1.32rem;line-height:1.25;color:var(--white)}
-.card-header .badges{display:flex;gap:8px;flex-wrap:wrap}
-.badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(255,255,255,.16);color:var(--white);border:1px solid rgba(255,255,255,.24)}
-.ingredients-section{padding:18px 20px;border-bottom:1px solid var(--line)}
-.ingredients-section h3,.steps-section h3{margin:0 0 12px;font-size:.98rem;color:var(--forest);font-family:'Inter',sans-serif;font-weight:700;letter-spacing:0}
-.ingredients-list{list-style:none;display:flex;flex-direction:column;gap:7px}
-.ingredient-row{display:flex;align-items:baseline;padding:8px 12px;border-radius:10px;font-size:.88rem;gap:9px}
+.recipe-cuisine,.recipe-time{
+  position:absolute;z-index:1;border-radius:999px;font-weight:700;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.recipe-cuisine{
+  top:14px;left:14px;background:rgba(255,255,255,.94);color:var(--forest);
+  font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;padding:7px 12px;
+}
+.recipe-time{
+  bottom:14px;left:14px;background:rgba(16,42,34,.78);color:var(--white);
+  border:1px solid rgba(255,255,255,.22);font-size:.76rem;padding:6px 12px;
+}
+.card-header{padding:22px 22px 6px;position:relative;min-height:0;display:block}
+.card-kicker{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark);margin-bottom:8px}
+.card-header h2{margin:0 0 8px;font-size:1.45rem;line-height:1.18;color:var(--forest);letter-spacing:-.02em;overflow-wrap:anywhere}
+.card-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin:0 0 14px}
+.card-header .badges{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--sage-soft);color:var(--forest);border:1px solid #DCE5D7}
+.ingredients-section{padding:16px 22px;border-bottom:1px solid var(--line)}
+.ingredients-section h3,.steps-section h3{margin:0 0 11px;font-size:.74rem;color:var(--terra-dark);font-family:'Inter',sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ingredients-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ingredient-row{display:flex;align-items:baseline;padding:8px 11px;border-radius:11px;font-size:.86rem;gap:9px;min-width:0}
 .ingredient-row.have{background:var(--ivory);color:var(--ink)}
-.ingredient-row.have::before{content:"✓";color:var(--forest-2);font-weight:700;flex-shrink:0}
+.ingredient-row.have::before{content:"✓";color:var(--forest-2);font-weight:800;flex-shrink:0}
 .ingredient-row.missing{background:#FBEDE4;color:var(--terra-dark)}
-.ingredient-row .item{font-weight:500;min-width:0}
-.ingredient-row .quantity{font-size:.82rem;opacity:.85;text-align:right;margin-left:auto;flex-shrink:0}
-.ingredient-row .need{font-size:.73rem;opacity:.85;margin-left:6px}
-.steps-section{padding:18px 20px 22px}
-.steps-list{list-style:none;display:flex;flex-direction:column;gap:12px}
-.step-item{display:flex;gap:12px;align-items:flex-start}
-.step-number{width:27px;height:27px;background:var(--forest);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;flex-shrink:0}
-.step-text{color:var(--ink);font-size:.93rem;line-height:1.55}
-.card-tip{background:var(--ivory);border-left:3px solid var(--terra);border-radius:0 10px 10px 0;padding:10px 12px;margin:14px 0 0;font-size:.86rem;color:var(--forest);line-height:1.5}
+.ingredient-row .item{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.ingredient-row .quantity{font-size:.79rem;opacity:.9;text-align:right;margin-left:auto;flex-shrink:0}
+.ingredient-row .need{font-size:.7rem;opacity:.9;margin-left:6px;white-space:nowrap}
+.steps-section{padding:16px 22px 22px}
+.steps-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.step-item{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.step-number{width:26px;height:26px;background:var(--forest);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0}
+.step-text{color:var(--ink);font-size:.9rem;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.step-min{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:700;color:var(--terra-dark);background:#FBEFE6;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.card-tip{background:var(--ivory);border-left:3px solid var(--terra);border-radius:0 10px 10px 0;padding:10px 12px;margin:15px 0 0;font-size:.84rem;color:var(--forest);line-height:1.55}
+.view-recipe-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;
+  padding:13px 20px;border-radius:999px;border:2px solid var(--forest);
+  background:var(--forest);color:var(--white);font-weight:700;font-size:.9rem;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.view-recipe-btn:hover{background:var(--terra-dark);border-color:var(--terra-dark);transform:translateY(-1px)}
+.view-recipe-btn span{transition:transform .18s}
+.view-recipe-btn:hover span{transform:translateX(3px)}
+.results-empty{
+  grid-column:1 / -1;text-align:center;padding:46px 24px;background:var(--white);
+  border:1.5px dashed #D8D2C5;border-radius:26px;color:var(--muted);
+}
+.results-empty .big{font-size:2rem;margin-bottom:8px}
+.results-empty h3{color:var(--forest);font-size:1.3rem;margin-bottom:6px}
+.results-empty p{font-size:.92rem;line-height:1.6;margin-bottom:16px}
+.results-empty button{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;
+  border:2px solid var(--forest);background:var(--white);color:var(--forest);font-weight:700;font-size:.88rem;
+  transition:background .18s,color .18s;
+}
+.results-empty button:hover{background:var(--forest);color:var(--white)}
 
 /* ---------------------------------------------
    SECTIONS
@@ -590,8 +639,62 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+    /* ---------- Premium generation loader ---------- */
+    .cooking-loader{
+      display:flex;align-items:center;gap:24px;
+      padding:clamp(24px,4vw,38px);
+      background:linear-gradient(135deg,#FFFFFF 0%,#FBF6EC 56%,#F2E9DB 100%);
+      border:1px solid var(--line);border-radius:28px;
+      box-shadow:0 18px 48px rgba(24,61,50,.09);
+      margin:0 0 26px;animation:fadeUp .35s ease both;overflow:hidden;position:relative;
+    }
+    .cooking-loader[hidden]{display:none}
+    .cooking-loader::after{
+      content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+      right:-80px;top:-100px;background:radial-gradient(circle,rgba(217,130,91,.16),transparent 68%);
+      pointer-events:none;
+    }
+    .cooking-loader-orbit{
+      width:78px;height:78px;border-radius:50%;flex-shrink:0;position:relative;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(145deg,var(--forest),var(--forest-dark));
+      color:var(--ivory);box-shadow:0 16px 34px rgba(24,61,50,.24);
+    }
+    .cooking-loader-orbit::before{
+      content:"";position:absolute;inset:-9px;border-radius:50%;
+      border:1px solid rgba(217,130,91,.55);
+      animation:loaderPulse 2.2s ease-in-out infinite;
+    }
+    .cooking-loader-orbit::after{
+      content:"";position:absolute;inset:-4px;border-radius:50%;
+      border:2px dashed rgba(24,61,50,.24);
+      animation:loaderRing 8s linear infinite;
+    }
+    .cooking-loader-orbit span{font-family:'Fraunces',Georgia,serif;font-size:1.9rem;line-height:1;position:relative;z-index:1}
+    .cooking-loader-copy{min-width:0;position:relative;z-index:1}
+    .cooking-loader-eyebrow{
+      display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--terra-dark);margin-bottom:7px;
+    }
+    .cooking-loader-message{
+      font-family:'Fraunces',Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.75rem);
+      line-height:1.2;color:var(--forest);margin:0 0 12px;letter-spacing:-.02em;
+      animation:loaderMessageIn .45s ease both;overflow-wrap:anywhere;
+    }
+    .cooking-loader-message.rotating{animation:loaderMessageIn .45s ease both}
+    .cooking-loader-steps{display:flex;gap:7px;margin-bottom:10px}
+    .cooking-loader-steps i{
+      width:26px;height:3px;border-radius:999px;background:#D8D2C5;
+      transition:background .3s,width .3s;
+    }
+    .cooking-loader-steps i.active{background:var(--terra);width:40px}
+    .cooking-loader-note{font-size:.8rem;line-height:1.55;color:var(--muted);margin:0;max-width:58ch}
+    @keyframes loaderPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.09);opacity:1}}
+    @keyframes loaderRing{to{transform:rotate(360deg)}}
+    @keyframes loaderMessageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
     /* ---------- Recipe details ---------- */
-    .details-view{display:none;max-width:1160px;margin:0 auto;padding:28px 20px 60px}
+    .details-view{display:none;max-width:1200px;margin:0 auto;padding:22px 22px 80px}
     .details-view.open{display:block;animation:fadeUp .4s ease both}
     /* Focus mode: hide the homepage while a recipe is open. */
     body.viewing-details .navbar,
@@ -601,69 +704,341 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     body.viewing-details #how,
     body.viewing-details #recent,
     body.viewing-details #footer{display:none !important}
-    .back-btn{background:none;border:none;color:var(--forest);font-weight:700;font-size:.95rem;cursor:pointer;padding:8px 0}
-    .back-btn:hover{color:var(--terra)}
-    .detail-hero{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);margin:14px 0 28px}
-    .detail-hero img{width:100%;height:420px;object-fit:cover;display:block}
-    .detail-hero-overlay{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(15,46,34,.92),rgba(15,46,34,.35) 60%,transparent);color:#fff;padding:70px 28px 24px}
-    .detail-hero-overlay h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin-bottom:8px}
-    .detail-hero-overlay p{opacity:.92;max-width:62ch}
-    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
-    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-    .detail-card{background:#fff;border-radius:var(--radius-lg);border:1px solid #F0E4D3;box-shadow:0 6px 24px rgba(48,40,32,.07);padding:26px}
-    .detail-card h2{color:var(--forest);font-size:1.45rem;margin-bottom:14px}
-    .time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .time-box{background:var(--ivory);border-radius:16px;padding:16px;text-align:center}
-    .time-box .t-ico{font-size:1.3rem} .time-box b{display:block;color:var(--forest);font-size:1.15rem;margin-top:4px} .time-box span{font-size:.82rem;color:var(--muted);font-weight:600}
-    .servings-ctrl{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
-    .servings-ctrl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--forest);background:#fff;color:var(--forest);font-size:1.3rem;font-weight:700;cursor:pointer;transition:all .18s}
-    .servings-ctrl button:hover{background:var(--forest);color:#fff}
-    .servings-count{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--forest);min-width:90px;text-align:center}
-    .progress-track{background:#F0E4D3;border-radius:999px;height:10px;overflow:hidden;margin:8px 0 16px}
-    .progress-fill{background:linear-gradient(90deg,var(--forest-2),var(--terra));height:100%;width:0%;border-radius:999px;transition:width .35s ease}
-    .progress-label{font-size:.85rem;color:var(--muted);font-weight:600}
-    .ing-check{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border-radius:12px;cursor:pointer;transition:background .18s}
-    .ing-check:hover{background:var(--ivory)}
-    .ing-check input{width:20px;height:20px;accent-color:var(--forest);margin-top:2px;flex-shrink:0;cursor:pointer}
-    .ing-check.done .ing-name{text-decoration:line-through;opacity:.55}
-    .ing-qty{margin-left:auto;font-weight:700;color:var(--forest);text-align:right;white-space:nowrap}
-    .ing-note{font-size:.78rem;color:var(--terra-dark)}
-    .cook-step{display:flex;gap:14px;padding:16px;border-radius:16px;border:1px solid #F5EBDC;margin-bottom:12px;transition:all .25s;cursor:pointer}
-    .cook-step.current{border-color:var(--forest);background:var(--ivory);box-shadow:0 8px 24px rgba(27,67,50,.10)}
-    .cook-step.done{opacity:.6} .cook-step.done .step-text{text-decoration:line-through}
-    .cook-step .step-number{width:34px;height:34px}
+    .detail-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 2px 14px;flex-wrap:wrap}
+    .back-btn{
+      display:inline-flex;align-items:center;gap:7px;background:none;border:none;
+      color:var(--forest);font-weight:700;font-size:.92rem;cursor:pointer;padding:8px 0;
+      transition:color .18s,gap .18s;
+    }
+    .back-btn:hover{color:var(--terra-dark);gap:10px}
+    .detail-topbar-note{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .detail-hero{
+      position:relative;border-radius:34px;overflow:hidden;background:var(--forest);
+      box-shadow:0 26px 70px rgba(24,61,50,.18);isolation:isolate;min-height:540px;
+    }
+    .detail-hero-media{position:absolute;inset:0}
+    .detail-hero-media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01)}
+    .detail-hero-scrim{
+      position:absolute;inset:0;z-index:1;
+      background:
+        linear-gradient(90deg,rgba(15,42,33,.94) 0%,rgba(15,42,33,.74) 48%,rgba(15,42,33,.52) 100%),
+        linear-gradient(0deg,rgba(15,42,33,.78) 0%,rgba(15,42,33,.18) 46%,transparent 72%);
+    }
+    .detail-hero-content{
+      position:relative;z-index:2;min-height:540px;max-width:780px;
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:clamp(26px,4.6vw,54px);color:var(--white);min-width:0;
+    }
+    .detail-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+    .detail-cuisine{
+      display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.32);color:var(--white);
+      padding:7px 12px;border-radius:999px;font-size:.68rem;font-weight:800;
+      letter-spacing:.12em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    }
+    .detail-difficulty-badge{
+      display:inline-flex;align-items:center;gap:6px;background:var(--terra);color:var(--white);
+      padding:7px 12px;border-radius:999px;font-size:.68rem;font-weight:800;
+      letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 20px rgba(217,130,91,.28);
+    }
+    .detail-hero h1{
+      font-size:clamp(2.45rem,5.4vw,4.55rem);line-height:.99;color:var(--white);
+      margin:0 0 14px;letter-spacing:-.035em;overflow-wrap:anywhere;text-wrap:balance;
+    }
+    #detailDesc{color:rgba(255,255,255,.9);max-width:56ch;font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.65}
+    .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .detail-hero .tag{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+      padding:6px 11px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--white);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    }
+    .detail-hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .detail-hero-meta span{
+      display:inline-flex;align-items:baseline;gap:5px;background:rgba(15,42,33,.34);
+      border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:999px;
+      font-size:.76rem;color:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    }
+    .detail-hero-meta b{color:var(--white);font-size:.82rem}
+    .detail-actionbar{
+      position:relative;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      background:var(--white);border:1px solid var(--line);border-radius:22px;
+      padding:11px;margin:-27px 18px 0;box-shadow:0 16px 44px rgba(24,61,50,.13);
+    }
+    .detail-actions-primary,.detail-actions-secondary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+    .detail-actions-secondary{margin-left:auto}
+    .action-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer;
+      border:1.5px solid var(--forest);background:var(--forest);color:var(--white);
+      transition:transform .18s,background .18s,border-color .18s,color .18s;font-size:.88rem;
+      white-space:nowrap;
+    }
+    .action-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .action-btn:hover{transform:translateY(-1px);background:var(--terra-dark);border-color:var(--terra-dark)}
+    .action-btn.ghost{background:var(--white);color:var(--forest)}
+    .action-btn.ghost:hover{background:var(--ivory);color:var(--terra-dark);border-color:var(--terra-dark)}
+    .action-btn.saved{background:var(--terra);border-color:var(--terra);color:var(--white)}
+    .action-btn.fav-on{background:#FBEFE6;border-color:var(--terra);color:var(--terra-dark)}
+    .action-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .icon-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:11px 14px;border-radius:999px;border:1px solid var(--line);
+      background:var(--ivory);color:var(--forest);font-weight:700;font-size:.8rem;
+      transition:background .18s,border-color .18s,color .18s;white-space:nowrap;
+    }
+    .icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .icon-btn:hover{background:var(--forest);border-color:var(--forest);color:var(--white)}
+    .share-status{
+      flex-basis:100%;min-height:0;font-size:.79rem;color:var(--forest-2);
+      font-weight:600;padding:0 5px;line-height:1.4;
+    }
+    .share-status:not(:empty){padding-top:2px;padding-bottom:3px}
+    .detail-info-strip{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+      background:var(--white);border:1px solid var(--line);border-radius:22px;
+      margin:24px 0 28px;overflow:hidden;box-shadow:0 12px 34px rgba(24,61,50,.07);
+    }
+    .info-stat{display:flex;align-items:center;gap:11px;padding:17px 15px;border-right:1px solid var(--line);min-width:0}
+    .info-stat:last-child{border-right:none}
+    .info-ico{
+      width:38px;height:38px;border-radius:13px;background:var(--sage-soft);color:var(--forest);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .info-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .info-stat > div{min-width:0}
+    .info-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+    .info-stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.06rem;color:var(--forest);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .recipe-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:26px;align-items:start}
+    .recipe-main,.recipe-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+    .detail-card{
+      background:var(--white);border:1px solid var(--line);border-radius:26px;
+      box-shadow:0 10px 34px rgba(24,61,50,.07);padding:clamp(20px,3vw,30px);min-width:0;
+    }
+    .card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+    .card-eyebrow{display:block;font-size:.66rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--terra-dark);margin-bottom:5px}
+    .detail-card h2{color:var(--forest);font-size:clamp(1.35rem,2.3vw,1.72rem);line-height:1.12;letter-spacing:-.025em}
+    .card-sub{color:var(--muted);font-size:.84rem;line-height:1.6;margin:7px 0 0}
+    .servings-ctrl{display:flex;align-items:center;gap:5px;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:5px;flex-shrink:0}
+    .servings-ctrl button{
+      width:34px;height:34px;border-radius:50%;border:0;background:var(--white);color:var(--forest);
+      font-size:1.15rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:background .18s,color .18s,transform .18s;box-shadow:0 2px 7px rgba(24,61,50,.08);
+    }
+    .servings-ctrl button:hover{background:var(--forest);color:var(--white);transform:scale(1.04)}
+    .servings-count{
+      font-family:'Fraunces',Georgia,serif;font-size:.94rem;font-weight:700;color:var(--forest);
+      min-width:88px;text-align:center;white-space:nowrap;padding:0 2px;
+    }
+    .progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}
+    .progress-label{font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.35}
+    .progress-pct{font-size:.75rem;font-weight:800;color:var(--terra-dark);white-space:nowrap}
+    .progress-track{background:#EFE9DD;border-radius:999px;height:8px;overflow:hidden;margin:7px 0 15px}
+    .progress-fill{background:linear-gradient(90deg,var(--forest),var(--sage));height:100%;width:0%;border-radius:999px;transition:width .35s ease}
+    .steps-card .progress-fill{background:linear-gradient(90deg,var(--terra-dark),var(--terra))}
+    #ingList{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+    .ing-check{
+      display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:14px;
+      cursor:pointer;border:1px solid transparent;transition:background .18s,border-color .18s;
+    }
+    .ing-check:hover{background:var(--ivory);border-color:var(--line)}
+    .ing-check input{
+      width:22px;height:22px;accent-color:var(--forest);margin-top:1px;flex-shrink:0;cursor:pointer;
+    }
+    .ing-check.done{background:var(--sage-soft);border-color:#DCE5D7}
+    .ing-check.done .ing-name{text-decoration:line-through;opacity:.58}
+    .ing-check > span{min-width:0}
+    .ing-name{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+    .ing-qty{margin-left:auto;font-weight:700;color:var(--forest);text-align:right;white-space:nowrap;font-size:.86rem;font-variant-numeric:tabular-nums}
+    .ing-note{font-size:.7rem;color:var(--terra-dark);white-space:nowrap}
+    .card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}
+    .soft-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:10px 16px;border-radius:999px;border:1.5px solid var(--forest);
+      background:var(--white);color:var(--forest);font-weight:700;font-size:.8rem;
+      transition:background .18s,color .18s,transform .18s;
+    }
+    .soft-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .soft-btn:hover{background:var(--forest);color:var(--white);transform:translateY(-1px)}
+    .inline-status{font-size:.76rem;color:var(--forest-2);font-weight:600;min-height:1em;line-height:1.4}
+    .cook-summary{color:var(--muted);font-size:.86rem;margin:7px 0 0;line-height:1.55}
+    .steps-card .progress-head{margin-top:14px}
+    #cookSteps{display:flex;flex-direction:column;gap:11px;margin-top:2px}
+    .cook-step{
+      display:flex;gap:13px;padding:16px 52px 16px 15px;border-radius:18px;
+      border:1px solid #F0E8DC;background:var(--white);position:relative;
+      transition:border-color .22s,background .22s,box-shadow .22s,opacity .22s;cursor:pointer;
+    }
+    .cook-step:hover{background:var(--ivory);border-color:#DDD3C4}
+    .cook-step.current{border-color:var(--terra);background:#FFF9F4;box-shadow:0 10px 28px rgba(217,130,91,.12)}
+    .cook-step.current::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--terra)}
+    .cook-step.done{opacity:.68;background:var(--sage-soft);border-color:#DCE5D7}
+    .cook-step.done .step-text{text-decoration:line-through}
+    .cook-step .step-number{width:34px;height:34px;font-size:.88rem}
     .cook-step.done .step-number{background:var(--terra)}
-    .step-cue{margin-top:8px;font-size:.88rem;color:var(--forest);background:#F1F7EE;border-radius:10px;padding:8px 10px;line-height:1.45}
+    .step-check{
+      position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;
+      border:2px solid #CFD8D0;background:var(--white);color:transparent;
+      display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:800;
+      cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s;
+    }
+    .step-check:hover{border-color:var(--terra);color:var(--terra);transform:scale(1.05)}
+    .cook-step.done .step-check{background:var(--terra);border-color:var(--terra);color:var(--white)}
+    .step-body{min-width:0;flex:1}
+    .step-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark);margin-bottom:3px}
+    .cook-step .step-text{color:var(--ink);font-size:.94rem;line-height:1.58;overflow-wrap:anywhere}
+    .step-cue{
+      margin-top:9px;font-size:.8rem;color:var(--forest);background:#F1F7EE;
+      border-radius:10px;padding:8px 10px;line-height:1.45;
+    }
     .step-cue b{color:var(--forest-2)}
-    .step-min{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;color:var(--terra-dark);background:#FBEFE6;border-radius:999px;padding:3px 9px}
-    .cook-summary{color:var(--muted);font-size:.9rem;margin:-6px 0 14px}
-    .timer-btn{margin-top:8px;background:var(--sand);border:none;color:var(--ink);font-weight:700;font-size:.82rem;padding:7px 13px;border-radius:999px;cursor:pointer}
-    .timer-btn:hover{background:var(--terra);color:#fff}
-    .timer-display{font-variant-numeric:tabular-nums;font-weight:700;color:var(--forest);margin-left:8px}
-    .cook-nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
-    .cook-nav button{padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;border:2px solid var(--forest);background:#fff;color:var(--forest);transition:all .18s}
-    .cook-nav button:hover:not(:disabled){background:var(--forest);color:#fff}
-    .cook-nav button:disabled{opacity:.4;cursor:not-allowed}
-    .nutrition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px}
-    .nutri-box{background:var(--ivory);border-radius:16px;padding:16px 10px;text-align:center}
-    .nutri-box b{display:block;font-size:1.3rem;color:var(--forest)} .nutri-box span{font-size:.8rem;color:var(--muted);font-weight:600}
-    .disclaimer{font-size:.82rem;color:var(--muted);margin-top:12px;font-style:italic}
-    /* Cook's tip card + tip line on recipe cards */
-    .tip-card{background:linear-gradient(135deg,#FFF7EA,#F7EAD7);border:1px solid #EBD6B8}
-    .tip-card p{line-height:1.6;margin:0;color:var(--ink);font-size:.97rem}
-    .tip-ico{font-size:1.3rem;margin-right:8px}
-    .card-tip{background:var(--ivory);border-left:4px solid var(--terra);border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:.88rem;color:var(--forest);line-height:1.5}
-    .sub-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F5EBDC}
-    .sub-row:last-child{border-bottom:none}
-    .sub-arrow{color:var(--terra);font-weight:700}
-    .action-row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
-    .action-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;cursor:pointer;border:2px solid var(--forest);background:var(--forest);color:#fff;transition:all .18s;font-size:.95rem}
-    .action-btn:hover{transform:translateY(-2px)}
-    .action-btn.ghost{background:#fff;color:var(--forest)} .action-btn.ghost:hover{background:var(--ivory)}
-    .action-btn.saved{background:var(--terra);border-color:var(--terra)}
-    .share-status{font-size:.88rem;color:var(--forest-2);font-weight:600;min-height:1.2em}
-    @media (max-width:820px){ .detail-grid{grid-template-columns:1fr} .detail-hero img{height:260px} }
+    .timer-btn{
+      margin-top:9px;background:var(--sand);border:none;color:var(--ink);
+      font-weight:700;font-size:.76rem;padding:7px 12px;border-radius:999px;cursor:pointer;
+      transition:background .18s,color .18s;
+    }
+    .timer-btn:hover{background:var(--terra);color:var(--white)}
+    .timer-btn:disabled{opacity:.75;cursor:default}
+    .timer-display{font-variant-numeric:tabular-nums;font-weight:800;color:var(--forest);margin-left:8px;font-size:.8rem}
+    .cook-nav{display:flex;justify-content:space-between;gap:11px;margin-top:17px}
+    .cook-nav button{
+      padding:11px 20px;border-radius:999px;font-weight:700;cursor:pointer;
+      border:1.5px solid var(--forest);background:var(--white);color:var(--forest);
+      transition:background .18s,color .18s,opacity .18s;font-size:.82rem;
+    }
+    .cook-nav button:hover:not(:disabled){background:var(--forest);color:var(--white)}
+    .cook-nav button:disabled{opacity:.35;cursor:not-allowed}
+    .nutrition-card .card-heading{align-items:center}
+    .estimate-pill{
+      display:inline-flex;align-items:center;gap:5px;background:#FBEFE6;color:var(--terra-dark);
+      border:1px solid #F3D6C5;border-radius:999px;padding:5px 10px;
+      font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;
+    }
+    .nutrition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:15px}
+    .nutri-box{background:var(--ivory);border:1px solid #F0E7DA;border-radius:15px;padding:13px 7px;text-align:center;min-width:0}
+    .nutri-box b{display:block;font-size:1.12rem;color:var(--forest);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .nutri-box span{display:block;font-size:.63rem;color:var(--muted);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+    .nutrition-unavailable{
+      grid-column:1 / -1;background:var(--ivory);border:1px dashed #D8D0C2;border-radius:15px;
+      padding:18px 14px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.6;
+    }
+    .nutrition-unavailable b{display:block;color:var(--forest);font-size:.88rem;margin-bottom:4px}
+    .disclaimer{font-size:.74rem;color:var(--muted);margin-top:12px;font-style:italic;line-height:1.55}
+    /* Substitutions — visually distinct, same editorial language */
+    .subs-card{background:linear-gradient(160deg,#FFFFFF 0%,#FCF6EE 100%);border-color:#EFE2D2}
+    #subList{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+    .sub-row{
+      background:var(--white);border:1px solid #F0E4D5;border-left:3px solid var(--terra);
+      border-radius:15px;padding:13px 14px;min-width:0;
+    }
+    .sub-swap{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px;min-width:0}
+    .sub-from{font-weight:700;color:var(--forest);overflow-wrap:anywhere}
+    .sub-arrow{color:var(--terra);font-weight:800;flex-shrink:0}
+    .sub-to{font-weight:700;color:var(--terra-dark);overflow-wrap:anywhere}
+    .sub-qty{font-size:.68rem;font-weight:700;color:var(--muted);background:var(--ivory);border-radius:999px;padding:3px 8px}
+    .sub-note{font-size:.8rem;color:var(--muted);line-height:1.55;margin:0;overflow-wrap:anywhere}
+    .subs-empty{color:var(--muted);font-size:.84rem;line-height:1.6;margin-top:12px}
+    /* Cooking tips — AI-generated only */
+    .tip-card{
+      background:linear-gradient(150deg,var(--forest) 0%,var(--forest-dark) 100%);
+      border:1px solid rgba(24,61,50,.4);color:#E9EEE9;box-shadow:0 18px 44px rgba(24,61,50,.18);
+    }
+    .tip-card .card-eyebrow{color:var(--sage)}
+    .tip-card h2{color:var(--white)}
+    .tip-mark{
+      width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;
+      color:var(--terra);font-size:1rem;flex-shrink:0;
+    }
+    .tip-list{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+    .tip-item{display:flex;gap:9px;font-size:.86rem;line-height:1.62;color:#E9EEE9;margin:0;overflow-wrap:anywhere}
+    .tip-item::before{content:"✦";color:var(--terra);font-size:.8rem;line-height:1.8;flex-shrink:0}
+    .tip-card .disclaimer{color:#AFC2B7}
+    @media (max-width:1020px){
+      .detail-info-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .info-stat:nth-child(3){border-right:none}
+      .info-stat:nth-child(n+4){border-top:1px solid var(--line)}
+    }
+    @media (max-width:880px){
+      .recipe-layout{grid-template-columns:1fr}
+      .detail-hero{min-height:470px}
+      .detail-hero-content{min-height:470px;max-width:100%}
+    }
+    @media (max-width:820px){
+      .detail-actionbar{margin:-23px 10px 0}
+      .detail-actions-secondary{margin-left:0;width:100%}
+      .detail-actions-secondary .icon-btn{flex:1}
+      .detail-info-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .info-stat:nth-child(3){border-right:1px solid var(--line)}
+      .info-stat:nth-child(2n){border-right:none}
+      .info-stat:nth-child(n+3){border-top:1px solid var(--line)}
+      .info-stat:last-child{grid-column:1 / -1;border-top:1px solid var(--line)}
+    }
+    @media (max-width:640px){
+      .details-view{padding:14px 12px 64px}
+      .detail-topbar-note{display:none}
+      .detail-hero{border-radius:24px;min-height:430px}
+      .detail-hero-content{min-height:430px;padding:24px 20px}
+      .detail-hero h1{font-size:clamp(2.2rem,10vw,3.2rem)}
+      .detail-actionbar{margin:-20px 8px 0;padding:9px;border-radius:18px}
+      .detail-actions-primary{width:100%}
+      .detail-actions-primary .action-btn{flex:1;padding:11px 10px;font-size:.8rem}
+      .detail-actionbar .share-status{text-align:center}
+      .detail-info-strip{margin:18px 0 20px;border-radius:18px}
+      .info-stat{padding:13px 11px;gap:9px}
+      .info-ico{width:34px;height:34px;border-radius:11px}
+      .info-stat b{font-size:.94rem}
+      .info-label{font-size:.56rem}
+      .recipe-layout{gap:16px}
+      .recipe-main,.recipe-side{gap:16px}
+      .detail-card{border-radius:20px;padding:18px}
+      .card-heading{gap:10px}
+      .servings-count{min-width:74px;font-size:.84rem}
+      .servings-ctrl button{width:34px;height:34px}
+      .ing-check{padding:10px;gap:10px}
+      .ing-check input{width:24px;height:24px}
+      .ing-qty{font-size:.8rem}
+      .cook-step{padding:14px 50px 14px 13px}
+      .cook-step .step-number{width:31px;height:31px;font-size:.8rem}
+      .step-check{width:34px;height:34px;right:9px;top:9px;font-size:.92rem}
+      .cook-nav button{flex:1;padding:11px 12px}
+      .nutrition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .cooking-loader{align-items:flex-start;gap:16px;padding:20px 16px;border-radius:22px}
+      .cooking-loader-orbit{width:58px;height:58px}
+      .cooking-loader-orbit span{font-size:1.4rem}
+      .cooking-loader-message{font-size:1.15rem}
+      .cooking-loader-note{font-size:.75rem}
+    }
+    @media print{
+      @page{margin:14mm}
+      body{background:#fff!important;color:#000!important}
+      body.viewing-details .navbar,body.viewing-details .banner,body.viewing-details main#create,
+      body.viewing-details #discover,body.viewing-details #how,body.viewing-details #recent,
+      body.viewing-details #footer{display:none!important}
+      .details-view.open{display:block!important;max-width:100%!important;padding:0!important}
+      .detail-topbar,.detail-actionbar,.back-btn,.servings-ctrl,.card-actions,.cook-nav,
+      .step-check,.timer-btn,.inline-status,.share-status,.detail-actions-primary,
+      .detail-actions-secondary,.cooking-loader,.progress-head,.progress-track,.cook-summary{display:none!important}
+      .detail-hero{min-height:360px!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid}
+      .detail-hero-content{min-height:360px!important;padding:28px!important;max-width:100%!important}
+      .detail-hero h1{font-size:2.5rem!important}
+      .detail-hero-scrim{background:linear-gradient(90deg,rgba(15,42,33,.9),rgba(15,42,33,.35))!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .detail-info-strip{grid-template-columns:repeat(5,1fr)!important;box-shadow:none!important;margin:14px 0!important;break-inside:avoid}
+      .info-stat{border-right:1px solid #ddd!important;border-top:none!important;padding:10px 8px!important}
+      .recipe-layout{display:block!important}
+      .recipe-side{display:block!important}
+      .detail-card{box-shadow:none!important;border:1px solid #ddd!important;padding:16px!important;margin-bottom:14px;break-inside:avoid}
+      .tip-card{background:#fff!important;color:#000!important;border:1px solid #ddd!important}
+      .tip-card h2,.tip-card .card-eyebrow,.tip-item{color:#000!important}
+      .tip-item::before{color:#A85B3A!important}
+      .nutrition-grid{grid-template-columns:repeat(5,1fr)!important}
+      .cook-step{break-inside:avoid;background:#fff!important;box-shadow:none!important}
+      .cook-step.current{background:#fff!important;border-color:#bbb!important}
+      .cook-step.current::before{display:none!important}
+      .cook-step.done{opacity:1!important;background:#fff!important}
+      .tip-mark{display:none!important}
+      .progress-track{border:1px solid #ddd;background:#fff!important}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
 
   
     /* Optional own-key panel */
@@ -862,10 +1237,22 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     </div>
 
     <!-- Error box -->
-    <div id="errorBox" class="error-box"></div>
+    <div id="errorBox" class="error-box" role="alert"></div>
 
     <!-- Generated results -->
     <div class="results-heading" id="generatedHeading">Your recipes</div>
+
+    <!-- Premium loading experience (shown only while the real AI request runs) -->
+    <div class="cooking-loader" id="cookingLoader" role="status" aria-live="polite" aria-label="Generating recipes" hidden>
+      <div class="cooking-loader-orbit" aria-hidden="true"><span>R</span></div>
+      <div class="cooking-loader-copy">
+        <span class="cooking-loader-eyebrow">Ruvia is in the kitchen</span>
+        <p class="cooking-loader-message rotating" id="cookingMessage">Exploring your ingredients...</p>
+        <div class="cooking-loader-steps" id="cookingLoaderDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="cooking-loader-note">Your recipes are generated live by AI from the ingredients above. This usually takes 10–20 seconds.</p>
+      </div>
+    </div>
+
     <div id="results"></div>
   </main>
 
@@ -929,60 +1316,126 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 
   <!-- Recipe details view (filled by JS from real generated data) -->
   <section class="details-view" id="detailsView" aria-label="Recipe details">
-    <button type="button" class="back-btn" id="detailsBack">← Back to recipes</button>
-    <div class="detail-hero">
-      <img id="detailImg" src="" alt="The finished dish" />
-      <div class="detail-hero-overlay">
+    <div class="detail-topbar">
+      <button type="button" class="back-btn" id="detailsBack">← Back to recipes</button>
+      <span class="detail-topbar-note">Ruvia · Recipe card</span>
+    </div>
+
+    <header class="detail-hero">
+      <div class="detail-hero-media">
+        <img id="detailImg" src="" alt="The finished dish" />
+      </div>
+      <div class="detail-hero-scrim" aria-hidden="true"></div>
+      <div class="detail-hero-content">
+        <div class="detail-kicker">
+          <span class="detail-cuisine" id="detailCuisine">Chef's choice</span>
+          <span class="detail-difficulty-badge" id="detailDifficultyBadge">Easy</span>
+        </div>
         <h1 id="detailName">Recipe</h1>
         <p id="detailDesc"></p>
         <div class="tag-row" id="detailTags"></div>
+        <div class="detail-hero-meta">
+          <span>⏱ Prep <b id="heroPrep">—</b></span>
+          <span>🍳 Cook <b id="heroCook">—</b></span>
+          <span>🍽 <b id="heroServes">—</b></span>
+        </div>
       </div>
-    </div>
-    <div class="action-row">
-      <button type="button" class="action-btn" id="detailSaveBtn">♡ Save recipe</button>
-      <button type="button" class="action-btn ghost" id="detailShareBtn">↗ Share recipe</button>
+    </header>
+
+    <div class="detail-actionbar" aria-label="Recipe actions">
+      <div class="detail-actions-primary">
+        <button type="button" class="action-btn" id="detailSaveBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>
+          <span class="btn-label">Save recipe</span>
+        </button>
+        <button type="button" class="action-btn ghost" id="detailFavBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          <span class="btn-label">Favourite</span>
+        </button>
+        <button type="button" class="action-btn ghost" id="detailShareBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+          <span class="btn-label">Share</span>
+        </button>
+      </div>
+      <div class="detail-actions-secondary">
+        <button type="button" class="icon-btn" id="detailPrintBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>
+          Print
+        </button>
+        <button type="button" class="icon-btn" id="detailGenerateBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="2.6"/></svg>
+          Generate another
+        </button>
+      </div>
       <span class="share-status" id="shareStatus" role="status"></span>
     </div>
-    <div class="detail-grid">
-      <div>
-        <div class="detail-card" style="margin-bottom:26px">
-          <h2>Time &amp; difficulty</h2>
-          <div class="time-grid">
-            <div class="time-box"><div class="t-ico">⏱</div><b id="prepTime">—</b><span>Preparation</span></div>
-            <div class="time-box"><div class="t-ico">🍳</div><b id="cookTime">—</b><span>Cooking</span></div>
-            <div class="time-box"><div class="t-ico">✅</div><b id="totalTime">—</b><span>Total time</span></div>
-            <div class="time-box"><div class="t-ico">📊</div><b id="difficulty">—</b><span>Difficulty</span></div>
-          </div>
-          <h2 style="margin-top:26px">Nutrition <span style="font-size:.85rem;color:var(--muted)">(estimate)</span></h2>
-          <div class="nutrition-grid" id="nutritionGrid"></div>
-          <p class="disclaimer">Estimates only — not laboratory-tested. Calculated from ingredient types, per serving at the current serving size.</p>
-        </div>
-        <div class="detail-card tip-card" id="tipCard" style="margin-bottom:26px">
-          <h2>Cook's tip</h2>
-          <p id="tipText"><span class="tip-ico">💡</span></p>
-        </div>
-        <div class="detail-card">
-          <h2>Easy substitutions</h2>
-          <div id="subList"></div>
-          <p class="disclaimer">Substitutions change flavour and texture slightly — adjust seasoning to taste.</p>
-        </div>
+
+    <div class="detail-info-strip" aria-label="Recipe information">
+      <div class="info-stat">
+        <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><span class="info-label">Prep</span><b id="prepTime">—</b></div>
       </div>
-      <div>
-        <div class="detail-card" style="margin-bottom:26px">
-          <h2>Ingredients</h2>
-          <div class="servings-ctrl">
-            <button type="button" id="servMinus" aria-label="Fewer servings">−</button>
-            <span class="servings-count" id="servCount">2 servings</span>
-            <button type="button" id="servPlus" aria-label="More servings">+</button>
+      <div class="info-stat">
+        <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.6 8.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 10Z"/><path d="M8.5 10 10 4m3.5 6L15 4"/><path d="M9 14v2m6-2v2"/></svg></span>
+        <div><span class="info-label">Cook</span><b id="cookTime">—</b></div>
+      </div>
+      <div class="info-stat">
+        <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12 8 9"/><path d="M12 7v5"/></svg></span>
+        <div><span class="info-label">Total</span><b id="totalTime">—</b></div>
+      </div>
+      <div class="info-stat">
+        <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg></span>
+        <div><span class="info-label">Serves</span><b id="detailServes">2</b></div>
+      </div>
+      <div class="info-stat">
+        <span class="info-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>
+        <div><span class="info-label">Difficulty</span><b id="difficulty">—</b></div>
+      </div>
+    </div>
+
+    <div class="recipe-layout">
+      <div class="recipe-main">
+        <div class="detail-card ingredients-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Mise en place</span>
+              <h2>Ingredients</h2>
+            </div>
+            <div class="servings-ctrl" aria-label="Adjust servings">
+              <button type="button" id="servMinus" aria-label="Fewer servings">−</button>
+              <span class="servings-count" id="servCount">2 servings</span>
+              <button type="button" id="servPlus" aria-label="More servings">+</button>
+            </div>
           </div>
-          <div class="progress-label" id="ingProgressLabel">0 of 0 prepared</div>
+          <p class="card-sub">Tick each one off as you gather it. Quantities scale with the serving size.</p>
+          <div class="progress-head">
+            <span class="progress-label" id="ingProgressLabel">0 of 0 ingredients ready</span>
+            <span class="progress-pct" id="ingProgressPct">0%</span>
+          </div>
           <div class="progress-track"><div class="progress-fill" id="ingProgress"></div></div>
           <div id="ingList"></div>
+          <div class="card-actions">
+            <button type="button" class="soft-btn" id="detailCopyBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+              Copy all ingredients
+            </button>
+            <span class="inline-status" id="copyStatus" role="status"></span>
+          </div>
         </div>
-        <div class="detail-card">
-          <h2>Let's cook — step by step</h2>
+
+        <div class="detail-card steps-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Step by step</span>
+              <h2>Method</h2>
+            </div>
+            <span class="estimate-pill" id="stepCountBadge">0 steps</span>
+          </div>
           <p class="cook-summary" id="cookSummary"></p>
-          <div class="progress-label" id="stepProgressLabel">0 of 0 steps done</div>
+          <div class="progress-head">
+            <span class="progress-label" id="stepProgressLabel">0 of 0 steps done</span>
+            <span class="progress-pct" id="stepProgressPct">0%</span>
+          </div>
           <div class="progress-track"><div class="progress-fill" id="stepProgress"></div></div>
           <div id="cookSteps"></div>
           <div class="cook-nav">
@@ -991,6 +1444,42 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           </div>
         </div>
       </div>
+
+      <aside class="recipe-side">
+        <div class="detail-card nutrition-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Per serving</span>
+              <h2>Nutrition</h2>
+            </div>
+            <span class="estimate-pill">Estimate</span>
+          </div>
+          <div class="nutrition-grid" id="nutritionGrid"></div>
+          <p class="disclaimer" id="nutritionNote">Only values provided by the AI are shown — nothing is invented.</p>
+        </div>
+
+        <div class="detail-card subs-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Cook it your way</span>
+              <h2>Easy substitutions</h2>
+            </div>
+          </div>
+          <div id="subList"></div>
+          <p class="disclaimer">Substitutions change flavour and texture slightly — adjust seasoning to taste.</p>
+        </div>
+
+        <div class="detail-card tip-card" id="tipCard">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">From the AI kitchen</span>
+              <h2>Cooking tips</h2>
+            </div>
+            <span class="tip-mark" aria-hidden="true">✦</span>
+          </div>
+          <div class="tip-list" id="tipText"></div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -1199,8 +1688,14 @@ Format:
   "recipes": [
     {
       "name": "Recipe name",
+      "description": "One short, appetising sentence about the finished dish.",
       "time": "25 min",
+      "prepTime": "10 min",
+      "cookTime": "15 min",
+      "totalTime": "25 min",
       "style": "Stir-fry",
+      "cuisine": "North Indian",
+      "difficulty": "Easy",
       "servings": 2,
       "ingredients": [
         {"item": "potato", "quantity": "200 g (2 medium)"},
@@ -1218,7 +1713,11 @@ Format:
         {"text": "Season with salt, cover, and simmer until tender.", "minutes": 10, "cue": "A knife slides through easily"},
         {"text": "Uncover, raise the heat, and toss until dry.", "minutes": 2, "cue": "No watery sauce left"}
       ],
-      "tip": "Cut the potatoes into even pieces so they cook at the same speed."
+      "nutrition": {"calories": 310, "protein": 7, "carbs": 48, "fat": 10, "fibre": 6},
+      "substitutions": [
+        {"from": "potato", "to": "sweet potato", "note": "Slightly sweeter and softer; cook a few minutes longer."}
+      ],
+      "tips": ["Cut the potatoes into even pieces so they cook at the same speed."]
     }
   ]
 }
@@ -1226,7 +1725,9 @@ Format:
 Include EVERY ingredient the cook needs — salt, oil, water and every spice (turmeric, cumin, chilli powder, garam masala, etc.) — each with an exact quantity. Use up to 9 ingredients per recipe, most from the user's list; the basics you list can come from the pantry.
 Write exactly 5 clear steps, in the order you would actually cook them.
 Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.
-"servings" must be a number. Give one short, genuinely useful cooking tip per recipe.
+"servings" must be a number. Give 1–2 genuinely useful cooking tips per recipe in the "tips" array.
+"nutrition" must be a per-serving estimate based on the listed quantities. If you cannot estimate it confidently, omit the "nutrition" object entirely — never invent numbers.
+Add up to 2 "substitutions" only when a real, useful swap exists; otherwise use an empty array. Each one needs "from", "to" and a short "note" explaining the change.
 For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").
 `;
 
@@ -1266,6 +1767,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
 
       // UI state: show loading, hide error, clear old results
       showLoading(true);
+      startCookingLoader();
       errorBox.style.display = 'none';
       resultsEl.innerHTML = '';
 
@@ -1400,7 +1902,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     })();
 
     // ------------------------------------------------------------------
-    // 9. SHOW / HIDE THE LOADING STATE
+    // 9. SHOW / HIDE THE BUTTON LOADING STATE
     // ------------------------------------------------------------------
     function showLoading(show) {
       if (show) {
@@ -1415,11 +1917,104 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     }
 
     // ------------------------------------------------------------------
+    // 9b. PREMIUM GENERATION LOADER
+    // Messages rotate on a timer only while the real request is running.
+    // There are no artificial delays and no placeholder recipes.
+    // ------------------------------------------------------------------
+    const COOKING_MESSAGES = [
+      'Exploring your ingredients...',
+      'Finding the perfect flavor combinations...',
+      'Preparing your recipe...',
+      'Adding the finishing touches...'
+    ];
+    let cookingLoaderTimer = null;
+    let cookingMessageIndex = 0;
+
+    function setCookingLoaderMessage(index) {
+      const msg = document.getElementById('cookingMessage');
+      const dots = document.querySelectorAll('#cookingLoaderDots i');
+      if (msg) {
+        msg.classList.remove('rotating');
+        void msg.offsetWidth;
+        msg.textContent = COOKING_MESSAGES[index];
+        msg.classList.add('rotating');
+      }
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    function startCookingLoader() {
+      const loader = document.getElementById('cookingLoader');
+      if (!loader) return;
+      loader.hidden = false;
+      if (resultsEl) resultsEl.classList.add('is-loading');
+      cookingMessageIndex = 0;
+      setCookingLoaderMessage(0);
+      if (cookingLoaderTimer) clearInterval(cookingLoaderTimer);
+      cookingLoaderTimer = setInterval(function () {
+        cookingMessageIndex = (cookingMessageIndex + 1) % COOKING_MESSAGES.length;
+        setCookingLoaderMessage(cookingMessageIndex);
+      }, 2300);
+    }
+
+    function stopCookingLoader() {
+      const loader = document.getElementById('cookingLoader');
+      if (loader) loader.hidden = true;
+      if (resultsEl) resultsEl.classList.remove('is-loading');
+      if (cookingLoaderTimer) {
+        clearInterval(cookingLoaderTimer);
+        cookingLoaderTimer = null;
+      }
+    }
+
+    // Inline fallback so a blocked food photo never leaves an empty frame.
+    const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183D32"/><stop offset="1" stop-color="#102A22"/></linearGradient></defs>' +
+      '<rect width="800" height="600" fill="url(#g)"/>' +
+      '<circle cx="400" cy="300" r="154" fill="none" stroke="#D9825B" stroke-width="3" opacity=".75"/>' +
+      '<circle cx="400" cy="300" r="116" fill="none" stroke="#FAF8F2" stroke-width="2" opacity=".3"/>' +
+      '<text x="400" y="322" font-family="Georgia,serif" font-size="58" fill="#FAF8F2" text-anchor="middle">Ruvia</text>' +
+      '</svg>'
+    );
+    document.addEventListener('error', function (e) {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && !img.dataset.ruviaFallback) {
+        img.dataset.ruviaFallback = '1';
+        img.src = FALLBACK_IMG;
+        img.classList.add('img-fallback');
+      }
+    }, true);
+
+    // ------------------------------------------------------------------
     // 10. SHOW AN ERROR MESSAGE IN THE RED BOX
     // ------------------------------------------------------------------
     function showError(message) {
+      stopCookingLoader();
       errorBox.classList.remove('notice');
-      errorBox.textContent = message;
+      errorBox.innerHTML = '';
+      const text = document.createElement('div');
+      text.className = 'error-text';
+      text.textContent = message;
+      errorBox.appendChild(text);
+
+      const actions = document.createElement('div');
+      actions.className = 'error-actions';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'error-retry';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', function () {
+        if (!ingredientsText) { ingredientInput.focus(); return; }
+        if (getRecipesBtn.disabled) {
+          showNotice('The free AI is still cooling down. Please wait for the countdown on the main button to finish.');
+          return;
+        }
+        getRecipesBtn.click();
+      });
+      actions.appendChild(retry);
+      errorBox.appendChild(actions);
       errorBox.style.display = 'block';
     }
 
@@ -1434,26 +2029,33 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // 11. RENDER THE 3 RECIPE CARDS
     // ------------------------------------------------------------------
     function renderRecipes(recipes) {
+      stopCookingLoader();
       resultsEl.innerHTML = '';
 
       if (!recipes || recipes.length === 0) {
-        resultsEl.innerHTML = '<p style="text-align:center; color:#C96B45;">No recipes found. Try different ingredients or filters.</p>';
+        resultsEl.innerHTML = `
+          <div class="results-empty">
+            <div class="big" aria-hidden="true">🍽️</div>
+            <h3>No recipes came back</h3>
+            <p>Try a few more ingredients or loosen one of the filters, then ask Ruvia again.</p>
+            <button type="button" data-retry-recipes>↻ Try again</button>
+          </div>`;
+        const retry = resultsEl.querySelector('[data-retry-recipes]');
+        if (retry) retry.addEventListener('click', function () {
+          if (getRecipesBtn.disabled) {
+            showNotice('Please wait for the free AI cooldown to finish, then try again.');
+            return;
+          }
+          getRecipesBtn.click();
+        });
         return;
       }
-
-      // Three different gradient colors for the three cards
-      const gradientThemes = [
-        'linear-gradient(135deg, #183D32, #24523F)',
-        'linear-gradient(135deg, #D9825B, #A85B3A)',
-        'linear-gradient(135deg, #102A22, #183D32)'
-      ];
 
       recipes.forEach((recipe, index) => {
         const card = document.createElement('div');
         card.className = 'card';
 
-        // Build the ingredients HTML: green background for "have", orange for "missing"
-        const ingredientsHtml = (recipe.ingredients || []).map(ing => {
+        const ingredientsHtml = (recipe.ingredients || []).map(function (ing) {
           const haveClass = ing.have ? 'have' : 'missing';
           const needText = ing.have ? '' : '<span class="need">(need to get)</span>';
           return `
@@ -1464,8 +2066,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           `;
         }).join('');
 
-        // Build the steps HTML: numbered green circles
-        const stepsHtml = (recipe.steps || []).map((raw, i) => {
+        const stepsHtml = (recipe.steps || []).map(function (raw, i) {
           const step = normalizeStep(raw);
           return `
           <div class="step-item">
@@ -1475,39 +2076,41 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         `;
         }).join('');
 
-        // Set the background gradient based on card index
-        card.style.background = gradientThemes[index % 3] + '; color: #ffffff;';
-        // But we want the body white, so we only color the header. Reset body:
-        card.style.background = '#ffffff';
-        card.style.color = '#302820';
+        const cardTip = recipe.tip || (Array.isArray(recipe.tips) && recipe.tips[0]) || '';
+        const cuisine = recipe.cuisine || (selectedCuisine !== 'Any' ? selectedCuisine : '') || recipe.style || 'Ruvia recipe';
+        const minutes = parseMinutes(recipe.time);
+        const difficulty = recipe.difficulty || (minutes <= 15 ? 'Easy' : (minutes <= 35 ? 'Medium' : 'Hard'));
+        const serves = recipe.servings || selectedServings;
+        const ingNames = (recipe.ingredients || []).map(function (i) { return i.item; }).filter(Boolean);
+        const desc = recipe.description || ('A ' + (recipe.style || 'home-style') + ' dish with ' +
+          ingNames.slice(0, 3).join(', ') + (ingNames.length > 3 ? ' and more' : '') + '.');
+        const imgSrc = dishImage(recipe.name, index);
 
-        const foodImages = [
-          'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80'
-        ];
-        const imgSrc = foodImages[index % foodImages.length];
         card.innerHTML = `
-          <img class="recipe-img" src="${imgSrc}" alt="${escapeHtml(recipe.name)} — a beautifully plated dish" loading="lazy" />
-          <div class="card-header" style="background: ${gradientThemes[index % 3]};">
+          <div class="recipe-media">
+            <img class="recipe-img" src="${imgSrc}" alt="${escapeHtml(recipe.name)} — a beautifully plated dish" loading="lazy" />
+            <span class="recipe-cuisine">${escapeHtml(cuisine)}</span>
+            <span class="recipe-time">⏱ ${escapeHtml(recipe.time || 'Time varies')}</span>
+          </div>
+          <div class="card-header">
+            <div class="card-kicker">Recipe ${String(index + 1).padStart(2, '0')}</div>
             <h2>${escapeHtml(recipe.name)}</h2>
+            <p class="card-desc">${escapeHtml(desc)}</p>
             <div class="badges">
-              <span class="badge">⏱ ${escapeHtml(recipe.time)}</span>
-              <span class="badge">🍳 ${escapeHtml(recipe.style || 'Any')}</span>
-              <span class="badge">🍽 Serves ${recipe.servings || selectedServings}</span>
+              <span class="badge">🍳 ${escapeHtml(recipe.style || 'Any style')}</span>
+              <span class="badge">🍽 Serves ${escapeHtml(String(serves))}</span>
+              <span class="badge">📊 ${escapeHtml(difficulty)}</span>
             </div>
           </div>
           <div class="ingredients-section">
-            <h3>Ingredients (for ${recipe.servings || selectedServings})</h3>
+            <h3>Ingredients · serves ${escapeHtml(String(serves))}</h3>
             <ul class="ingredients-list">${ingredientsHtml}</ul>
           </div>
           <div class="steps-section">
-            <h3>Instructions</h3>
+            <h3>Method</h3>
             <ol class="steps-list">${stepsHtml}</ol>
-            ${recipe.tip ? '<p class="card-tip">💡 <b>Tip:</b> ' + escapeHtml(recipe.tip) + '</p>' : ''}
-            <button type="button" class="btn-primary" data-open-recipe="${index}" style="margin-top:16px;width:100%;justify-content:center">View full recipe →</button>
+            ${cardTip ? '<p class="card-tip">✦ <b>Cook\'s note:</b> ' + escapeHtml(cardTip) + '</p>' : ''}
+            <button type="button" class="view-recipe-btn" data-open-recipe="${index}">View full recipe <span>→</span></button>
           </div>
         `;
 
@@ -1521,10 +2124,12 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // 12. HELPER: ESCAPE HTML (prevents code injection)
     // ------------------------------------------------------------------
     function escapeHtml(text) {
+      if (text === 0) return '0';
       if (!text) return '';
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+      // Escape quotes too, so values are safe inside HTML attributes.
+      return String(text).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
     }
 
     // ------------------------------------------------------------------
@@ -1712,18 +2317,61 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       grid.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', () => toggleFav(b.dataset.fav, b)));
     }
 
-    // Recently generated — REAL data from this device (localStorage)
+    // Recently generated — REAL data from this device (localStorage).
+    // Keep the complete recipe so "View full recipe" can reopen every field.
     function saveRecent(recipes) {
       let recent = [];
       try { recent = JSON.parse(localStorage.getItem('ruvia_recent') || '[]'); } catch (e) {}
       (recipes || []).forEach(r => {
         if (!r || !r.name) return;
-        recent = recent.filter(x => x.name !== r.name);
-        recent.unshift({ name: r.name, time: r.time || '—', style: r.style || 'Any', servings: r.servings || 2, ingredients: r.ingredients || [], steps: r.steps || [], tip: r.tip || '', at: Date.now() });
+        recent = recent.filter(x => x && String(x.name).toLowerCase() !== String(r.name).toLowerCase());
+        let snapshot;
+        try { snapshot = JSON.parse(JSON.stringify(r)); } catch (e) { snapshot = Object.assign({}, r); }
+        snapshot.at = Date.now();
+        recent.unshift(snapshot);
       });
       recent = recent.slice(0, 9);
       try { localStorage.setItem('ruvia_recent', JSON.stringify(recent)); } catch (e) {}
       renderRecent();
+    }
+
+    // Saved recipes — full recipe objects, separate from the favourite names
+    // used by the homepage hearts. This keeps existing storage compatible.
+    const SAVED_RECIPES_KEY = 'ruvia_saved';
+    function getSavedRecipes() {
+      try {
+        const value = JSON.parse(localStorage.getItem(SAVED_RECIPES_KEY) || '[]');
+        return Array.isArray(value) ? value.filter(function (r) { return r && r.name; }) : [];
+      } catch (e) { return []; }
+    }
+    function savedRecipeIndex(recipe) {
+      if (!recipe || !recipe.name) return -1;
+      const name = String(recipe.name).toLowerCase();
+      return getSavedRecipes().findIndex(function (r) { return String(r.name).toLowerCase() === name; });
+    }
+    function isRecipeSaved(recipe) {
+      return savedRecipeIndex(recipe) >= 0;
+    }
+    function saveRecipeToSaved(recipe) {
+      if (!recipe || !recipe.name) return false;
+      const list = getSavedRecipes();
+      const index = savedRecipeIndex(recipe);
+      let snapshot;
+      try { snapshot = JSON.parse(JSON.stringify(recipe)); } catch (e) { snapshot = Object.assign({}, recipe); }
+      snapshot.savedAt = Date.now();
+      if (index >= 0) list[index] = snapshot;
+      else list.unshift(snapshot);
+      try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) { return false; }
+      if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
+      return true;
+    }
+    function removeRecipeFromSaved(recipe) {
+      if (!recipe || !recipe.name) return false;
+      const name = String(recipe.name).toLowerCase();
+      const next = getSavedRecipes().filter(function (r) { return String(r.name).toLowerCase() !== name; });
+      try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(next)); } catch (e) { return false; }
+      if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
+      return true;
     }
     function renderRecent() {
       const wrap = document.getElementById('recentWrap');
@@ -1767,7 +2415,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     function refreshProfileCounts() {
       const favEl = document.getElementById('profileFavCount');
       const recEl = document.getElementById('profileRecentCount');
-      if (favEl) favEl.textContent = getFavs().length;
+      if (favEl) {
+        const savedCount = typeof getSavedRecipes === 'function' ? getSavedRecipes().length : 0;
+        favEl.textContent = savedCount || getFavs().length;
+      }
       if (recEl) {
         let n = 0;
         try { n = JSON.parse(localStorage.getItem('ruvia_recent') || '[]').length; } catch (e) {}
@@ -1805,18 +2456,23 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     let detailServings = 2;       // current servings (starts at chosen servings)
     let detailBaseServings = 2;   // servings the quantities were written for
     let currentStep = 0;
-    let stepTimer = null;
+    let stepTimer = null;         // kept for older references; per-step timers below
+    let detailCheckedIngredients = new Set();
+    let detailDoneSteps = new Set();
+    let detailStepTimers = {};    // { stepIndex: { remaining, handle } }
 
-    // Food photos by name (relevant-ish rotation, same pool as cards)
-    function dishImage(name) {
+    // Food photos by name (relevant-ish rotation, same pool as cards).
+    // Passing an index guarantees different photos for cards generated together.
+    function dishImage(name, index) {
       const imgs = [
-        'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1400&q=80'
       ];
+      if (typeof index === 'number') return imgs[index % imgs.length];
       let h = 0; for (let i = 0; i < String(name).length; i++) h = (h * 31 + String(name).charCodeAt(i)) % 997;
       return imgs[h % imgs.length];
     }
@@ -1824,39 +2480,46 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // Recalculate a quantity like "200 g (2 medium)" / "1 cup" / "2" for new servings
     function scaleQty(qty, ratio) {
       if (!qty) return '—';
-      let out = String(qty).replace(/(\d+(?:\.\d+)?)/g, (m) => {
+      return String(qty).replace(/(\d+(?:\.\d+)?)/g, function (m) {
         const n = parseFloat(m) * ratio;
         return (Math.round(n * 10) / 10).toString();
       });
-      return out;
     }
 
-    // Rough nutrition estimate from ingredient types (per serving).
-    // Keyword table = general food knowledge, NOT a lab measurement.
-    const NUTRI = [
-      [['egg'], 70, 6, 0.5, 5], [['rice'], 130, 2.5, 28, 0.5], [['pasta'], 160, 6, 30, 1],
-      [['chicken'], 165, 31, 0, 3.5], [['paneer'], 265, 18, 4, 17], [['milk'], 60, 3, 5, 3],
-      [['cheese'], 110, 7, 0.5, 9], [['potato'], 77, 2, 17, 0.1], [['tomato'], 18, 1, 4, 0.2],
-      [['onion'], 40, 1, 9, 0.1], [['bread'], 80, 3, 14, 1], [['oil'], 120, 0, 0, 14],
-      [['butter'], 100, 0.1, 0, 11], [['flour'], 110, 3, 23, 0.3], [['lentil'], 115, 9, 20, 0.4],
-      [['bean'], 110, 8, 20, 0.5], [['vegetable'], 30, 1.5, 5, 0.2], [['spinach'], 23, 3, 4, 0.4]
-    ];
-    function estimateNutrition(ingredients) {
-      let cal = 0, pro = 0, carb = 0, fat = 0, fib = 0;
-      (ingredients || []).forEach(ing => {
-        const name = String(ing.item || '').toLowerCase();
-        let hit = null;
-        for (const row of NUTRI) { if (row[0].some(k => name.includes(k))) { hit = row; break; } }
-        if (!hit) { cal += 35; pro += 1.5; carb += 5; fat += 1; fib += 0.5; return; }
-        cal += hit[1]; pro += hit[2]; carb += hit[3]; fat += hit[4]; fib += 1;
-      });
-      // Crude per-serving scale: totals above are for a whole 2-serving batch on average
-      const per = Math.max(1, Math.round(detailServings));
-      const div = Math.max(1, detailBaseServings);
-      return { cal: Math.round(cal / div * 2 / per * 2), pro: Math.round(pro / div * 2 / per * 10) / 10, carb: Math.round(carb / div * 2 / per * 10) / 10, fat: Math.round(fat / div * 2 / per * 10) / 10, fib: Math.round(fib / div * 2 / per * 10) / 10 };
+    function parseMinutes(t) {
+      const m = String(t || '').match(/(\d+)(?:\s*[–-]\s*(\d+))?/);
+      if (!m) return 25;
+      const a = parseInt(m[1], 10);
+      const b = m[2] ? parseInt(m[2], 10) : a;
+      return Math.max(1, Math.round((a + b) / 2));
+    }
+    function parseOptionalMinutes(value) {
+      if (value === null || value === undefined || value === '') return null;
+      const m = String(value).match(/(\d+)/);
+      if (!m) return null;
+      const n = parseInt(m[1], 10);
+      return isFinite(n) && n > 0 ? n : null;
+    }
+    function formatMinutes(value) { return value ? value + ' min' : '—'; }
+    function servingLabel(n) { return n + (n === 1 ? ' serving' : ' servings'); }
+    function titleCase(value) {
+      const text = String(value || '').trim();
+      return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+    }
+    function getDetailTimes(recipe) {
+      const total = parseOptionalMinutes(recipe.totalTime) || parseOptionalMinutes(recipe.time);
+      const prep = parseOptionalMinutes(recipe.prepTime) || (total ? Math.max(5, Math.round(total * 0.3)) : null);
+      const cook = parseOptionalMinutes(recipe.cookTime) || (total && prep ? Math.max(1, total - prep) : null);
+      return { prep: prep, cook: cook, total: total };
+    }
+    function getDetailDifficulty(recipe, total) {
+      if (recipe.difficulty) return titleCase(recipe.difficulty);
+      if (!total) return '—';
+      return total <= 15 ? 'Easy' : (total <= 35 ? 'Medium' : 'Hard');
     }
 
-    // Practical substitutions (general culinary knowledge)
+    // Practical substitutions (general culinary knowledge, used only when the
+    // AI has not supplied recipe-specific swaps).
     const SUBS = [
       ['egg', 'flaxseed', '1 tbsp ground flax + 3 tbsp water per egg', 'More nutty, slightly denser texture.'],
       ['butter', 'olive oil', 'same amount', 'Lighter, less creamy; fruitier flavour.'],
@@ -1871,51 +2534,94 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     ];
     function findSubs(ingredients) {
       const out = [];
-      (ingredients || []).forEach(ing => {
+      (ingredients || []).forEach(function (ing) {
         const name = String(ing.item || '').toLowerCase();
-        const hit = SUBS.find(s => name.includes(s[0]));
+        const hit = SUBS.find(function (s) { return name.indexOf(s[0]) >= 0; });
         if (hit) out.push({ from: ing.item, to: hit[1], qty: hit[2], note: hit[3] });
       });
       return out.slice(0, 4);
     }
 
-    function parseMinutes(t) { const m = String(t || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 25; }
+    function clearDetailTimers() {
+      Object.keys(detailStepTimers).forEach(function (key) {
+        const state = detailStepTimers[key];
+        if (state && state.handle) clearInterval(state.handle);
+      });
+      detailStepTimers = {};
+      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+    }
 
     function openRecipeDetails(recipe) {
       if (!recipe || !recipe.name) return;
-      detailRecipe = recipe;
-      // Normalise old saved steps (plain text) and new ones ({text, minutes, cue}).
-      detailRecipe.steps = (recipe.steps || []).map(normalizeStep);
-      // Use the servings the quantities were written for; fall back to the
-      // user's chosen size for older saved recipes.
+
+      // Copy so the saved/generated object is never mutated by the detail view.
+      detailRecipe = Object.assign({}, recipe);
+      detailRecipe.ingredients = (recipe.ingredients || []).map(function (ing) {
+        if (typeof ing === 'string') return { item: ing, quantity: '', have: true };
+        return {
+          item: String(ing.item || ing.name || ''),
+          quantity: String(ing.quantity || ing.amount || ''),
+          have: ing.have !== false
+        };
+      }).filter(function (ing) { return ing.item; });
+      detailRecipe.steps = (recipe.steps || []).map(normalizeStep).filter(function (step) { return step.text; });
+
       detailBaseServings = Math.max(1, Math.min(12, parseInt(recipe.servings, 10) || selectedServings || 2));
       detailServings = detailBaseServings;
+      detailCheckedIngredients = new Set();
+      detailDoneSteps = new Set();
       currentStep = 0;
-      if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+      clearDetailTimers();
 
-      document.getElementById('detailImg').src = dishImage(recipe.name);
-      document.getElementById('detailImg').alt = recipe.name;
-      document.getElementById('detailName').textContent = recipe.name;
-      const ingNames = (recipe.ingredients || []).map(i => i.item).filter(Boolean);
-      document.getElementById('detailDesc').textContent =
-        'A ' + (recipe.style || 'home-style') + ' dish made with ' + ingNames.slice(0, 4).join(', ') +
-        (ingNames.length > 4 ? ' and more' : '') + '. Simple, delicious and made from what you already have.';
+      const times = getDetailTimes(detailRecipe);
+      const difficulty = getDetailDifficulty(detailRecipe, times.total);
+      const ingNames = detailRecipe.ingredients.map(function (i) { return i.item; }).filter(Boolean);
+      const cuisine = detailRecipe.cuisine || (selectedCuisine && selectedCuisine !== 'Any' ? selectedCuisine : '') ||
+        detailRecipe.style || "Chef's choice";
+
+      const img = document.getElementById('detailImg');
+      if (img) {
+        img.dataset.ruviaFallback = '';
+        img.src = detailRecipe.image || dishImage(detailRecipe.name);
+        img.alt = detailRecipe.name + ' — the finished dish';
+      }
+      document.getElementById('detailName').textContent = detailRecipe.name;
+      document.getElementById('detailDesc').textContent = detailRecipe.description ||
+        ('A ' + (detailRecipe.style || 'home-style') + ' dish made with ' + ingNames.slice(0, 4).join(', ') +
+          (ingNames.length > 4 ? ' and more' : '') + '. Simple, delicious and made from what you already have.');
+      document.getElementById('detailCuisine').textContent = cuisine;
+      document.getElementById('detailDifficultyBadge').textContent = difficulty;
+
       const tags = [];
-      if (selectedCuisine && selectedCuisine !== 'Any') tags.push(selectedCuisine);
-      if (selectedMeal && selectedMeal !== 'Any') tags.push(selectedMeal);
-      if (recipe.style) tags.push(recipe.style);
-      document.getElementById('detailTags').innerHTML = tags.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
+      [selectedMeal, detailRecipe.style, detailRecipe.difficulty].forEach(function (tag) {
+        if (tag && tag !== 'Any' && tags.indexOf(tag) < 0) tags.push(tag);
+      });
+      document.getElementById('detailTags').innerHTML = tags.map(function (tag) {
+        return '<span class="tag">' + escapeHtml(tag) + '</span>';
+      }).join('');
 
-      const total = parseMinutes(recipe.time);
-      const prep = Math.max(5, Math.round(total * 0.3));
-      const cook = Math.max(5, total - prep);
-      document.getElementById('prepTime').textContent = prep + ' min';
-      document.getElementById('cookTime').textContent = cook + ' min';
-      document.getElementById('totalTime').textContent = total + ' min';
-      document.getElementById('difficulty').textContent = total <= 15 ? 'Easy' : (total <= 35 ? 'Medium' : 'Hard');
+      document.getElementById('prepTime').textContent = formatMinutes(times.prep);
+      document.getElementById('cookTime').textContent = formatMinutes(times.cook);
+      document.getElementById('totalTime').textContent = formatMinutes(times.total);
+      document.getElementById('difficulty').textContent = difficulty;
+      document.getElementById('heroPrep').textContent = formatMinutes(times.prep);
+      document.getElementById('heroCook').textContent = formatMinutes(times.cook);
+      document.getElementById('heroServes').textContent = servingLabel(detailServings);
+      document.getElementById('detailServes').textContent = String(detailServings);
 
-      renderIngredients(); renderSteps(); renderNutrition(); renderSubs(); renderTip(); updateSaveBtn();
-      document.getElementById('shareStatus').textContent = '';
+      renderIngredients();
+      renderSteps();
+      renderNutrition();
+      renderSubs();
+      renderTip();
+      updateSaveBtn();
+      updateFavBtn();
+
+      const shareStatus = document.getElementById('shareStatus');
+      if (shareStatus) shareStatus.textContent = '';
+      const copyStatus = document.getElementById('copyStatus');
+      if (copyStatus) copyStatus.textContent = '';
+
       const view = document.getElementById('detailsView');
       view.classList.add('open');
       document.body.classList.add('viewing-details');
@@ -1926,20 +2632,29 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const ratio = detailServings / detailBaseServings;
       const list = document.getElementById('ingList');
       list.innerHTML = '';
-      (detailRecipe.ingredients || []).forEach((ing, i) => {
+      (detailRecipe.ingredients || []).forEach(function (ing, i) {
+        const checked = detailCheckedIngredients.has(i);
         const row = document.createElement('label');
-        row.className = 'ing-check';
-        row.innerHTML = '<input type="checkbox" data-ing="' + i + '" />' +
+        row.className = 'ing-check' + (checked ? ' done' : '');
+        row.innerHTML = '<input type="checkbox" data-ing="' + i + '"' + (checked ? ' checked' : '') + ' aria-label="' +
+          escapeHtml(ing.item + ' — ' + scaleQty(ing.quantity, ratio)) + '" />' +
           '<span><span class="ing-name">' + escapeHtml(ing.item) + '</span>' +
           (ing.have ? '' : ' <span class="ing-note">(need to get)</span>') + '</span>' +
           '<span class="ing-qty">' + escapeHtml(scaleQty(ing.quantity, ratio)) + '</span>';
         list.appendChild(row);
       });
-      list.querySelectorAll('input[data-ing]').forEach(cb => cb.addEventListener('change', () => {
-        cb.closest('.ing-check').classList.toggle('done', cb.checked);
-        updateIngProgress();
-      }));
-      document.getElementById('servCount').textContent = detailServings + (detailServings === 1 ? ' serving' : ' servings');
+      list.querySelectorAll('input[data-ing]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const index = parseInt(cb.dataset.ing, 10);
+          if (cb.checked) detailCheckedIngredients.add(index);
+          else detailCheckedIngredients.delete(index);
+          cb.closest('.ing-check').classList.toggle('done', cb.checked);
+          updateIngProgress();
+        });
+      });
+      document.getElementById('servCount').textContent = servingLabel(detailServings);
+      document.getElementById('detailServes').textContent = String(detailServings);
+      document.getElementById('heroServes').textContent = servingLabel(detailServings);
       updateIngProgress();
     }
     function updateIngProgress() {
@@ -1947,41 +2662,96 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const done = document.querySelectorAll('#ingList input[data-ing]:checked').length;
       const pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
       document.getElementById('ingProgress').style.width = pct + '%';
-      document.getElementById('ingProgressLabel').textContent = done + ' of ' + boxes.length + ' prepared (' + pct + '%)';
+      document.getElementById('ingProgressPct').textContent = pct + '%';
+      const label = document.getElementById('ingProgressLabel');
+      if (label) {
+        label.textContent = boxes.length && done === boxes.length
+          ? 'All ' + boxes.length + ' ingredients ready'
+          : done + ' of ' + boxes.length + ' ingredients ready';
+      }
+    }
+
+    function setCurrentStep(index) {
+      const steps = (detailRecipe && detailRecipe.steps) || [];
+      if (index < 0 || index >= steps.length) return;
+      currentStep = index;
+      document.querySelectorAll('#cookSteps .cook-step').forEach(function (el, i) {
+        el.classList.toggle('current', i === index);
+        if (i === index) el.setAttribute('aria-current', 'step');
+        else el.removeAttribute('aria-current');
+      });
+      const prev = document.getElementById('stepPrev');
+      const next = document.getElementById('stepNext');
+      if (prev) prev.disabled = index <= 0;
+      if (next) next.disabled = index >= steps.length - 1;
     }
 
     function renderSteps() {
       const wrap = document.getElementById('cookSteps');
       wrap.innerHTML = '';
       const steps = (detailRecipe.steps || []).map(normalizeStep);
-      steps.forEach((step, i) => {
+      if (currentStep >= steps.length) currentStep = Math.max(0, steps.length - 1);
+
+      steps.forEach(function (step, i) {
+        const done = detailDoneSteps.has(i);
         const el = document.createElement('div');
-        el.className = 'cook-step' + (i === currentStep ? ' current' : '');
+        el.className = 'cook-step' + (i === currentStep ? ' current' : '') + (done ? ' done' : '');
         el.dataset.step = i;
-        el.innerHTML = '<div class="step-number">' + (i + 1) + '</div>' +
+        if (i === currentStep) el.setAttribute('aria-current', 'step');
+        el.innerHTML =
+          '<div class="step-number">' + String(i + 1).padStart(2, '0') + '</div>' +
+          '<button type="button" class="step-check" data-step-complete="' + i + '" aria-label="Mark step ' + (i + 1) + ' complete" aria-pressed="' + (done ? 'true' : 'false') + '">✓</button>' +
           '<div class="step-body">' +
+          '<span class="step-label">Step ' + String(i + 1).padStart(2, '0') + '</span>' +
           '<div class="step-text">' + escapeHtml(step.text) + '</div>' +
           (step.cue ? '<div class="step-cue">👀 <b>Look for:</b> ' + escapeHtml(step.cue) + '</div>' : '') +
           (step.minutes > 0
-            ? '<button type="button" class="timer-btn" data-timer="' + step.minutes + '">⏱ Start ' + step.minutes + ' min timer</button><span class="timer-display" data-timer-display></span>'
+            ? '<button type="button" class="timer-btn" data-step-timer="' + i + '" data-timer="' + step.minutes + '">⏱ Start ' + step.minutes + ' min timer</button><span class="timer-display" data-timer-display="' + i + '"></span>'
             : '') +
           '</div>';
-        el.addEventListener('click', (e) => {
-          if (e.target.closest('.timer-btn')) return;
-          el.classList.toggle('done');
-          updateStepProgress();
+
+        el.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
+          setCurrentStep(i);
         });
+
+        const complete = el.querySelector('[data-step-complete]');
+        if (complete) complete.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const nowDone = !detailDoneSteps.has(i);
+          if (nowDone) detailDoneSteps.add(i); else detailDoneSteps.delete(i);
+          el.classList.toggle('done', nowDone);
+          complete.setAttribute('aria-pressed', nowDone ? 'true' : 'false');
+          updateStepProgress();
+          if (nowDone && currentStep === i && i < steps.length - 1) setCurrentStep(i + 1);
+        });
+
+        const timerBtn = el.querySelector('[data-step-timer]');
+        if (timerBtn) timerBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          startStepTimer(timerBtn, i, step.minutes);
+        });
+
+        const timerState = detailStepTimers[i];
+        if (timerState && timerBtn) {
+          const display = el.querySelector('[data-timer-display="' + i + '"]');
+          if (display) display.textContent = timerState.remaining > 0 ? formatTimer(timerState.remaining) : 'Done ✓';
+          if (timerState.handle) { timerBtn.disabled = true; timerBtn.textContent = '⏱ Timer running'; }
+        }
+
         wrap.appendChild(el);
       });
-      wrap.querySelectorAll('[data-timer]').forEach(btn => btn.addEventListener('click', () => startTimer(btn)));
+
       document.getElementById('stepPrev').disabled = currentStep <= 0;
       document.getElementById('stepNext').disabled = currentStep >= steps.length - 1;
+      const badge = document.getElementById('stepCountBadge');
+      if (badge) badge.textContent = steps.length + (steps.length === 1 ? ' step' : ' steps');
       const timed = steps.filter(function (s) { return s.minutes > 0; }).length;
       const summary = document.getElementById('cookSummary');
       if (summary) {
         summary.textContent = steps.length + ' steps' +
           (timed ? ' · ' + timed + ' with one-tap timers' : '') +
-          " · tick each one off as you go";
+          ' · tap a step to focus it, or tick it off';
       }
       updateStepProgress();
     }
@@ -1990,122 +2760,286 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const done = document.querySelectorAll('#cookSteps .cook-step.done').length;
       const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
       document.getElementById('stepProgress').style.width = pct + '%';
-      document.getElementById('stepProgressLabel').textContent = done + ' of ' + steps.length + ' steps done (' + pct + '%)';
+      document.getElementById('stepProgressPct').textContent = pct + '%';
+      document.getElementById('stepProgressLabel').textContent = done + ' of ' + steps.length + ' steps done';
     }
-    function startTimer(btn) {
-      const mins = parseInt(btn.dataset.timer, 10) || 1;
-      const isSec = /sec/i.test(btn.dataset.timerUnit || '') || mins !== parseInt(btn.dataset.timer, 10);
-      let totalSec = mins * 60;
-      const display = btn.parentElement.querySelector('[data-timer-display]');
-      btn.disabled = true;
-      const tick = () => {
-        display.textContent = Math.floor(totalSec / 60) + ':' + String(totalSec % 60).padStart(2, '0');
-        if (totalSec <= 0) { clearInterval(stepTimer); display.textContent = 'Done! ✅'; btn.disabled = false; return; }
-        totalSec--;
+    function formatTimer(seconds) {
+      const safe = Math.max(0, Math.round(seconds));
+      return Math.floor(safe / 60) + ':' + String(safe % 60).padStart(2, '0');
+    }
+    function startStepTimer(btn, index, minutes) {
+      const old = detailStepTimers[index];
+      if (old && old.handle) clearInterval(old.handle);
+      const state = { remaining: Math.max(1, Math.round(minutes * 60)), handle: null };
+      detailStepTimers[index] = state;
+      const displayFor = function () { return document.querySelector('[data-timer-display="' + index + '"]'); };
+      const render = function () {
+        const display = displayFor();
+        if (display) display.textContent = state.remaining > 0 ? formatTimer(state.remaining) : 'Done ✓';
+        if (state.remaining <= 0) {
+          if (state.handle) clearInterval(state.handle);
+          state.handle = null;
+          const currentBtn = document.querySelector('[data-step-timer="' + index + '"]');
+          if (currentBtn) { currentBtn.disabled = false; currentBtn.textContent = '⏱ Start again'; }
+        }
       };
-      tick();
-      if (stepTimer) clearInterval(stepTimer);
-      stepTimer = setInterval(tick, 1000);
+      btn.disabled = true;
+      btn.textContent = '⏱ Timer running';
+      render();
+      state.handle = setInterval(function () {
+        state.remaining--;
+        render();
+      }, 1000);
     }
 
     function renderNutrition() {
-      const n = estimateNutrition(detailRecipe.ingredients);
-      document.getElementById('nutritionGrid').innerHTML =
-        '<div class="nutri-box"><b>' + n.cal + '</b><span>Calories</span></div>' +
-        '<div class="nutri-box"><b>' + n.pro + 'g</b><span>Protein</span></div>' +
-        '<div class="nutri-box"><b>' + n.carb + 'g</b><span>Carbs</span></div>' +
-        '<div class="nutri-box"><b>' + n.fat + 'g</b><span>Fat</span></div>' +
-        '<div class="nutri-box"><b>' + n.fib + 'g</b><span>Fibre</span></div>';
+      const grid = document.getElementById('nutritionGrid');
+      const note = document.getElementById('nutritionNote');
+      const raw = detailRecipe && detailRecipe.nutrition;
+      const n = (typeof normalizeNutrition === 'function' ? normalizeNutrition(raw) : raw) || {};
+      const specs = [
+        ['calories', 'Calories', ''],
+        ['protein', 'Protein', ' g'],
+        ['carbs', 'Carbs', ' g'],
+        ['fat', 'Fat', ' g'],
+        ['fibre', 'Fibre', ' g']
+      ];
+      const present = specs.filter(function (spec) { return n[spec[0]] !== undefined && n[spec[0]] !== null; });
+      if (!present.length) {
+        grid.innerHTML = '<div class="nutrition-unavailable"><b>No nutrition estimate provided</b>' +
+          'This recipe did not include nutrition data, and Ruvia never invents values. ' +
+          'Only AI-provided estimates are shown.</div>';
+        if (note) note.textContent = 'Nutrition data is unavailable for this recipe.';
+        return;
+      }
+      grid.innerHTML = present.map(function (spec) {
+        const value = Math.round(Number(n[spec[0]]) * 10) / 10;
+        return '<div class="nutri-box"><b>' + value + spec[2] + '</b><span>' + spec[1] + '</span></div>';
+      }).join('');
+      if (note) note.textContent = 'Estimated by AI per serving — not laboratory-tested. Only values provided by the AI are shown.';
     }
+
     function renderSubs() {
-      const subs = findSubs(detailRecipe.ingredients);
-      document.getElementById('subList').innerHTML = subs.length
-        ? subs.map(s => '<div class="sub-row"><span style="font-weight:700">' + escapeHtml(s.from) + '</span><span class="sub-arrow">→</span><span><b>' + escapeHtml(s.to) + '</b> <span style="color:var(--muted)">(' + escapeHtml(s.qty) + ')</span><br><span style="font-size:.88rem;color:var(--muted)">' + escapeHtml(s.note) + '</span></span></div>').join('')
-        : '<p style="color:var(--muted)">No common substitutions needed — you have everything for this recipe.</p>';
+      const listEl = document.getElementById('subList');
+      const aiSubs = (detailRecipe && Array.isArray(detailRecipe.substitutions))
+        ? detailRecipe.substitutions.filter(function (s) { return s && s.from && s.to; })
+        : [];
+      const subs = aiSubs.length ? aiSubs : findSubs(detailRecipe && detailRecipe.ingredients);
+      if (!subs.length) {
+        listEl.innerHTML = '<p class="subs-empty">No substitutions were suggested for this recipe. Cook it as written, or use a swap you already trust.</p>';
+        return;
+      }
+      listEl.innerHTML = subs.slice(0, 4).map(function (s) {
+        return '<div class="sub-row">' +
+          '<div class="sub-swap"><span class="sub-from">' + escapeHtml(s.from) + '</span>' +
+          '<span class="sub-arrow">→</span><span class="sub-to">' + escapeHtml(s.to) + '</span>' +
+          (s.qty ? '<span class="sub-qty">' + escapeHtml(s.qty) + '</span>' : '') + '</div>' +
+          (s.note ? '<p class="sub-note">' + escapeHtml(s.note) + '</p>' : '') +
+          '</div>';
+      }).join('');
     }
 
-    // A useful tip even when a recipe came from an older save or the
-    // offline fallback and has no tip of its own.
-    function fallbackTip(recipe) {
-      const text = String((recipe && (recipe.name + ' ' + (recipe.style || ''))) || '').toLowerCase();
-      if (/pasta|noodle|spaghetti|macaroni/.test(text)) return 'Keep a cup of the pasta water — it loosens the sauce if it looks dry.';
-      if (/egg|omelette|omelet|scramble/.test(text)) return 'Take the pan off the heat a little early; eggs keep cooking as they rest.';
-      if (/rice|biryani|pilaf/.test(text)) return 'Cool the cooked rice first so the grains stay separate when you fry them.';
-      if (/curry|masala|stew|soup|dal/.test(text)) return 'Let it rest for two minutes off the heat so the flavours settle.';
-      if (/roast|bake|oven|grill/.test(text)) return 'Leave space between pieces on the tray so they roast instead of steam.';
-      return 'Taste just before serving and adjust the salt — the amounts are a starting point.';
+    function getRecipeTips(recipe) {
+      let tips = [];
+      if (recipe && Array.isArray(recipe.tips)) {
+        tips = recipe.tips.map(function (tip) { return String(tip || '').trim(); }).filter(Boolean);
+      }
+      if (!tips.length && recipe && recipe.tip) tips = [String(recipe.tip).trim()].filter(Boolean);
+      return tips.slice(0, 3);
     }
-
     function renderTip() {
-      const text = (detailRecipe && (detailRecipe.tip || fallbackTip(detailRecipe))) || '';
+      const tips = getRecipeTips(detailRecipe);
       const card = document.getElementById('tipCard');
-      document.getElementById('tipText').innerHTML = '<span class="tip-ico">💡</span> ' + escapeHtml(text);
-      if (card) card.style.display = text ? '' : 'none';
+      const target = document.getElementById('tipText');
+      if (!tips.length) {
+        if (target) target.innerHTML = '';
+        if (card) card.style.display = 'none';
+        return;
+      }
+      if (card) card.style.display = '';
+      target.innerHTML = tips.map(function (tip) {
+        return '<p class="tip-item">' + escapeHtml(tip) + '</p>';
+      }).join('');
     }
 
-    // Servings + / -
+    // Servings + / - (checks are preserved because checked indices live in a Set)
     document.getElementById('servMinus').addEventListener('click', () => {
       if (detailServings <= 1) return;
-      detailServings--; renderIngredients(); renderNutrition();
+      detailServings--;
+      renderIngredients();
+      renderNutrition();
     });
     document.getElementById('servPlus').addEventListener('click', () => {
-      detailServings++; renderIngredients(); renderNutrition();
+      if (detailServings >= 12) return;
+      detailServings++;
+      renderIngredients();
+      renderNutrition();
     });
 
     // Step navigation
     document.getElementById('stepPrev').addEventListener('click', () => {
-      if (currentStep > 0) { currentStep--; renderSteps(); scrollStep(); }
+      if (currentStep > 0) { setCurrentStep(currentStep - 1); scrollStep(); }
     });
     document.getElementById('stepNext').addEventListener('click', () => {
-      if (currentStep < (detailRecipe.steps || []).length - 1) { currentStep++; renderSteps(); scrollStep(); }
+      if (currentStep < ((detailRecipe && detailRecipe.steps) || []).length - 1) { setCurrentStep(currentStep + 1); scrollStep(); }
     });
     function scrollStep() {
       const el = document.querySelector('#cookSteps .cook-step.current');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Save / share
+    // ------------------------------------------------------------------
+    // SAVE / FAVOURITE / SHARE / COPY / PRINT / GENERATE ANOTHER
+    // ------------------------------------------------------------------
     function updateSaveBtn() {
       const btn = document.getElementById('detailSaveBtn');
-      const saved = detailRecipe && getFavs().includes(detailRecipe.name);
-      btn.classList.toggle('saved', !!saved);
-      btn.textContent = saved ? '♥ Saved' : '♡ Save recipe';
+      if (!btn) return;
+      const saved = !!(detailRecipe && isRecipeSaved(detailRecipe));
+      btn.classList.toggle('saved', saved);
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const label = btn.querySelector('.btn-label');
+      if (label) label.textContent = saved ? 'Saved · tap to remove' : 'Save recipe';
     }
-    document.getElementById('detailSaveBtn').addEventListener('click', () => {
+    function updateFavBtn() {
+      const btn = document.getElementById('detailFavBtn');
+      if (!btn) return;
+      const fav = !!(detailRecipe && getFavs().includes(detailRecipe.name));
+      btn.classList.toggle('fav-on', fav);
+      btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      const label = btn.querySelector('.btn-label');
+      if (label) label.textContent = fav ? 'Favourited' : 'Favourite';
+    }
+
+    function setShareStatus(message) {
+      const status = document.getElementById('shareStatus');
+      if (status) status.textContent = message || '';
+    }
+    function setCopyStatus(message) {
+      const status = document.getElementById('copyStatus');
+      if (status) {
+        status.textContent = message || '';
+        if (message) setTimeout(function () { if (status.textContent === message) status.textContent = ''; }, 5000);
+      }
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        area.style.top = '0';
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand ? document.execCommand('copy') : false;
+        document.body.removeChild(area);
+        return !!ok;
+      } catch (e) { return false; }
+    }
+
+    function buildIngredientsText() {
+      if (!detailRecipe) return '';
+      const ratio = detailServings / detailBaseServings;
+      const lines = (detailRecipe.ingredients || []).map(function (ing) {
+        return '- ' + scaleQty(ing.quantity, ratio) + ' ' + ing.item;
+      });
+      return 'Ruvia — ' + detailRecipe.name + '\n' + servingLabel(detailServings) + '\n\nIngredients\n' + lines.join('\n');
+    }
+    function shareUrlForRecipe() {
+      return location.href.split('#')[0] + '#recipe=' + encodeURIComponent(detailRecipe ? detailRecipe.name : '');
+    }
+    function buildShareText() {
+      if (!detailRecipe) return '';
+      return buildIngredientsText() + '\n\nMade with Ruvia: ' + shareUrlForRecipe();
+    }
+
+    document.getElementById('detailSaveBtn').addEventListener('click', function () {
+      if (!detailRecipe) return;
+      const wasSaved = isRecipeSaved(detailRecipe);
+      if (wasSaved) {
+        removeRecipeFromSaved(detailRecipe);
+        setShareStatus('Removed from My Recipes on this device.');
+      } else {
+        const ok = saveRecipeToSaved(detailRecipe);
+        setShareStatus(ok ? 'Saved to My Recipes on this device.' : 'Could not save — browser storage may be full or blocked.');
+      }
+      updateSaveBtn();
+    });
+
+    document.getElementById('detailFavBtn').addEventListener('click', function () {
       if (!detailRecipe) return;
       toggleFav(detailRecipe.name);
-      updateSaveBtn();
-      document.getElementById('shareStatus').textContent = getFavs().includes(detailRecipe.name) ? 'Saved to your favourites on this device. ♥' : 'Removed from favourites.';
+      updateFavBtn();
+      setShareStatus(getFavs().includes(detailRecipe.name) ? 'Added to your favourites. ♥' : 'Removed from favourites.');
     });
-    document.getElementById('detailShareBtn').addEventListener('click', async () => {
+
+    document.getElementById('detailShareBtn').addEventListener('click', async function () {
       if (!detailRecipe) return;
-      const status = document.getElementById('shareStatus');
-      const shareData = { title: 'Ruvia — ' + detailRecipe.name, text: detailRecipe.name + ' (' + (detailRecipe.time || '') + ') — made with Ruvia', url: location.href };
+      const shareData = {
+        title: 'Ruvia — ' + detailRecipe.name,
+        text: buildShareText(),
+        url: shareUrlForRecipe()
+      };
       if (navigator.share) {
-        try { await navigator.share(shareData); status.textContent = 'Shared! 🎉'; return; }
+        try { await navigator.share(shareData); setShareStatus('Shared! 🎉'); return; }
         catch (e) { if (e && e.name === 'AbortError') return; }
       }
-      try {
-        await navigator.clipboard.writeText(location.href.split('#')[0] + '#recipe=' + encodeURIComponent(detailRecipe.name));
-        status.textContent = 'Link copied to clipboard! 🔗';
-      } catch (e) {
-        status.textContent = 'Could not copy link — please copy the address bar manually.';
-      }
+      const ok = await copyText(shareData.text);
+      setShareStatus(ok ? 'Recipe copied — paste it anywhere to share. 🔗' : 'Could not copy — please copy the address bar manually.');
+    });
+
+    document.getElementById('detailCopyBtn').addEventListener('click', async function () {
+      if (!detailRecipe) return;
+      const ok = await copyText(buildIngredientsText());
+      setCopyStatus(ok ? 'Ingredients copied for ' + detailServings + ' ' + (detailServings === 1 ? 'serving' : 'servings') + '.' : 'Could not copy — select the list and copy manually.');
+    });
+
+    document.getElementById('detailPrintBtn').addEventListener('click', function () {
+      if (!detailRecipe) return;
+      setShareStatus('Opening the print dialog…');
+      setTimeout(function () { window.print(); }, 30);
+    });
+
+    document.getElementById('detailGenerateBtn').addEventListener('click', function () {
+      if (!detailRecipe) return;
+      closeRecipeDetails(false);
+      const heading = document.getElementById('generatedHeading');
+      if (heading) setTimeout(function () { heading.scrollIntoView({ behavior: 'smooth' }); }, 30);
+      setTimeout(function () {
+        if (getRecipesBtn.disabled) {
+          showNotice('Free AI is still cooling down. Please wait for the countdown on the main button, then generate again.');
+          return;
+        }
+        getRecipesBtn.click();
+      }, 80);
     });
 
     // Back + openers (generated cards + recent cards)
-    document.getElementById('detailsBack').addEventListener('click', () => {
+    function closeRecipeDetails(scrollToResults) {
+      clearDetailTimers();
       document.getElementById('detailsView').classList.remove('open');
       document.body.classList.remove('viewing-details');
-      // Wait one frame so the homepage is visible before scrolling to it.
-      setTimeout(function () {
-        document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
-      }, 0);
+      if (scrollToResults !== false) {
+        // Wait one frame so the homepage is visible before scrolling to it.
+        setTimeout(function () {
+          document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
+        }, 0);
+      }
+    }
+    document.getElementById('detailsBack').addEventListener('click', function () {
+      closeRecipeDetails(true);
     });
     // Esc also leaves the recipe view.
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.body.classList.contains('viewing-details')) {
-        document.getElementById('detailsBack').click();
+        closeRecipeDetails(true);
       }
     });
     let lastGenerated = [];
@@ -2126,13 +3060,6 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (found && found.ingredients && found.ingredients.length) openRecipeDetails(found);
       else document.getElementById('generatedHeading').scrollIntoView({ behavior: 'smooth' });
     });
-
-    // Run everything when the page loads
-
-    // Run everything when the page loads
-
-    // ------------------------------------------------------------------
-    // Run everything when the page loads
 
     // Run everything when the page loads
     renderChips();
@@ -2173,6 +3100,89 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       };
     }
 
+    // Read a nutrition estimate only when the AI actually supplied numbers.
+    // Missing values stay missing — we never invent them.
+    function nutritionNumber(value) {
+      if (value === null || value === undefined || value === '') return null;
+      const n = parseFloat(String(value).replace(/[^0-9.]/g, ''));
+      return isFinite(n) && n >= 0 ? n : null;
+    }
+    function normalizeNutrition(raw) {
+      if (!raw) return null;
+      const out = {};
+      const add = function (key, value) {
+        const n = nutritionNumber(value);
+        if (n !== null && out[key] === undefined) out[key] = n;
+      };
+      if (Array.isArray(raw)) {
+        raw.forEach(function (entry) {
+          if (!entry || typeof entry !== 'object') return;
+          const label = String(entry.label || entry.name || entry.nutrient || '').toLowerCase();
+          const value = entry.value !== undefined ? entry.value : entry.amount;
+          if (/cal|energy/.test(label)) add('calories', value);
+          else if (/protein/.test(label)) add('protein', value);
+          else if (/carb/.test(label)) add('carbs', value);
+          else if (/fat/.test(label)) add('fat', value);
+          else if (/fib/.test(label)) add('fibre', value);
+        });
+      } else if (typeof raw === 'object') {
+        const map = {
+          calories: ['calories', 'kcal', 'cal', 'energy'],
+          protein: ['protein', 'proteins'],
+          carbs: ['carbs', 'carbohydrates', 'carbohydrate'],
+          fat: ['fat', 'fats'],
+          fibre: ['fibre', 'fiber', 'fibres', 'fibers']
+        };
+        Object.keys(map).forEach(function (key) {
+          for (let i = 0; i < map[key].length; i++) {
+            const name = map[key][i];
+            if (raw[name] !== undefined && raw[name] !== null && raw[name] !== '') {
+              add(key, raw[name]);
+              break;
+            }
+          }
+        });
+      } else if (typeof raw === 'string') {
+        const text = raw;
+        const grab = function (re) { const m = text.match(re); return m ? m[1] : null; };
+        add('calories', grab(/(?:calories|kcal|energy)[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
+        add('protein', grab(/protein[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
+        add('carbs', grab(/(?:carbs|carbohydrates?)[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
+        add('fat', grab(/fat[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
+        add('fibre', grab(/(?:fibre|fiber)[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
+      }
+      return Object.keys(out).length ? out : null;
+    }
+
+    function normalizeTips(r) {
+      let tips = [];
+      if (Array.isArray(r.tips)) {
+        tips = r.tips.map(function (tip) {
+          if (typeof tip === 'string') return tip.trim();
+          if (tip && typeof tip === 'object') return String(tip.text || tip.tip || tip.note || '').trim();
+          return '';
+        }).filter(Boolean);
+      } else if (typeof r.tips === 'string' && r.tips.trim()) {
+        tips = [r.tips.trim()];
+      }
+      if (!tips.length && r.tip) tips = [String(r.tip).trim()].filter(Boolean);
+      return tips.slice(0, 3);
+    }
+
+    function normalizeSubstitutions(r) {
+      const raw = r.substitutions || r.subs || [];
+      if (!Array.isArray(raw)) return [];
+      return raw.map(function (s) {
+        if (!s || typeof s !== 'object') return null;
+        return {
+          from: String(s.from || s.original || s.ingredient || s.item || '').trim(),
+          to: String(s.to || s.alternative || s.swap || s.suggestion || '').trim(),
+          note: String(s.note || s.explanation || s.reason || s.why || '').trim(),
+          qty: String(s.quantity || s.amount || s.qty || '').trim()
+        };
+      }).filter(function (s) { return s && s.from && s.to; }).slice(0, 4);
+    }
+
     // Clean up one recipe object so the page always gets usable data,
     // even if the AI forgets a field or writes ingredients as plain text.
     function normalizeRecipe(r) {
@@ -2190,6 +3200,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       }) : [];
       // How many people the written quantities are for (1-12, default 2).
       const servings = Math.max(1, Math.min(12, parseInt(r.servings, 10) || 2));
+      const tips = normalizeTips(r);
       return {
         name: String(r.name),
         time: String(r.time || ''),
@@ -2197,7 +3208,17 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         servings: servings,
         ingredients: ingredients,
         steps: steps,
-        tip: String(r.tip || r.tipText || r.note || '')
+        tip: tips[0] || String(r.tip || r.tipText || r.note || ''),
+        tips: tips,
+        cuisine: String(r.cuisine || r.category || ''),
+        difficulty: String(r.difficulty || r.level || ''),
+        prepTime: r.prepTime !== undefined && r.prepTime !== null ? String(r.prepTime) : '',
+        cookTime: r.cookTime !== undefined && r.cookTime !== null ? String(r.cookTime) : '',
+        totalTime: r.totalTime !== undefined && r.totalTime !== null ? String(r.totalTime) : '',
+        description: String(r.description || r.desc || ''),
+        image: String(r.image || ''),
+        nutrition: normalizeNutrition(r.nutrition || r.estimatedNutrition || r.nutrients),
+        substitutions: normalizeSubstitutions(r)
       };
     }
 
@@ -2467,14 +3488,17 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         fi++;
       }
       // Give fallback recipes the same shape as AI recipes, so the details
-      // page always has servings, a cook's tip and four steps to show.
+      // page has servings and enough steps. These are on-device ideas, not AI
+      // output, so we deliberately do not attach invented tips or nutrition.
       return recipes.slice(0, 3).map(function (r) {
         const steps = (r.steps || []).slice();
         if (steps.length && steps.length < 4) steps.push('Taste, adjust the seasoning, and serve.');
         return Object.assign({}, r, {
           servings: selectedServings || 2,
           steps: steps,
-          tip: r.tip || 'Taste before serving and adjust the salt — the amounts are a starting point.'
+          tip: r.tip || '',
+          tips: Array.isArray(r.tips) ? r.tips : [],
+          source: 'local'
         });
       });
     }
@@ -2517,6 +3541,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       label.textContent = '✨ Thinking...';
       if (mainLabel) mainLabel.textContent = '✨ Thinking... (10–20 seconds)';
       errorBox.style.display = 'none';
+      startCookingLoader();
       // Keep old results on screen until new ones arrive.
       let uniqueItems = [];
       const controller = new AbortController();
@@ -2548,9 +3573,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           ". Make exactly " + selectedServings + " servings per recipe. " +
           "Include EVERY ingredient the cook needs - including salt, oil, water and every spice (such as turmeric, cumin, chilli powder, garam masala) with an exact quantity. " +
           "Use up to 9 ingredients per dish, most from the list. The user has basic spices at home, but they must still appear in the list. " +
-          "Reply with ONLY a JSON array. Each recipe: name, time (like 25 min), style, servings (number), " +
+          "Reply with ONLY a JSON array. Each recipe: name, description (one short appetising sentence), time (like 25 min), prepTime, cookTime, totalTime, style, cuisine, difficulty, servings (number), " +
           "ingredients (array of {item, quantity}), steps (exactly 5 objects with keys text (one clear action, max 18 words), minutes (whole number, 0 if instant), cue (what to look for, max 8 words)), " +
-          "tip (one short, useful sentence). No other text.";
+          "nutrition (optional per-serving object {calories, protein, carbs, fat, fibre} - include only if you can estimate it confidently from the quantities, otherwise omit it completely and never invent numbers), " +
+          "substitutions (optional array of up to 2 {from, to, note}, only real useful swaps), tips (1-2 short, genuinely useful cooking tips). No other text.";
 
         function rateLimitError(seconds) {
           const e = new Error('Free AI allows about one request every 45 seconds to stay free for everyone.');
@@ -2663,6 +3689,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           mainBtn.disabled = false;
         }
       } finally {
+        stopCookingLoader();
         btn.disabled = false;
         label.textContent = '✨ Free AI — no key needed';
         if (mainBtn && !mainBtn.disabled && mainLabel) {
