@@ -1511,6 +1511,9 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
       .cookbook-sort{justify-content:space-between}
       .cookbook-count{text-align:center}
     }
+    @media (max-width:1020px){
+      .profile-grid{grid-template-columns:1fr}
+    }
     @media (max-width:640px){
       .cookbook-grid{grid-template-columns:1fr}
       .cookbook-stat{padding:15px}
@@ -1521,6 +1524,64 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
       .cookbook-add-row{flex-direction:column}
       .cookbook-add-row .cookbook-mini-btn{width:100%}
     }
+    /* ---------------------------------------------
+       PERSONAL PROFILE, PREFERENCES, STATS & SETTINGS
+       --------------------------------------------- */
+    .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+    .profile-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 12px 34px rgba(24,61,50,.07);overflow:hidden;display:flex;flex-direction:column}
+    .profile-card .dish-img-wrap{aspect-ratio:16/8}
+    .profile-card .dish-img{height:170px}
+    .profile-form{display:grid;gap:13px;margin-top:16px}
+    .profile-row{display:grid;gap:6px}
+    .profile-row label,.profile-label-text{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .profile-row input,.profile-row select{
+      font:inherit;font-size:.92rem;color:var(--ink);background:var(--white);border:1.5px solid var(--line);
+      border-radius:12px;padding:11px 14px;outline:none;min-width:0;width:100%;
+    }
+    .profile-row input:focus,.profile-row select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
+    .profile-checks{display:flex;flex-wrap:wrap;gap:8px}
+    .profile-checks label{
+      display:inline-flex;align-items:center;gap:7px;background:var(--ivory);border:1px solid var(--line);
+      border-radius:999px;padding:7px 13px;font-size:.84rem;font-weight:600;color:var(--ink);cursor:pointer;
+    }
+    .profile-checks input{accent-color:var(--forest);width:15px;height:15px}
+    .profile-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .profile-note-text{font-size:.78rem;color:var(--muted);line-height:1.55}
+    .profile-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    .profile-stat{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-align:center}
+    .profile-stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.55rem;color:var(--forest);line-height:1.1}
+    .profile-stat span{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+    [data-theme="dark"]{
+      --ivory:#151A16;
+      --forest:#E8EFE5;
+      --forest-2:#D3E0D0;
+      --forest-dark:#0C120D;
+      --sage:#8FA38B;
+      --sage-soft:#212A23;
+      --terra:#E08A63;
+      --terra-dark:#EB956F;
+      --sand:#232B26;
+      --ink:#E9EFE7;
+      --muted:#9AA79D;
+      --line:#2C362F;
+      --white:#1B211D;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --shadow-hover:0 28px 70px rgba(0,0,0,.55);
+    }
+    [data-theme="dark"] body{background:var(--ivory)}
+    [data-theme="dark"] .section-head h2,[data-theme="dark"] .cookbook-stat b,[data-theme="dark"] .cookbook-tab.active{background:var(--forest);color:var(--forest-dark)}
+    [data-theme="dark"] .cookbook-tab.active{color:#0C120D}
+    [data-theme="dark"] .cookbook-tab{color:var(--muted)}
+    [data-theme="dark"] .cookbook-toolbar{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .cookbook-stat{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .cookbook-collection{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .cookbook-create{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .cookbook-empty{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .profile-card{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .profile-stat{background:var(--sage-soft);border-color:var(--line)}
+    [data-theme="dark"] .profile-row input,.data-theme input{background:var(--sage-soft);color:var(--ink);border-color:var(--line)}
+    [data-theme="dark"] .profile-checks label{background:var(--sage-soft);border-color:var(--line);color:var(--ink)}
+
     @media print{
       @page{margin:14mm}
       body{background:#fff!important;color:#000!important}
@@ -1577,6 +1638,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
         <a href="#top" aria-current="page">Home</a>
         <a href="#discover">Explore</a>
         <a href="#recent">My Recipes</a>
+        <a href="#profile">Profile</a>
         <div class="profile-wrap">
           <button type="button" class="nav-profile-btn" id="profileBtn" aria-expanded="false" aria-controls="profilePop" aria-haspopup="true">Profile</button>
           <div class="profile-pop" id="profilePop" role="dialog" aria-label="Your local profile" hidden>
@@ -2068,6 +2130,209 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     </div>
   </section>
 
+  <!-- Personal cooking profile, cooking preferences, personal stats and settings -->
+  <section class="section profile" id="profile" aria-label="Your cooking profile">
+    <div class="section-head">
+      <div class="section-label">Made for you</div>
+      <h2>Your cooking profile.</h2>
+      <p>Your tastes, preferences and personal stats — all kept privately on this device.</p>
+    </div>
+
+    <div class="profile-grid">
+      <article class="cookbook-card profile-card" id="profileEditorCard">
+        <div class="dish-img-wrap">
+          <img class="dish-img" id="profileAvatarImg" src="" alt="Your cooking avatar" />
+          <span class="cat-badge">Chef</span>
+        </div>
+        <div class="dish-body">
+          <h3>Your cooking profile</h3>
+          <p class="dish-desc">Tell Ruvia about your taste, skill and table.</p>
+          <div class="profile-form">
+            <div class="profile-row">
+              <label for="profileAvatar">Avatar</label>
+              <select id="profileAvatar">
+                <option value="🥑">🥑</option>
+                <option value="👨‍🍳">👨‍🍳</option>
+                <option value="👩‍🍳">👩‍🍳</option>
+                <option value="👩‍🍎">👩‍🍎</option>
+                <option value="🧑‍🍳">🧑‍🍳</option>
+                <option value="🥘">🥘</option>
+                <option value="🍛">🍛</option>
+                <option value="🥗">🥗</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileName">Display name</label>
+              <input id="profileName" type="text" maxlength="40" placeholder="e.g. Riya" autocomplete="off" />
+            </div>
+            <div class="profile-row">
+              <label for="profileBio">Cooking bio</label>
+              <input id="profileBio" type="text" maxlength="120" placeholder="e.g. Weeknight curry enthusiast" autocomplete="off" />
+            </div>
+            <div class="profile-row">
+              <label for="profileFavCuisine">Favourite cuisine</label>
+              <select id="profileFavCuisine">
+                <option value="Any">Any</option>
+                <option value="Italian">Italian</option>
+                <option value="Indian">Indian</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Mexican">Mexican</option>
+                <option value="Mediterranean">Mediterranean</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Middle Eastern">Middle Eastern</option>
+                <option value="American">American</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileDiet">Dietary preference</label>
+              <select id="profileDiet">
+                <option value="Any">No preference</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Non-vegetarian">Non-vegetarian</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileSkill">Cooking skill</label>
+              <select id="profileSkill">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileSpice">Preferred spice level</label>
+              <select id="profileSpice">
+                <option value="Mild">Mild</option>
+                <option value="Medium">Medium</option>
+                <option value="Hot">Hot</option>
+                <option value="Extra hot">Extra hot</option>
+              </select>
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="action-btn" id="profileSaveBtn">Save profile</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cookbook-card profile-card" id="profilePrefsCard">
+        <div class="dish-img-wrap">
+          <img class="dish-img" src="" alt="Personalised cooking preferences" />
+          <span class="cat-badge">Tune</span>
+        </div>
+        <div class="dish-body">
+          <h3>Cooking preferences</h3>
+          <p class="dish-desc">Personalise what Ruvia cooks for you.</p>
+          <div class="profile-form">
+            <div class="profile-row">
+              <label for="profileDietPref">Dietary preference</label>
+              <select id="profileDietPref">
+                <option value="Any">No preference</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Non-vegetarian">Non-vegetarian</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label-text">Favourite cuisines</span>
+              <div class="profile-checks" id="profileCuisineChecks">
+                <label><input type="checkbox" value="Italian" /> Italian</label>
+                <label><input type="checkbox" value="Indian" /> Indian</label>
+                <label><input type="checkbox" value="Chinese" /> Chinese</label>
+                <label><input type="checkbox" value="Mexican" /> Mexican</label>
+                <label><input type="checkbox" value="Mediterranean" /> Mediterranean</label>
+                <label><input type="checkbox" value="Japanese" /> Japanese</label>
+                <label><input type="checkbox" value="Middle Eastern" /> Middle Eastern</label>
+                <label><input type="checkbox" value="American" /> American</label>
+              </div>
+            </div>
+            <div class="profile-row">
+              <label for="profileSpicePref">Spice tolerance</label>
+              <select id="profileSpicePref">
+                <option value="Mild">Mild</option>
+                <option value="Medium">Medium</option>
+                <option value="Hot">Hot</option>
+                <option value="Extra hot">Extra hot</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileTimePref">Preferred cooking time</label>
+              <select id="profileTimePref">
+                <option value="Any">No preference</option>
+                <option value="under 15 min">Under 15 min</option>
+                <option value="under 30 min">Under 30 min</option>
+                <option value="under 45 min">Under 45 min</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileDiffPref">Cooking difficulty</label>
+              <select id="profileDiffPref">
+                <option value="Any">No preference</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="profile-row">
+              <label for="profileAvoidPref">Allergens &amp; ingredients to avoid</label>
+              <input id="profileAvoidPref" type="text" maxlength="200" placeholder="e.g. nuts, dairy, gluten" autocomplete="off" />
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="action-btn" id="profilePrefsSaveBtn">Save preferences</button>
+            </div>
+            <p class="profile-note-text">Allergies are treated separately from ordinary dislikes and are never guessed around blindly.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="cookbook-card profile-card" id="profileStatsCard">
+        <div class="dish-img-wrap">
+          <img class="dish-img" src="" alt="Your personal cooking stats" />
+          <span class="cat-badge">Stats</span>
+        </div>
+        <div class="dish-body">
+          <h3>Your personal stats</h3>
+          <p class="dish-desc">Real numbers from your own cooking journey.</p>
+          <div class="profile-stats-grid">
+            <div class="profile-stat"><b id="profileStatGenerations">0</b><span>Recipes generated</span></div>
+            <div class="profile-stat"><b id="profileStatSaved">0</b><span>Saved recipes</span></div>
+            <div class="profile-stat"><b id="profileStatFavs">0</b><span>Favourites</span></div>
+            <div class="profile-stat"><b id="profileStatCuisine">—</b><span>Most used cuisine</span></div>
+            <div class="profile-stat"><b id="profileStatRecent">0</b><span>Recently explored</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cookbook-card profile-card" id="profileSettingsCard">
+        <div class="dish-img-wrap">
+          <img class="dish-img" src="" alt="Ruvia personal settings" />
+          <span class="cat-badge">Settings</span>
+        </div>
+        <div class="dish-body">
+          <h3>Settings &amp; data</h3>
+          <p class="dish-desc">Personalise appearance and manage your private data.</p>
+          <div class="profile-form">
+            <div class="profile-row">
+              <label for="profileTheme">Theme preference</label>
+              <select id="profileTheme">
+                <option value="light">Ivory &amp; forest (light)</option>
+                <option value="dark">Deep forest (dark)</option>
+              </select>
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="action-btn" id="profileExportBtn">Export my data</button>
+              <button type="button" class="action-btn ghost" id="profileClearRecentBtn">Clear recently explored</button>
+              <button type="button" class="action-btn ghost" id="profileClearSavedBtn">Clear saved recipes</button>
+              <button type="button" class="action-btn ghost" id="profileResetPrefsBtn">Reset preferences</button>
+            </div>
+            <p class="profile-note-text">Everything stays on this device. Ruvia sends only your ingredient list to the AI provider when you generate — never your profile data or API keys.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- Recipe details view (filled by JS from real generated data) -->
   <section class="details-view" id="detailsView" aria-label="Recipe details">
     <div class="detail-topbar">
@@ -2303,6 +2568,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     let selectedSpice = "Any";            // spice level
     let selectedServings = 2;             // default 2 servings
     let selectedMeal = "Any";             // meal type
+    let selectedDifficulty = "Any";       // Any | Easy | Medium | Hard
 
     // ------------------------------------------------------------------
     // 3. DOM ELEMENTS (references to HTML elements)
@@ -2431,6 +2697,14 @@ Filters:`;
       prompt += `\n- Servings: exactly ${selectedServings}`;
       if (selectedMeal !== 'Any') {
         prompt += `\n- Meal type: ${selectedMeal}`;
+      }
+      if (selectedDifficulty !== 'Any') {
+        prompt += `\n- Preferred difficulty: ${selectedDifficulty}`;
+      }
+      const profileForPrompt = (typeof getProfile === 'function') ? getProfile() : null;
+      const avoidList = (profileForPrompt && profileForPrompt.allergens) ? String(profileForPrompt.allergens).split(',').map(s => s.trim()).filter(s => s.length > 0) : [];
+      if (avoidList.length) {
+        prompt += `\n- Avoid these ingredients entirely: ${avoidList.join(', ')}`;
       }
 
       // Tell the AI exactly what JSON to return
@@ -3034,6 +3308,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       });
       refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
+      if (typeof renderProfileStats === 'function') renderProfileStats();
     }
     function favButton(name) {
       const active = getFavs().includes(name);
@@ -4151,6 +4426,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) { return false; }
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
+      if (typeof renderProfileStats === 'function') renderProfileStats();
       return true;
     }
     function removeRecipeFromSaved(recipe) {
@@ -4160,6 +4436,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       try { localStorage.setItem(SAVED_RECIPES_KEY, JSON.stringify(next)); } catch (e) { return false; }
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
+      if (typeof renderProfileStats === 'function') renderProfileStats();
       return true;
     }
     // ---------------------------------------------
@@ -4621,6 +4898,201 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         if (grid) n = grid.querySelectorAll('.cookbook-card').length;
       }
       if (countEl) countEl.textContent = String(n);
+    }
+
+    // ------------------------------------------------------------------
+    // PERSONAL PROFILE, COOKING PREFERENCES, PERSONAL STATS & SETTINGS
+    // Everything personal lives in localStorage next to the saved recipes.
+    // ------------------------------------------------------------------
+    const PROFILE_KEY = 'ruvia_profile';
+    const GENERATIONS_KEY = 'ruvia_generations';
+
+    function defaultProfile() {
+      return {
+        name: 'Home cook',
+        bio: 'New to Ruvia — ready to taste something wonderful.',
+        avatar: '🥑',
+        favCuisine: 'Any',
+        diet: 'Any',
+        skill: 'Beginner',
+        spice: 'Medium',
+        prefTime: 'Any',
+        prefDifficulty: 'Any',
+        favCuisines: [],
+        allergens: ''
+      };
+    }
+    function getProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (!raw) return defaultProfile();
+        const p = JSON.parse(raw);
+        return Object.assign(defaultProfile(), p);
+      } catch (e) { return defaultProfile(); }
+    }
+    function saveProfile(p) { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {} return p; }
+    function getGenerations() {
+      try { const n = parseInt(localStorage.getItem(GENERATIONS_KEY) || '0', 10); return isFinite(n) ? n : 0; } catch (e) { return 0; }
+    }
+    function incrementGenerations() {
+      const next = getGenerations() + 1;
+      try { localStorage.setItem(GENERATIONS_KEY, String(next)); } catch (e) {}
+      return next;
+    }
+    function mostUsedCuisine() {
+      const saved = getSavedRecipes();
+      const counts = {};
+      saved.forEach(function (r) {
+        const key = String(r.cuisine || r.style || 'Other');
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      let bestName = 'Other';
+      let bestCount = 0;
+      Object.keys(counts).forEach(function (key) {
+        if (counts[key] > bestCount) { bestName = key; bestCount = counts[key]; }
+      });
+      return { name: bestCount ? bestName : '—', count: bestCount };
+    }
+    function renderProfileStats() {
+      const genEl = document.getElementById('profileStatGenerations');
+      const savedEl = document.getElementById('profileStatSaved');
+      const favsEl = document.getElementById('profileStatFavs');
+      const cuisineEl = document.getElementById('profileStatCuisine');
+      const recentEl = document.getElementById('profileStatRecent');
+      if (genEl) genEl.textContent = String(getGenerations());
+      if (savedEl) savedEl.textContent = String(getSavedRecipes().length);
+      if (favsEl) favsEl.textContent = String(getFavs().length);
+      const top = mostUsedCuisine();
+      if (cuisineEl) cuisineEl.textContent = top.count ? top.name + ' · ' + top.count : '—';
+      if (recentEl) recentEl.textContent = String(cookbookRecent().length);
+    }
+    function applyProfilePreferencesToGenerator(p) {
+      selectedDiet = (p && p.diet && p.diet !== 'Any') ? p.diet : 'Any';
+      selectedSpice = (p && p.spice && p.spice !== 'Any') ? p.spice : 'Any';
+      selectedCuisine = (p && p.favCuisine && p.favCuisine !== 'Any') ? p.favCuisine : 'Any';
+      selectedTime = (p && p.prefTime && p.prefTime !== 'Any') ? p.prefTime : 'Any';
+      selectedDifficulty = (p && p.prefDifficulty && p.prefDifficulty !== 'Any') ? p.prefDifficulty : 'Any';
+      if (timeFilter) timeFilter.value = selectedTime;
+      if (cuisineFilter) cuisineFilter.value = selectedCuisine;
+      if (spiceFilter) spiceFilter.value = selectedSpice;
+      if (dietBtns) {
+        const buttons = dietBtns.querySelectorAll('[data-filter="diet"]');
+        buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.value === selectedDiet); });
+      }
+      return p;
+    }
+    function armTwoStep(btn, label, onConfirm) {
+      if (!btn) return;
+      if (btn.dataset.armed === '1') {
+        btn.dataset.armed = '';
+        btn.textContent = label;
+        onConfirm();
+        return;
+      }
+      btn.dataset.armed = '1';
+      btn.textContent = 'Confirm: ' + label;
+      setTimeout(function () {
+        if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = label; }
+      }, 4500);
+    }
+    function bindProfile() {
+      const saveBtn = document.getElementById('profileSaveBtn');
+      const prefsSaveBtn = document.getElementById('profilePrefsSaveBtn');
+      const themeSel = document.getElementById('profileTheme');
+      const exportBtn = document.getElementById('profileExportBtn');
+      const clearRecentBtn = document.getElementById('profileClearRecentBtn');
+      const clearSavedBtn = document.getElementById('profileClearSavedBtn');
+      const resetPrefsBtn = document.getElementById('profileResetPrefsBtn');
+
+      function readProfileForm() {
+        const p = getProfile();
+        p.name = String(document.getElementById('profileName').value || '').trim() || 'Home cook';
+        p.bio = String(document.getElementById('profileBio').value || '').trim();
+        p.avatar = document.getElementById('profileAvatar').value || p.avatar;
+        p.favCuisine = document.getElementById('profileFavCuisine').value || 'Any';
+        p.diet = document.getElementById('profileDiet').value || 'Any';
+        p.skill = document.getElementById('profileSkill').value || 'Beginner';
+        p.spice = document.getElementById('profileSpice').value || 'Medium';
+        return saveProfile(p);
+      }
+      function readPrefsForm() {
+        const p = getProfile();
+        p.favCuisines = Array.prototype.slice.call(document.querySelectorAll('#profileCuisineChecks input[type="checkbox"]:checked')).map(function (c) { return c.value; });
+        p.prefTime = document.getElementById('profileTimePref').value || 'Any';
+        p.prefDifficulty = document.getElementById('profileDiffPref').value || 'Any';
+        p.allergens = String(document.getElementById('profileAvoidPref').value || '').trim();
+        return saveProfile(p);
+      }
+
+      if (saveBtn) saveBtn.addEventListener('click', function () {
+        const p = readProfileForm();
+        showCookbookToast('Profile saved for ' + p.name + '.');
+        renderProfileStats();
+      });
+      if (prefsSaveBtn) prefsSaveBtn.addEventListener('click', function () {
+        const p = readPrefsForm();
+        applyProfilePreferencesToGenerator(p);
+        renderProfileStats();
+        showCookbookToast('Cooking preferences saved.');
+      });
+      if (themeSel) themeSel.addEventListener('change', function () {
+        const t = themeSel.value === 'dark' ? 'dark' : 'light';
+        try { localStorage.setItem('ruvia_theme', t); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      });
+
+      if (exportBtn) exportBtn.addEventListener('click', function () {
+        const payload = {
+          profile: getProfile(),
+          saved: getSavedRecipes(),
+          favourites: getFavs(),
+          recent: cookbookRecent(),
+          generated: getGenerations(),
+          exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ruvia-personal-data.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+      });
+
+      if (clearRecentBtn) clearRecentBtn.addEventListener('click', function () {
+        armTwoStep(clearRecentBtn, 'Clear all recently explored recipes?', function () {
+          try { localStorage.setItem('ruvia_recent', '[]'); } catch (e) {}
+          renderCookbook();
+          renderProfileStats();
+          showCookbookToast('Cleared your recently explored recipes.');
+        });
+      });
+      if (clearSavedBtn) clearSavedBtn.addEventListener('click', function () {
+        armTwoStep(clearSavedBtn, 'Clear all saved recipes?', function () {
+          try { localStorage.setItem('ruvia_saved', '[]'); } catch (e) {}
+          renderCookbook();
+          renderProfileStats();
+          showCookbookToast('Cleared your saved recipes.');
+        });
+      });
+      if (resetPrefsBtn) resetPrefsBtn.addEventListener('click', function () {
+        armTwoStep(resetPrefsBtn, 'Reset preferences?', function () {
+          const p = defaultProfile();
+          saveProfile(p);
+          applyProfilePreferencesToGenerator(p);
+          renderProfileStats();
+          showCookbookToast('Preferences reset to defaults.');
+        });
+      });
+
+      try {
+        const savedTheme = localStorage.getItem('ruvia_theme');
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      if (themeSel) themeSel.value = (localStorage.getItem('ruvia_theme') === 'dark') ? 'dark' : 'light';
+      applyProfilePreferencesToGenerator(getProfile());
     }
 
     // Mobile nav + hero CTA focus
@@ -5316,8 +5788,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     bindCookbookToolbar();
     bindCookbookCollections();
     bindCookbookCreate();
+    bindProfile();
     switchCookbookTab('saved');
     renderCookbook();
+    renderProfileStats();
 
   </script>
 
@@ -5908,6 +6382,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         clearTimeout(timer);
         if (!recipes) throw new Error('Could not understand the Free AI answer (it gave messy data twice). Please try again — shorter ingredient list helps.');
         recipes = markHaveFlags(recipes, uniqueItems);
+        incrementGenerations();
         renderRecipes(recipes);
         // Politely pause for the next free request.
         startFreeAiCooldown(FREE_AI_COOLDOWN_SECONDS);
