@@ -1837,6 +1837,278 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     .nav-profile-btn{background:var(--sage-soft);color:var(--forest);gap:6px}
     .nav-profile-btn:hover{background:var(--sage-soft);filter:brightness(.97)}
     @media (max-width:820px){.nav-profile-btn{background:none;filter:none}}
+
+    /* =========================================================
+       EXPLORE DISCOVERY ENGINE
+       Search suggestions, combined filters, popular list,
+       skeleton/error/empty polish and Load More.
+       ========================================================= */
+    .explore-search-wrap{position:relative;max-width:590px;margin-top:26px}
+    .explore-search-wrap .explore-search{margin-top:0;max-width:none}
+    .toolbar-search{flex:1;min-width:220px;max-width:none;margin:0}
+    .toolbar-search .explore-mini-search{width:100%}
+    .explore-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+
+    /* ---------- Search suggestions ---------- */
+    .explore-suggestions{
+      position:absolute;z-index:60;top:calc(100% + 9px);left:0;right:0;
+      background:var(--white);border:1px solid var(--line);border-radius:20px;
+      box-shadow:0 30px 70px rgba(24,61,50,.18),inset 0 1px 0 rgba(255,255,255,.7);
+      padding:7px;overflow:hidden;animation:suggestIn .18s var(--ease) both;
+    }
+    .explore-suggestions[hidden]{display:none}
+    @keyframes suggestIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+    .explore-suggestion{
+      display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+      border:0;background:none;border-radius:14px;padding:9px 10px;color:var(--ink);
+      transition:background .16s var(--ease);
+    }
+    .explore-suggestion:hover,.explore-suggestion.is-active{background:var(--sage-soft)}
+    .explore-suggestion-ico{
+      width:34px;height:34px;flex-shrink:0;border-radius:11px;background:var(--terra-soft);
+      display:flex;align-items:center;justify-content:center;font-size:.95rem;line-height:1;
+    }
+    .explore-suggestion-text{min-width:0;flex:1}
+    .explore-suggestion-text b{display:block;font-size:.85rem;font-weight:700;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .explore-suggestion-text b mark{background:rgba(217,130,91,.24);color:inherit;border-radius:4px;padding:0 1px}
+    .explore-suggestion-text span{display:block;font-size:.7rem;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .explore-suggestion-go{font-size:.82rem;color:var(--terra-dark);opacity:.75;flex-shrink:0;transition:transform .18s var(--ease)}
+    .explore-suggestion:hover .explore-suggestion-go,.explore-suggestion.is-active .explore-suggestion-go{transform:translateX(2px)}
+    .explore-suggestions-foot{
+      display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:9px 10px 5px;margin-top:4px;
+      border-top:1px solid var(--line);font-size:.66rem;color:var(--muted);
+    }
+    .explore-suggestions-foot kbd{
+      font:inherit;font-weight:700;font-size:.62rem;background:var(--sage-soft);color:var(--forest);
+      border-radius:5px;padding:2px 5px;border:1px solid var(--line);
+    }
+
+    /* ---------- Toolbar ---------- */
+    .explore-toolbar{padding:15px 17px 14px}
+    .explore-toolbar-top{align-items:center;gap:9px}
+    .explore-filter-toggle{
+      display:none;align-items:center;gap:7px;flex-shrink:0;cursor:pointer;
+      border:1px solid var(--line);background:var(--ivory);color:var(--forest);
+      border-radius:999px;padding:10px 15px;font-size:.8rem;font-weight:800;
+      transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
+    }
+    .explore-filter-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .explore-filter-toggle:hover{border-color:var(--forest)}
+    .explore-filter-toggle[aria-expanded="true"]{background:var(--forest);border-color:var(--forest);color:var(--white)}
+    .explore-filter-count{
+      min-width:19px;height:19px;border-radius:999px;background:var(--terra);color:#2A1309;
+      font-size:.64rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;
+    }
+    .explore-filter-count[hidden]{display:none}
+    .explore-filter-panel{display:flex;flex-direction:column;gap:10px}
+    .explore-filter-row{display:flex;align-items:flex-start;gap:12px}
+    .explore-filter-label{
+      flex:0 0 66px;padding-top:9px;font-size:.63rem;font-weight:800;letter-spacing:.12em;
+      text-transform:uppercase;color:#7A837B;
+    }
+    .explore-filter-row .explore-chips{flex:1;min-width:0}
+    .explore-filter-foot{display:none}
+    .explore-chip{cursor:pointer}
+    .explore-chip.cuisine[aria-pressed="true"],.explore-chip.meal[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--white)}
+    .explore-chip.all[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage);color:var(--forest)}
+    .explore-chip.time[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#2A1309}
+
+    .explore-toolbar-meta{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);align-items:center;gap:10px}
+    .explore-count{font-size:.8rem}
+    .explore-active-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;justify-content:center;min-width:0}
+    .explore-active-chips:empty{display:none}
+    .explore-active-chip{
+      display:inline-flex;align-items:center;gap:5px;border:1px solid #EBD9C8;background:var(--terra-soft);
+      color:var(--terra-dark);border-radius:999px;padding:5px 10px;font-size:.72rem;font-weight:700;
+      cursor:pointer;transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+    }
+    .explore-active-chip span{font-size:.9rem;line-height:1}
+    .explore-active-chip:hover{background:var(--terra-dark);border-color:var(--terra-dark);color:#fff}
+
+    /* ---------- Discovery skeletons ---------- */
+    .explore-skel-card{
+      background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+      box-shadow:var(--shadow-sm);
+    }
+    .explore-skel-media{aspect-ratio:4/3}
+    .explore-skel-body{padding:17px;display:flex;flex-direction:column;gap:9px}
+    .explore-skel-line{height:11px;border-radius:6px;width:100%}
+    .explore-skel-line.w{width:64%;height:16px}
+    .explore-skel-line.s{width:38%}
+    .explore-skel-card.compact .explore-skel-media{aspect-ratio:16/10}
+    .explore-skel-media,.explore-skel-line,.popular-skel-rank,.popular-skel-thumb,.popular-skel-lines i{
+      background:linear-gradient(100deg,#EDE7DA 18%,#F8F3E9 38%,#EDE7DA 58%);
+      background-size:220% 100%;animation:shimmer 1.5s linear infinite;
+    }
+    .explore-grid .explore-skel-card{animation:none}
+
+    /* ---------- Popular list ---------- */
+    .explore-popular{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;
+      background:var(--white);border:1px solid var(--line);border-radius:26px;padding:12px;
+      box-shadow:var(--shadow-sm);
+    }
+    .popular-row{
+      display:flex;align-items:center;gap:12px;width:100%;min-width:0;text-align:left;cursor:pointer;
+      border:0;background:none;border-radius:18px;padding:10px 12px 10px 10px;color:var(--ink);
+      transition:background .2s var(--ease),transform .2s var(--ease);
+    }
+    .popular-row:hover{background:var(--sage-soft)}
+    .popular-row:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+    .popular-rank{
+      flex:0 0 30px;font-family:'Fraunces',Georgia,serif;font-size:1.12rem;font-weight:600;
+      color:var(--terra-dark);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+    }
+    .popular-thumb{
+      flex:0 0 66px;width:66px;height:54px;border-radius:14px;overflow:hidden;background:#EAE4D7;
+      box-shadow:0 8px 18px rgba(24,61,50,.12);
+    }
+    .popular-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+    .popular-row:hover .popular-img{transform:scale(1.08)}
+    .popular-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+    .popular-info b{
+      font-family:'Fraunces',Georgia,serif;font-size:1rem;font-weight:600;line-height:1.2;
+      color:var(--forest);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .popular-info > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;color:var(--muted);font-weight:600}
+    .popular-info em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+    .popular-info em + em::before{content:"";width:3px;height:3px;border-radius:50%;background:#C8C2B5}
+    .popular-rating{
+      flex-shrink:0;display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:800;
+      color:var(--forest);background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:4px 9px;
+    }
+    .popular-rating span{color:var(--terra);font-size:.76rem}
+    .popular-row-skel{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px}
+    .popular-skel-rank{width:26px;height:18px;border-radius:6px;flex-shrink:0}
+    .popular-skel-thumb{width:66px;height:54px;border-radius:14px;flex-shrink:0}
+    .popular-skel-lines{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+    .popular-skel-lines i{display:block;height:11px;border-radius:6px;width:70%}
+    .popular-skel-lines i + i{width:45%}
+
+    /* ---------- Load more ---------- */
+    .explore-loadmore{
+      display:flex;flex-direction:column;align-items:center;gap:11px;margin:26px 0 8px;
+      padding:20px 18px;border-radius:22px;background:var(--white);border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+    }
+    .explore-loadmore[hidden]{display:none}
+    .explore-loadmore p{font-size:.8rem;color:var(--muted);font-weight:600;margin:0;text-align:center}
+    .explore-loadmore p b{color:var(--forest);font-weight:800}
+    .explore-loadmore-bar{display:block;width:min(300px,72%);height:5px;border-radius:999px;background:var(--sage-soft);overflow:hidden}
+    .explore-loadmore-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--forest));transition:width .45s var(--ease)}
+    .explore-loadmore-btn{
+      display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;cursor:pointer;
+      background:linear-gradient(135deg,var(--forest-2),var(--forest) 55%,var(--forest-dark));
+      color:#fff;font-weight:800;font-size:.84rem;padding:13px 24px;
+      box-shadow:0 16px 34px rgba(24,61,50,.2);
+      transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);
+    }
+    .explore-loadmore-btn:hover{background:linear-gradient(135deg,var(--terra),var(--terra-dark));transform:translateY(-2px);box-shadow:0 20px 40px rgba(168,91,58,.26)}
+    .explore-loadmore-btn:active{transform:translateY(0) scale(.99)}
+    .explore-loadmore small{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+    /* ---------- Error panel ---------- */
+    .explore-error-panel{
+      grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+      background:linear-gradient(180deg,#FFFFFF,#FDF7F2);border:1.5px solid #F0D3BF;
+      border-radius:26px;padding:clamp(34px,5vw,56px) 24px;box-shadow:var(--shadow-sm);
+    }
+    .explore-state-slot .explore-error-panel{margin-bottom:clamp(30px,4vw,48px)}
+    .explore-error-ico{
+      width:52px;height:52px;border-radius:50%;background:var(--terra-soft);color:var(--terra-dark);
+      display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;
+      font-size:1.5rem;font-weight:700;border:1px solid #F0D3BF;
+    }
+    .explore-error-panel h4{font-family:'Fraunces',Georgia,serif;font-size:1.4rem;color:var(--forest);margin:4px 0 0}
+    .explore-error-panel p{max-width:52ch;color:var(--muted);font-size:.9rem;line-height:1.65;margin:0}
+    .explore-retry-btn{
+      margin-top:8px;border:0;cursor:pointer;border-radius:999px;padding:11px 22px;
+      background:var(--forest);color:#fff;font-weight:800;font-size:.82rem;
+      box-shadow:0 14px 30px rgba(24,61,50,.18);
+      transition:background .18s var(--ease),transform .18s var(--ease);
+    }
+    .explore-retry-btn:hover{background:var(--terra-dark);transform:translateY(-1px)}
+    .explore-retry-btn:focus-visible,.explore-loadmore-btn:focus-visible,.explore-filter-toggle:focus-visible,
+    .explore-active-chip:focus-visible,.explore-chip:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+    /* Dietary tag colours */
+    .explore-tag.gf{background:#FBF1DA;color:#7A5A16}
+    .explore-tag.df{background:#E9F1F5;color:#2F5B70}
+
+    /* ---------- Responsive discovery controls ---------- */
+    @media (max-width:820px){
+      .explore-filter-toggle{display:inline-flex}
+      .explore-filter-panel{
+        display:none;margin-top:12px;padding:14px 14px 6px;border-radius:18px;
+        background:var(--ivory);border:1px solid var(--line);
+      }
+      .explore-toolbar.filters-open .explore-filter-panel{display:flex;animation:filtersIn .26s var(--ease) both}
+      @keyframes filtersIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+      .explore-filter-row{flex-direction:column;gap:7px}
+      .explore-filter-label{flex:none;padding-top:0}
+      .explore-filter-foot{display:flex;gap:8px;justify-content:flex-end;padding:4px 0 8px}
+      .explore-filter-foot-clear{
+        border:1px solid var(--line);background:var(--white);color:var(--forest);border-radius:999px;
+        padding:10px 16px;font-weight:800;font-size:.78rem;cursor:pointer;
+      }
+      .explore-filter-foot-apply{
+        border:0;background:var(--forest);color:#fff;border-radius:999px;padding:10px 20px;
+        font-weight:800;font-size:.78rem;cursor:pointer;box-shadow:0 12px 26px rgba(24,61,50,.18);
+      }
+      .explore-toolbar-meta{flex-direction:column;align-items:stretch;gap:8px}
+      .explore-active-chips{justify-content:flex-start}
+      .explore-clear{align-self:flex-start}
+      .explore-popular{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .explore-search-wrap{margin-top:20px}
+      .explore-toolbar-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+      .toolbar-search{min-width:0;width:100%}
+      .explore-filter-toggle{width:100%;justify-content:center;padding:11px 14px}
+      .explore-selects{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;width:100%}
+      .explore-select{font-size:0;gap:0;min-width:0;width:auto;justify-content:space-between;padding:10px 12px}
+      .explore-select select{flex:1;min-width:0;max-width:none;width:100%;font-size:.76rem;text-align:left;text-overflow:ellipsis}
+      .explore-suggestions{border-radius:16px}
+      .explore-suggestion{padding:8px 8px;gap:9px}
+      .explore-suggestion-ico{width:30px;height:30px;border-radius:10px;font-size:.86rem}
+      .explore-suggestion-text b{font-size:.82rem}
+      .explore-suggestions-foot{display:none}
+      .explore-loadmore{padding:16px 14px;border-radius:18px}
+      .explore-popular{padding:8px;border-radius:20px}
+      .popular-rank{flex-basis:26px;font-size:1rem}
+      .popular-thumb{flex-basis:58px;width:58px;height:48px;border-radius:12px}
+      .popular-info b{font-size:.94rem}
+      .popular-row{padding:9px 9px 9px 6px;gap:10px}
+      .explore-empty{border-radius:20px}
+      .explore-error-panel{border-radius:20px}
+    }
+
+    /* ---------- Discovery dark theme ---------- */
+    [data-theme="dark"] .explore-suggestions{background:#1B211D;border-color:var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+    [data-theme="dark"] .explore-suggestion-ico{background:#232B26}
+    [data-theme="dark"] .explore-suggestion:hover,[data-theme="dark"] .explore-suggestion.is-active{background:#232B26}
+    [data-theme="dark"] .explore-suggestion-text b mark{background:rgba(224,138,99,.28);color:var(--ink)}
+    [data-theme="dark"] .explore-suggestions-foot kbd{background:#232B26;border-color:var(--line)}
+    [data-theme="dark"] .explore-filter-panel{background:#161C18;border-color:var(--line)}
+    [data-theme="dark"] .explore-filter-toggle,[data-theme="dark"] .explore-select{background:var(--white);border-color:var(--line);color:var(--forest)}
+    [data-theme="dark"] .explore-chip.all[aria-pressed="true"]{background:#232B26;border-color:var(--sage);color:var(--forest)}
+    [data-theme="dark"] .explore-chip.time[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#151A16}
+    [data-theme="dark"] .explore-active-chip{background:#232B26;border-color:var(--line);color:var(--terra-dark)}
+    [data-theme="dark"] .explore-popular,[data-theme="dark"] .explore-loadmore,[data-theme="dark"] .explore-skel-card{background:var(--white);border-color:var(--line)}
+    [data-theme="dark"] .popular-row:hover{background:#232B26}
+    [data-theme="dark"] .popular-rating{background:var(--ivory);border-color:var(--line)}
+    [data-theme="dark"] .explore-skel-media,[data-theme="dark"] .explore-skel-line,[data-theme="dark"] .popular-skel-rank,[data-theme="dark"] .popular-skel-thumb,[data-theme="dark"] .popular-skel-lines i{
+      background-image:linear-gradient(100deg,#242C26 18%,#2E372F 38%,#242C26 58%);
+    }
+    [data-theme="dark"] .explore-loadmore-btn,[data-theme="dark"] .explore-retry-btn,[data-theme="dark"] .explore-filter-foot-apply{background:linear-gradient(135deg,#2A5A47,#183D32 55%,#102A22);color:#FAF8F2}
+    [data-theme="dark"] .explore-loadmore-btn:hover,[data-theme="dark"] .explore-retry-btn:hover{background:linear-gradient(135deg,var(--terra),var(--terra-dark));color:#151A16}
+    [data-theme="dark"] .explore-error-panel{background:linear-gradient(180deg,#1B211D,#191F1B);border-color:#4A3A30}
+    [data-theme="dark"] .explore-error-ico{background:#232B26;border-color:var(--line)}
+    [data-theme="dark"] .explore-empty{background:linear-gradient(180deg,#1B211D,#191F1B)}
+    [data-theme="dark"] .explore-tag.gf{background:#332B17;color:#E8C77A}
+    [data-theme="dark"] .explore-tag.df{background:#1C2A33;color:#9CC6DC}
+    [data-theme="dark"] .explore-filter-foot-clear{background:var(--white);border-color:var(--line)}
+
   </style>
 </head>
 <body id="top">
@@ -2058,12 +2330,15 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           <span class="explore-eyebrow">Ruvia · Recipe discovery</span>
           <h2>Discover your next <em>favourite</em> meal.</h2>
           <p>Explore delicious recipes, discover new flavours, and find inspiration for your next cooking adventure.</p>
-          <form class="explore-search" id="exploreSearchForm" role="search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            <input id="exploreSearchInput" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes by name, ingredient, cuisine or meal type" />
-            <button type="button" class="explore-search-clear" id="exploreSearchClear" aria-label="Clear search" hidden>×</button>
-            <button type="submit">Search</button>
-          </form>
+          <div class="explore-search-wrap" id="exploreSearchWrap">
+            <form class="explore-search" id="exploreSearchForm" role="search" autocomplete="off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input id="exploreSearchInput" type="search" placeholder="Search dishes, ingredients or cuisines" autocomplete="off" aria-label="Search recipes by name, ingredient, cuisine or meal type" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="exploreSuggestions" />
+              <button type="button" class="explore-search-clear" id="exploreSearchClear" aria-label="Clear search" hidden>×</button>
+              <button type="submit">Search</button>
+            </form>
+            <div class="explore-suggestions" id="exploreSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+          </div>
           <div class="explore-suggests" aria-label="Popular searches">
             <span>Popular</span>
             <button type="button" class="explore-suggest" data-explore-suggest="paneer">Paneer</button>
@@ -2103,17 +2378,25 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 
       <div class="explore-toolbar" id="exploreToolbar" aria-label="Search, filter and sort recipes">
         <div class="explore-toolbar-top">
-          <label class="explore-mini-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            <input id="exploreToolSearch" type="search" placeholder="Find a recipe or ingredient" autocomplete="off" aria-label="Search recipes from the toolbar" />
-          </label>
+          <div class="explore-search-wrap toolbar-search">
+            <label class="explore-mini-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input id="exploreToolSearch" type="search" placeholder="Find a dish, ingredient or cuisine" autocomplete="off" aria-label="Search recipes from the toolbar" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="exploreToolSuggestions" />
+            </label>
+            <div class="explore-suggestions" id="exploreToolSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
+          </div>
+          <button type="button" class="explore-filter-toggle" id="exploreFilterToggle" aria-expanded="false" aria-controls="exploreFilterPanel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+            Filters <span class="explore-filter-count" id="exploreFilterCount" hidden>0</span>
+          </button>
           <div class="explore-selects">
             <label class="explore-select">Sort
               <select id="exploreSort" aria-label="Sort recipes">
                 <option value="popular">Most popular</option>
                 <option value="newest">Newest</option>
                 <option value="quickest">Quickest</option>
-                <option value="alpha">Alphabetical</option>
+                <option value="rating">Highest rated</option>
+                <option value="alpha">A–Z</option>
               </select>
             </label>
             <label class="explore-select">Difficulty
@@ -2126,9 +2409,27 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
             </label>
           </div>
         </div>
-        <div class="explore-chips" id="exploreFilters" role="group" aria-label="Diet, time and budget filters"></div>
+        <div class="explore-filter-panel" id="exploreFilterPanel">
+          <div class="explore-filter-row">
+            <span class="explore-filter-label">Cuisine</span>
+            <div class="explore-chips" id="exploreCuisineChips" role="group" aria-label="Filter by cuisine"></div>
+          </div>
+          <div class="explore-filter-row">
+            <span class="explore-filter-label">Meal</span>
+            <div class="explore-chips" id="exploreMealChips" role="group" aria-label="Filter by meal or category"></div>
+          </div>
+          <div class="explore-filter-row">
+            <span class="explore-filter-label">Dietary</span>
+            <div class="explore-chips" id="exploreFilters" role="group" aria-label="Dietary, time and budget filters"></div>
+          </div>
+          <div class="explore-filter-foot">
+            <button type="button" class="explore-filter-foot-clear" id="exploreFilterClear">Clear all</button>
+            <button type="button" class="explore-filter-foot-apply" id="exploreFilterApply">Show recipes</button>
+          </div>
+        </div>
         <div class="explore-toolbar-meta">
           <span class="explore-count" id="exploreCount" role="status"></span>
+          <div class="explore-active-chips" id="exploreActiveChips" aria-label="Active filters"></div>
           <button type="button" class="explore-clear" id="exploreClear" hidden>Clear filters ×</button>
         </div>
       </div>
@@ -2140,8 +2441,11 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
         </div>
         <p id="exploreResultsSub"></p>
       </div>
-      <div class="explore-grid" id="exploreResults" aria-live="polite"></div>
+      <div class="explore-grid" id="exploreResults" aria-live="polite" aria-busy="false"></div>
+      <div class="explore-loadmore" id="exploreLoadMore" hidden></div>
       <noscript><p class="explore-nojs">Recipe search and filtering need JavaScript. You can still browse the curated sections below.</p></noscript>
+
+      <div class="explore-state-slot" id="exploreHydrateError" role="alert" hidden></div>
 
       <div id="exploreCurated">
         <section class="explore-block" aria-labelledby="trendingTitle">
@@ -2153,6 +2457,17 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
             <button type="button" class="explore-more" id="exploreSeeAllTrending">See all recipes →</button>
           </div>
           <div class="explore-grid featured" id="trendingGrid"></div>
+        </section>
+
+        <section class="explore-block" aria-labelledby="popularTitle">
+          <div class="explore-block-head">
+            <div>
+              <h3 id="popularTitle">Popular with home cooks</h3>
+              <p>The crowd-pleasers our community keeps coming back to.</p>
+            </div>
+            <button type="button" class="explore-more" id="exploreSeeAllPopular">Browse all recipes →</button>
+          </div>
+          <div class="explore-popular" id="popularList"></div>
         </section>
 
         <section class="explore-block" aria-labelledby="cuisineTitle">
@@ -3551,7 +3866,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Italian', meals: ['lunch', 'dinner'], style: 'Pasta', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 98, added: 20260628,
-        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true,
+        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: false,
         ingredients: [
           { item: 'Spaghetti', quantity: '200 g', have: true },
           { item: 'Cherry tomatoes', quantity: '300 g', have: true },
@@ -3575,7 +3890,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Chinese', meals: ['lunch', 'dinner'], style: 'Stir-fry', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 10, totalTime: 20, popularity: 94, added: 20260625,
-        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true,
+        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Cooked cold rice', quantity: '2 cups', have: true },
           { item: 'Eggs', quantity: '2', have: true },
@@ -3599,7 +3914,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Indian', meals: ['dinner'], style: 'Curry', difficulty: 'Medium', servings: 3,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 97, added: 20260630,
-        vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: false,
+        vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: false, glutenFree: true, dairyFree: false,
         ingredients: [
           { item: 'Paneer', quantity: '250 g', have: false },
           { item: 'Onion', quantity: '1 large', have: true },
@@ -3624,7 +3939,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=900&q=80',
         cuisine: 'French', meals: ['breakfast'], style: 'Breakfast', difficulty: 'Easy', servings: 1,
         prepTime: 5, cookTime: 10, totalTime: 15, popularity: 90, added: 20260620,
-        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: false,
         ingredients: [
           { item: 'Eggs', quantity: '3', have: true },
           { item: 'Red pepper', quantity: '½', have: true },
@@ -3646,7 +3961,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Mediterranean', meals: ['lunch'], style: 'Bowl', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 92, added: 20260618,
-        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: false,
+        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Quinoa', quantity: '150 g', have: true },
           { item: 'Chickpeas', quantity: '1 can', have: true },
@@ -3670,7 +3985,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.pexels.com/photos/34583386/pexels-photo-34583386/free-photo-of-delicious-homemade-french-onion-soup-in-black-bowls.jpeg?auto=compress&w=1200',
         cuisine: 'French', meals: ['dinner'], style: 'Soup', difficulty: 'Medium', servings: 4,
         prepTime: 15, cookTime: 40, totalTime: 55, popularity: 82, added: 20260530,
-        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true,
+        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: false,
         ingredients: [
           { item: 'Onions', quantity: '4 large', have: true },
           { item: 'Butter', quantity: '30 g', have: true },
@@ -3694,7 +4009,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_teriyaki_20220503_122449.jpg/1280px-Chicken_teriyaki_20220503_122449.jpg',
         cuisine: 'Japanese', meals: ['dinner'], style: 'Bowl', difficulty: 'Medium', servings: 2,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 93, added: 20260627,
-        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false,
+        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Chicken thighs', quantity: '300 g', have: false },
           { item: 'Jasmine rice', quantity: '150 g', have: true },
@@ -3719,7 +4034,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Miso_ramen_with_fried_tofu%2C_corn%2C_wakame_seaweed%2C_chili_strings%2C_and_scallions_-_Massachusetts.jpg/1280px-Miso_ramen_with_fried_tofu%2C_corn%2C_wakame_seaweed%2C_chili_strings%2C_and_scallions_-_Massachusetts.jpg',
         cuisine: 'Japanese', meals: ['dinner'], style: 'Noodles', difficulty: 'Medium', servings: 2,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 89, added: 20260622,
-        vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Ramen noodles', quantity: '2 portions', have: true },
           { item: 'White miso', quantity: '2 tbsp', have: false },
@@ -3744,7 +4059,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Mexican', meals: ['dinner'], style: 'Tacos', difficulty: 'Easy', servings: 3,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 95, added: 20260626,
-        vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: true,
+        vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: false,
         ingredients: [
           { item: 'Chicken thighs', quantity: '350 g', have: false },
           { item: 'Corn tortillas', quantity: '6', have: false },
@@ -3768,7 +4083,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Chinese', meals: ['dinner'], style: 'Noodles', difficulty: 'Easy', servings: 2,
         prepTime: 5, cookTime: 10, totalTime: 15, popularity: 88, added: 20260629,
-        vegetarian: true, vegan: true, highProtein: false, healthy: false, budget: true,
+        vegetarian: true, vegan: true, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Wheat noodles', quantity: '200 g', have: true },
           { item: 'Garlic', quantity: '4 cloves', have: true },
@@ -3791,7 +4106,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Mediterranean', meals: ['dinner'], style: 'Grill', difficulty: 'Easy', servings: 4,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 86, added: 20260612,
-        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false,
+        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: false,
         ingredients: [
           { item: 'Chicken breast', quantity: '500 g', have: false },
           { item: 'Greek yogurt', quantity: '4 tbsp', have: true },
@@ -3815,7 +4130,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.pexels.com/photos/9287035/pexels-photo-9287035.jpeg?auto=compress&w=1200',
         cuisine: 'Indian', meals: ['dinner'], style: 'Curry', difficulty: 'Easy', servings: 4,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 91, added: 20260624,
-        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Chickpeas', quantity: '2 cans', have: true },
           { item: 'Coconut milk', quantity: '400 ml', have: true },
@@ -3840,7 +4155,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Thai', meals: ['dinner'], style: 'Noodles', difficulty: 'Medium', servings: 2,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 87, added: 20260610,
-        vegetarian: false, vegan: false, highProtein: false, healthy: false, budget: false,
+        vegetarian: false, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Rice noodles', quantity: '150 g', have: false },
           { item: 'Prawns', quantity: '200 g', have: false },
@@ -3865,7 +4180,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Italian', meals: ['snack'], style: 'Starter', difficulty: 'Easy', servings: 4,
         prepTime: 10, cookTime: 5, totalTime: 15, popularity: 80, added: 20260615,
-        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Sourdough', quantity: '8 slices', have: false },
           { item: 'Ripe tomatoes', quantity: '4', have: true },
@@ -3887,7 +4202,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Italian', meals: ['dinner'], style: 'Rice', difficulty: 'Medium', servings: 4,
         prepTime: 10, cookTime: 30, totalTime: 40, popularity: 78, added: 20260528,
-        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: false,
+        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: true, dairyFree: false,
         ingredients: [
           { item: 'Arborio rice', quantity: '300 g', have: false },
           { item: 'Vegetable stock', quantity: '1 litre', have: true },
@@ -3911,7 +4226,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Porridge_with_berries.JPG/1280px-Porridge_with_berries.JPG',
         cuisine: 'International', meals: ['breakfast', 'snack'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 84, added: 20260617,
-        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
         ingredients: [
           { item: 'Rolled oats', quantity: '80 g', have: true },
           { item: 'Greek yogurt', quantity: '250 g', have: true },
@@ -3932,7 +4247,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Mediterranean', meals: ['breakfast', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 83, added: 20260619,
-        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
         ingredients: [
           { item: 'Greek yogurt', quantity: '300 g', have: true },
           { item: 'Granola', quantity: '80 g', have: true },
@@ -3953,7 +4268,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Chocolate_mousse_-_stonesoup.jpg/1280px-Chocolate_mousse_-_stonesoup.jpg',
         cuisine: 'French', meals: ['dessert'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 15, cookTime: 0, totalTime: 15, popularity: 83, added: 20260605,
-        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: false,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: false, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Ripe avocado', quantity: '1', have: true },
           { item: 'Cocoa powder', quantity: '3 tbsp', have: true },
@@ -3975,7 +4290,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Paneer_Bhurji.jpg/1280px-Paneer_Bhurji.jpg',
         cuisine: 'Indian', meals: ['breakfast', 'lunch'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 8, cookTime: 12, totalTime: 20, popularity: 85, added: 20260621,
-        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
         ingredients: [
           { item: 'Paneer', quantity: '200 g', have: false },
           { item: 'Onion', quantity: '1', have: true },
@@ -3998,7 +4313,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://images.unsplash.com/photo-1547058881-aa0edd92aab3?auto=format&fit=crop&w=900&q=80',
         cuisine: 'Mediterranean', meals: ['lunch'], style: 'Wrap', difficulty: 'Medium', servings: 4,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 81, added: 20260608,
-        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: true,
         ingredients: [
           { item: 'Chickpeas', quantity: '2 cans', have: true },
           { item: 'Onion', quantity: '1 small', have: true },
@@ -4024,7 +4339,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Thai_green_chicken_curry_and_roti.jpg/1280px-Thai_green_chicken_curry_and_roti.jpg',
         cuisine: 'Thai', meals: ['dinner'], style: 'Curry', difficulty: 'Medium', servings: 4,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 88, added: 20260623,
-        vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: false,
+        vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: false, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Chicken thigh', quantity: '500 g', have: false },
           { item: 'Green curry paste', quantity: '3 tbsp', have: false },
@@ -4049,7 +4364,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Huevos_Rancheros_%2811494813583%29.jpg/1280px-Huevos_Rancheros_%2811494813583%29.jpg',
         cuisine: 'Mexican', meals: ['breakfast'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 79, added: 20260614,
-        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Eggs', quantity: '4', have: true },
           { item: 'Corn tortillas', quantity: '4', have: false },
@@ -4073,7 +4388,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Chocolate_truffle_-_Godiva_01.jpg/1280px-Chocolate_truffle_-_Godiva_01.jpg',
         cuisine: 'International', meals: ['dessert', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 3,
         prepTime: 15, cookTime: 0, totalTime: 15, popularity: 76, added: 20260607,
-        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
         ingredients: [
           { item: 'Medjool dates', quantity: '200 g', have: true },
           { item: 'Cocoa powder', quantity: '3 tbsp', have: true },
@@ -4086,6 +4401,248 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           { text: 'Blitz the almonds until finely chopped, then add dates, cocoa, vanilla and salt.', minutes: 4, cue: 'Mixture clumps together when pressed.' },
           { text: 'Roll into small truffles with lightly damp hands.', minutes: 6, cue: 'Neat, even balls.' },
           { text: 'Roll half in cocoa and half in coconut, then chill until firm.', minutes: 5, cue: 'Holds its shape when picked up.' }
+        ]
+      },
+      {
+        id: 'golden-chickpea-shakshuka', name: 'Golden Chickpea Shakshuka',
+        description: 'Eggs poached in a smoky tomato and chickpea sauce — a one-pan brunch worth waking up for.',
+        image: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Mediterranean', meals: ['breakfast', 'lunch'], style: 'Skillet', difficulty: 'Easy', servings: 2,
+        prepTime: 8, cookTime: 17, totalTime: 25, popularity: 91, added: 20260616,
+        vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Eggs', quantity: '4', have: true },
+          { item: 'Cooked chickpeas', quantity: '1 cup', have: true },
+          { item: 'Chopped tomatoes', quantity: '400 g tin', have: true },
+          { item: 'Onion', quantity: '1 small', have: true },
+          { item: 'Garlic', quantity: '2 cloves', have: true },
+          { item: 'Ground cumin', quantity: '1 tsp', have: true },
+          { item: 'Smoked paprika', quantity: '1 tsp', have: true },
+          { item: 'Olive oil', quantity: '1 tbsp', have: true },
+          { item: 'Baby spinach', quantity: '2 handfuls', have: false },
+          { item: 'Fresh coriander', quantity: '1 handful', have: false }
+        ],
+        steps: [
+          { text: 'Soften the sliced onion in olive oil over medium heat until translucent and sweet.', minutes: 5, cue: 'Soft and golden at the edges.' },
+          { text: 'Add garlic, cumin and smoked paprika, stir for a minute, then tip in the tomatoes and chickpeas.', minutes: 2, cue: 'Spices smell fragrant, not burnt.' },
+          { text: 'Simmer the sauce until it thickens, fold in the spinach, then make four wells and crack in the eggs.', minutes: 6, cue: 'Sauce holds a spoon trail; spinach just wilted.' },
+          { text: 'Cover and cook gently until the whites are set but the yolks still wobble. Scatter with coriander.', minutes: 4, cue: 'Whites opaque, yolks glossy and soft.' }
+        ]
+      },
+      {
+        id: 'miso-glazed-salmon', name: 'Miso-Glazed Salmon',
+        description: 'Caramelised miso salmon with sesame greens and fluffy rice — restaurant elegance in 25 minutes.',
+        image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Japanese', meals: ['dinner'], style: 'Glazed', difficulty: 'Easy', servings: 2,
+        prepTime: 10, cookTime: 15, totalTime: 25, popularity: 92, added: 20260612,
+        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Salmon fillets', quantity: '2', have: true },
+          { item: 'White miso paste', quantity: '2 tbsp', have: true },
+          { item: 'Mirin', quantity: '1 tbsp', have: false },
+          { item: 'Rice vinegar', quantity: '1 tsp', have: true },
+          { item: 'Honey', quantity: '1 tsp', have: true },
+          { item: 'Ginger', quantity: '1 thumb', have: true },
+          { item: 'Garlic', quantity: '1 clove', have: true },
+          { item: 'Tenderstem broccoli', quantity: '200 g', have: false },
+          { item: 'Sesame seeds', quantity: '1 tsp', have: true },
+          { item: 'Cooked short-grain rice', quantity: '2 cups', have: true }
+        ],
+        steps: [
+          { text: 'Whisk the miso, mirin, rice vinegar, honey, grated ginger and garlic into a smooth glaze.', minutes: 3, cue: 'Thick enough to coat the back of a spoon.' },
+          { text: 'Pat the salmon dry, brush generously with glaze and leave to absorb while the oven heats to 200°C.', minutes: 5, cue: 'Oven fully hot; salmon evenly coated.' },
+          { text: 'Roast the salmon and broccoli on a lined tray until the glaze caramelises and the fish flakes.', minutes: 12, cue: 'Deep amber glaze; fish flakes with a fork.' },
+          { text: 'Serve over warm rice with the sesame seeds scattered over the top.', minutes: 2, cue: 'Glaze bubbling at the edges of the fish.' }
+        ]
+      },
+      {
+        id: 'herb-salmon-quinoa-bowl', name: 'Herb Salmon & Quinoa Bowl',
+        description: 'Flaky salmon, lemony quinoa and crisp greens with a dill dressing — bright, balanced and satisfying.',
+        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Mediterranean', meals: ['lunch', 'dinner'], style: 'Bowl', difficulty: 'Medium', servings: 2,
+        prepTime: 10, cookTime: 20, totalTime: 30, popularity: 90, added: 20260611,
+        vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Salmon fillets', quantity: '2', have: true },
+          { item: 'Quinoa', quantity: '150 g', have: true },
+          { item: 'Cucumber', quantity: '1/2', have: true },
+          { item: 'Cherry tomatoes', quantity: '150 g', have: true },
+          { item: 'Baby spinach', quantity: '2 handfuls', have: true },
+          { item: 'Lemon', quantity: '1', have: true },
+          { item: 'Fresh dill', quantity: '2 tbsp chopped', have: false },
+          { item: 'Olive oil', quantity: '2 tbsp', have: true },
+          { item: 'Garlic', quantity: '1 clove', have: true }
+        ],
+        steps: [
+          { text: 'Rinse the quinoa and simmer in twice its volume of salted water until the grains are tender and curled.', minutes: 15, cue: 'Little white tails on every grain; liquid absorbed.' },
+          { text: 'Meanwhile season the salmon with lemon zest, salt and pepper, and pan-sear in olive oil.', minutes: 8, cue: 'Golden crust on top; fish just flakes.' },
+          { text: 'Whisk lemon juice, chopped dill, grated garlic and remaining olive oil into a loose dressing.', minutes: 3, cue: 'Glossy, sharp and fragrant.' },
+          { text: 'Toss the quinoa with cucumber, tomatoes and spinach, top with the salmon and spoon over the dressing.', minutes: 2, cue: 'Salmon flakes into large, moist pieces.' }
+        ]
+      },
+      {
+        id: 'matar-paneer-curry', name: 'Matar Paneer Curry',
+        description: 'Soft paneer and sweet peas simmered in a velvety tomato-onion gravy — a weeknight classic.',
+        image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Indian', meals: ['lunch', 'dinner'], style: 'Curry', difficulty: 'Easy', servings: 3,
+        prepTime: 10, cookTime: 20, totalTime: 30, popularity: 89, added: 20260614,
+        vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: false,
+        ingredients: [
+          { item: 'Paneer', quantity: '250 g cubed', have: true },
+          { item: 'Green peas', quantity: '1 cup', have: true },
+          { item: 'Onion', quantity: '1 large', have: true },
+          { item: 'Tomatoes', quantity: '3 medium', have: true },
+          { item: 'Ginger-garlic paste', quantity: '1 tbsp', have: true },
+          { item: 'Ground turmeric', quantity: '1/2 tsp', have: true },
+          { item: 'Garam masala', quantity: '1 tsp', have: true },
+          { item: 'Cumin seeds', quantity: '1 tsp', have: true },
+          { item: 'Sunflower oil', quantity: '2 tbsp', have: true },
+          { item: 'Coriander leaves', quantity: '1 handful', have: false }
+        ],
+        steps: [
+          { text: 'Fry the cumin seeds in hot oil until they crackle, then add the sliced onion and cook until deep golden.', minutes: 6, cue: 'Seeds sizzle; onions bronze evenly.' },
+          { text: 'Blend the tomatoes with ginger-garlic paste, pour into the pan and cook down with turmeric until the oil separates.', minutes: 8, cue: 'Thick, glossy masala with oil beads at the edges.' },
+          { text: 'Stir in the peas and a splash of water, cover and simmer until the peas are tender.', minutes: 4, cue: 'Peas bright green and soft; gravy glossy.' },
+          { text: 'Fold in the paneer cubes and garam masala, warm through gently and finish with coriander.', minutes: 2, cue: 'Paneer soft, not rubbery; sauce clings to each cube.' }
+        ]
+      },
+      {
+        id: 'carne-asada-tacos', name: 'Carne Asada Tacos',
+        description: 'Charred smoky steak piled into warm corn tortillas with onion, lime and plenty of coriander.',
+        image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Mexican', meals: ['lunch', 'dinner'], style: 'Grilled', difficulty: 'Easy', servings: 3,
+        prepTime: 10, cookTime: 15, totalTime: 25, popularity: 88, added: 20260609,
+        vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Flank steak', quantity: '400 g', have: true },
+          { item: 'Corn tortillas', quantity: '8 small', have: true },
+          { item: 'White onion', quantity: '1/2', have: true },
+          { item: 'Lime', quantity: '2', have: true },
+          { item: 'Coriander', quantity: '1 handful', have: true },
+          { item: 'Orange juice', quantity: '2 tbsp', have: true },
+          { item: 'Ground cumin', quantity: '1 tsp', have: true },
+          { item: 'Smoked paprika', quantity: '1 tsp', have: true },
+          { item: 'Garlic', quantity: '2 cloves', have: true },
+          { item: 'Sunflower oil', quantity: '1 tbsp', have: true }
+        ],
+        steps: [
+          { text: 'Marinate the steak with orange juice, lime juice, crushed garlic, cumin, paprika and salt.', minutes: 5, cue: 'Steak evenly coated; leave at least 10 minutes if you can.' },
+          { text: 'Sear in a smoking-hot pan or grill until deeply charred on both sides, then rest and slice thin.', minutes: 8, cue: 'Dark crust outside; firm and springy, not streaming juices.' },
+          { text: 'Warm the corn tortillas in the dry pan until pliable and lightly blistered.', minutes: 2, cue: 'Soft with a few toasted spots.' },
+          { text: 'Fill with sliced steak, finely diced onion, coriander and a generous squeeze of lime.', minutes: 2, cue: 'Serve immediately while tortillas are warm.' }
+        ]
+      },
+      {
+        id: 'classic-tiramisu', name: 'Classic Tiramisu',
+        description: 'Espresso-soaked ladyfingers layered with cloud-soft mascarpone — the timeless Italian finish.',
+        image: 'https://images.unsplash.com/photo-1631206753348-db44968fd440?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Italian', meals: ['dessert'], style: 'Dessert', difficulty: 'Medium', servings: 4,
+        prepTime: 25, cookTime: 5, totalTime: 30, popularity: 87, added: 20260608,
+        vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: false, dairyFree: false,
+        ingredients: [
+          { item: 'Ladyfinger biscuits', quantity: '200 g', have: false },
+          { item: 'Mascarpone', quantity: '250 g', have: false },
+          { item: 'Strong espresso', quantity: '200 ml', have: true },
+          { item: 'Egg yolks', quantity: '2', have: true },
+          { item: 'Caster sugar', quantity: '60 g', have: true },
+          { item: 'Double cream', quantity: '100 ml', have: false },
+          { item: 'Cocoa powder', quantity: '2 tbsp', have: true }
+        ],
+        steps: [
+          { text: 'Whisk the egg yolks with the sugar until pale and thick, then fold in the mascarpone and softly whipped cream.', minutes: 8, cue: 'Ribbon stage; mixture holds soft peaks.' },
+          { text: 'Brew the espresso and let it cool to room temperature.', minutes: 5, cue: 'No longer steaming hot, or biscuits will dissolve.' },
+          { text: 'Dip each ladyfinger briefly in espresso and arrange a single layer in a dish, then cover with half the mascarpone cream.', minutes: 7, cue: 'Biscuits soaked through but still holding their shape.' },
+          { text: 'Repeat the layers, smooth the top, dust generously with cocoa and chill until set.', minutes: 10, cue: 'Cream firm; cocoa evenly sifted.' }
+        ]
+      },
+      {
+        id: 'rainbow-crunch-bowl', name: 'Rainbow Crunch Bowl',
+        description: 'Shaved carrot, radish, cucumber and red cabbage over greens with a gingery tahini drizzle.',
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'International', meals: ['lunch'], style: 'Raw bowl', difficulty: 'Easy', servings: 2,
+        prepTime: 15, cookTime: 0, totalTime: 15, popularity: 85, added: 20260603,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Carrots', quantity: '2', have: true },
+          { item: 'Radishes', quantity: '6', have: true },
+          { item: 'Cucumber', quantity: '1/2', have: true },
+          { item: 'Red cabbage', quantity: '1/4 head', have: true },
+          { item: 'Mixed salad leaves', quantity: '2 handfuls', have: true },
+          { item: 'Cherry tomatoes', quantity: '100 g', have: true },
+          { item: 'Tahini', quantity: '2 tbsp', have: true },
+          { item: 'Lemon', quantity: '1', have: true },
+          { item: 'Ginger', quantity: '1 thumb', have: true },
+          { item: 'Pumpkin seeds', quantity: '2 tbsp', have: true }
+        ],
+        steps: [
+          { text: 'Shave the carrots, radish and cucumber into ribbons and finely shred the red cabbage.', minutes: 8, cue: 'Thin, crisp ribbons that bend easily.' },
+          { text: 'Whisk tahini with lemon juice, grated ginger and a little warm water until pourable.', minutes: 3, cue: 'Smooth, creamy and just drizzly.' },
+          { text: 'Toss the salad leaves with half the dressing, then arrange the vegetables in colourful piles.', minutes: 3, cue: 'Leaves lightly coated, not drowned.' },
+          { text: 'Drizzle with the remaining dressing, scatter over the tomatoes and pumpkin seeds, and serve.', minutes: 1, cue: 'Seeds toasted and fragrant if you have a minute.' }
+        ]
+      },
+      {
+        id: 'caprese-salad-basil', name: 'Caprese Salad with Basil',
+        description: 'Ripe tomatoes, creamy mozzarella and torn basil with olive oil and a glossy balsamic drizzle.',
+        image: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'Italian', meals: ['lunch', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
+        prepTime: 10, cookTime: 0, totalTime: 10, popularity: 84, added: 20260606,
+        vegetarian: true, vegan: false, highProtein: false, healthy: true, budget: false, glutenFree: true, dairyFree: false,
+        ingredients: [
+          { item: 'Ripe tomatoes', quantity: '3 large', have: true },
+          { item: 'Fresh mozzarella', quantity: '1 ball', have: true },
+          { item: 'Fresh basil', quantity: '1 handful', have: true },
+          { item: 'Olive oil', quantity: '2 tbsp', have: true },
+          { item: 'Balsamic glaze', quantity: '1 tbsp', have: true },
+          { item: 'Sea salt', quantity: '1 pinch', have: true }
+        ],
+        steps: [
+          { text: 'Slice the tomatoes and mozzarella into even rounds, about as thick as a coin.', minutes: 5, cue: 'Uniform slices for neat, even layering.' },
+          { text: 'Layer tomatoes and mozzarella on a platter, tucking torn basil leaves between each slice.', minutes: 3, cue: 'Alternating colours with basil peeking out.' },
+          { text: 'Season with sea salt, drizzle generously with olive oil and finish with balsamic glaze.', minutes: 2, cue: 'Salt glistens on the tomatoes; serve at room temperature.' }
+        ]
+      },
+      {
+        id: 'strawberry-chia-smoothie-bowl', name: 'Strawberry Chia Smoothie Bowl',
+        description: 'A thick, creamy berry smoothie bowl topped with chia, banana and toasted seeds.',
+        image: 'https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'International', meals: ['breakfast', 'snack'], style: 'Blended', difficulty: 'Easy', servings: 2,
+        prepTime: 10, cookTime: 0, totalTime: 10, popularity: 83, added: 20260602,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Frozen strawberries', quantity: '250 g', have: true },
+          { item: 'Banana', quantity: '2', have: true },
+          { item: 'Chia seeds', quantity: '2 tbsp', have: true },
+          { item: 'Oat milk', quantity: '150 ml', have: true },
+          { item: 'Maple syrup', quantity: '1 tsp', have: true },
+          { item: 'Fresh mint', quantity: 'A few leaves', have: false }
+        ],
+        steps: [
+          { text: 'Blend the frozen strawberries, one banana and oat milk until completely smooth.', minutes: 4, cue: 'Thick enough that a spoon stands up in it.' },
+          { text: 'Stir in the chia seeds and maple syrup, then divide between two bowls.', minutes: 3, cue: 'Seeds evenly dispersed, not clumped.' },
+          { text: 'Top with sliced banana and mint leaves. Serve straight away while it is still cold.', minutes: 2, cue: 'Toppings arranged just before serving.' }
+        ]
+      },
+      {
+        id: 'tropical-fruit-breakfast-plate', name: 'Tropical Fruit Breakfast Plate',
+        description: 'Juicy mango, kiwi, berries and banana with lime and mint — sunshine on a plate.',
+        image: 'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=80',
+        cuisine: 'International', meals: ['breakfast', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
+        prepTime: 10, cookTime: 0, totalTime: 10, popularity: 81, added: 20260601,
+        vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        ingredients: [
+          { item: 'Ripe mango', quantity: '1', have: true },
+          { item: 'Kiwi', quantity: '2', have: true },
+          { item: 'Banana', quantity: '1', have: true },
+          { item: 'Mixed berries', quantity: '150 g', have: true },
+          { item: 'Lime', quantity: '1', have: true },
+          { item: 'Fresh mint', quantity: 'A few leaves', have: false },
+          { item: 'Pumpkin seeds', quantity: '1 tbsp', have: true }
+        ],
+        steps: [
+          { text: 'Peel and slice the mango, kiwi and banana into bite-sized pieces.', minutes: 5, cue: 'Ripe fruit gives slightly under the thumb.' },
+          { text: 'Arrange the fruit in colourful clusters on two plates with the berries.', minutes: 3, cue: 'Even mix of colours on each plate.' },
+          { text: 'Squeeze over fresh lime, scatter with pumpkin seeds and torn mint, and serve.', minutes: 2, cue: 'Serve cool, while the fruit is at its juiciest.' }
         ]
       }
     ];
@@ -4116,11 +4673,22 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       { key: 'vegetarian', label: 'Vegetarian' },
       { key: 'vegan', label: 'Vegan' },
       { key: 'highProtein', label: 'High protein' },
+      { key: 'glutenFree', label: 'Gluten-free' },
+      { key: 'dairyFree', label: 'Dairy-free' },
       { key: 'healthy', label: 'Healthy' },
       { key: 'quick15', label: 'Under 15 minutes', time: true },
       { key: 'quick30', label: 'Under 30 minutes', time: true },
       { key: 'budget', label: 'Budget-friendly' }
     ];
+
+    const EXPLORE_MEALS = ['breakfast', 'lunch', 'dinner', 'snack', 'dessert'];
+    const EXPLORE_PAGE_SIZE = 6;
+
+    function defaultExploreFilters() {
+      const map = {};
+      EXPLORE_FILTERS.forEach(function (filter) { map[filter.key] = false; });
+      return map;
+    }
 
     const exploreState = {
       query: '',
@@ -4129,11 +4697,20 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       difficulty: 'Any',
       sort: 'popular',
       showAll: false,
-      filters: {
-        vegetarian: false, vegan: false, highProtein: false, healthy: false,
-        quick15: false, quick30: false, budget: false
-      }
+      limit: EXPLORE_PAGE_SIZE,
+      status: 'loading',
+      error: '',
+      filters: defaultExploreFilters()
     };
+
+    // Hydrated, validated catalog. Populated asynchronously by hydrateExploreCatalog()
+    // so the UI always moves through real loading / ready / error states.
+    let exploreCatalog = [];
+    let exploreSearchIndex = {};
+    let exploreHydrated = false;
+    let exploreHydrateToken = 0;
+    let exploreSearchTimer = null;
+    let exploreSuggestionState = { input: null, panel: null, items: [], active: -1 };
 
     const exploreSearchForm = document.getElementById('exploreSearchForm');
     const exploreSearchInput = document.getElementById('exploreSearchInput');
@@ -4147,11 +4724,220 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     const exploreClear = document.getElementById('exploreClear');
     const exploreCurated = document.getElementById('exploreCurated');
     const exploreCatsClear = document.getElementById('exploreCatsClear');
-    let exploreSearchTimer = null;
+    const exploreToolbar = document.getElementById('exploreToolbar');
+    const exploreFilterToggle = document.getElementById('exploreFilterToggle');
+    const exploreFilterPanel = document.getElementById('exploreFilterPanel');
+    const exploreFilterCount = document.getElementById('exploreFilterCount');
+    const exploreFilterApply = document.getElementById('exploreFilterApply');
+    const exploreFilterClear = document.getElementById('exploreFilterClear');
+    const exploreActiveChips = document.getElementById('exploreActiveChips');
+    const exploreLoadMore = document.getElementById('exploreLoadMore');
+    const exploreHydrateError = document.getElementById('exploreHydrateError');
 
+    // ------------------------------------------------------------------
+    // Explore helpers — text, ratings, search index
+    // ------------------------------------------------------------------
+    function exploreNormalize(value) {
+      let text = String(value == null ? '' : value).toLowerCase();
+      try { text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+      return text.replace(/[\u2019']/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // Editorial rating derived deterministically from the recipe's real popularity score.
+    function exploreRating(recipe) {
+      return (recipe && typeof recipe.popularity === 'number' && recipe.popularity > 0)
+        ? (Math.min(5, recipe.popularity / 20)).toFixed(1)
+        : '';
+    }
+
+    function exploreRatingValue(recipe) {
+      const label = exploreRating(recipe);
+      return label ? parseFloat(label) : 0;
+    }
+
+    function exploreCategoryLabel(id) {
+      const cat = EXPLORE_CATEGORIES.find(function (c) { return c.id === id; });
+      return cat ? cat.label : '';
+    }
+
+    function exploreIngredientNames(recipe) {
+      return (recipe.ingredients || []).map(function (ing) {
+        return typeof ing === 'string' ? ing : ((ing && (ing.item || ing.name)) || '');
+      }).filter(Boolean);
+    }
+
+    function exploreFlagWords(recipe) {
+      const words = [];
+      if (recipe.vegetarian) words.push('vegetarian veggie meatless');
+      if (recipe.vegan) words.push('vegan plant-based plant based');
+      if (recipe.highProtein) words.push('high protein high-protein protein rich');
+      if (recipe.glutenFree) words.push('gluten free gluten-free gf wheat free');
+      if (recipe.dairyFree) words.push('dairy free dairy-free lactose free');
+      if (recipe.healthy) words.push('healthy light nutritious');
+      if (recipe.budget) words.push('budget budget-friendly cheap affordable');
+      if (recipe.totalTime <= 15) words.push('quick 15 minutes under 15');
+      if (recipe.totalTime <= 30) words.push('under 30 minutes');
+      return words.join(' ');
+    }
+
+    function exploreSearchText(recipe) {
+      const mealsText = (recipe.meals || []).map(function (meal) {
+        if (meal === 'snack') return 'snack snacks';
+        if (meal === 'dessert') return 'dessert desserts';
+        return meal;
+      }).join(' ');
+      return exploreNormalize([
+        recipe.name, recipe.description, recipe.cuisine, recipe.style,
+        mealsText,
+        exploreIngredientNames(recipe).join(' '),
+        exploreFlagWords(recipe)
+      ].join(' '));
+    }
+
+    function buildExploreSearchIndex() {
+      exploreSearchIndex = {};
+      exploreCatalog.forEach(function (recipe) {
+        exploreSearchIndex[recipe.id] = exploreSearchText(recipe);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Catalog hydration — real async loading and error states
+    // ------------------------------------------------------------------
+    function normalizeExploreCatalog(list) {
+      if (!Array.isArray(list) || !list.length) throw new Error('The recipe collection is empty or unavailable.');
+      const seen = {};
+      const clean = [];
+      list.forEach(function (recipe) {
+        if (!recipe || typeof recipe !== 'object') return;
+        if (typeof recipe.id !== 'string' || !recipe.id || typeof recipe.name !== 'string' || !recipe.name) return;
+        if (!Array.isArray(recipe.ingredients) || !Array.isArray(recipe.steps) || typeof recipe.totalTime !== 'number') return;
+        if (seen[recipe.id]) return;
+        seen[recipe.id] = true;
+        clean.push(recipe);
+      });
+      if (!clean.length) throw new Error('No valid recipes were found in the collection.');
+      return clean;
+    }
+
+    function hydrateExploreCatalog() {
+      const token = ++exploreHydrateToken;
+      exploreHydrated = false;
+      exploreState.status = 'loading';
+      exploreState.error = '';
+      renderExploreHydrateSkeleton();
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          if (token !== exploreHydrateToken) { resolve(false); return; }
+          try {
+            const catalog = normalizeExploreCatalog(EXPLORE_RECIPES);
+            exploreCatalog = catalog;
+            buildExploreSearchIndex();
+            exploreHydrated = true;
+            exploreState.status = 'ready';
+            resolve(true);
+          } catch (err) {
+            exploreHydrated = false;
+            exploreCatalog = [];
+            exploreSearchIndex = {};
+            exploreState.status = 'error';
+            exploreState.error = (err && err.message) || 'The recipe collection could not be loaded.';
+            resolve(false);
+          }
+        }, 0);
+      });
+    }
+
+    function loadExplore() {
+      hideExploreSuggestions();
+      hydrateExploreCatalog().then(function (ok) {
+        if (!ok) { renderExploreHydrateError(); return; }
+        if (exploreHydrateError) { exploreHydrateError.hidden = true; exploreHydrateError.innerHTML = ''; }
+        renderExploreCats();
+        renderExploreCuisines();
+        renderExploreFilters();
+        renderExploreCurated();
+        renderExplore();
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Loading / empty / error state markup
+    // ------------------------------------------------------------------
+    function exploreCardSkeletonHtml(compact) {
+      return '<div class="explore-skel-card' + (compact ? ' compact' : '') + '" aria-hidden="true">' +
+        '<div class="explore-skel-media"></div>' +
+        '<div class="explore-skel-body"><div class="explore-skel-line w"></div><div class="explore-skel-line"></div><div class="explore-skel-line s"></div></div>' +
+      '</div>';
+    }
+
+    function exploreSkeletonCardsHtml(count, compact) {
+      let html = '';
+      for (let i = 0; i < count; i++) html += exploreCardSkeletonHtml(compact);
+      return html;
+    }
+
+    function explorePopularRowSkeletonHtml() {
+      return '<div class="popular-row-skel" aria-hidden="true"><span class="popular-skel-rank"></span><span class="popular-skel-thumb"></span><span class="popular-skel-lines"><i></i><i></i></span></div>';
+    }
+
+    function exploreErrorHtml(title, body, retryMode, retryLabel) {
+      return '<div class="explore-error-panel" role="alert">' +
+        '<div class="explore-error-ico" aria-hidden="true">!</div>' +
+        '<h4>' + escapeHtml(title) + '</h4>' +
+        '<p>' + escapeHtml(body) + '</p>' +
+        '<button type="button" class="explore-retry-btn" data-explore-retry="' + escapeHtml(retryMode) + '">' + escapeHtml(retryLabel || 'Try again') + '</button>' +
+      '</div>';
+    }
+
+    function renderExploreHydrateSkeleton() {
+      const trendingGrid = document.getElementById('trendingGrid');
+      if (trendingGrid) trendingGrid.innerHTML = exploreSkeletonCardsHtml(3, false);
+      const popularList = document.getElementById('popularList');
+      if (popularList) {
+        let popularSkeleton = '';
+        for (let i = 0; i < 6; i++) popularSkeleton += explorePopularRowSkeletonHtml();
+        popularList.innerHTML = popularSkeleton;
+      }
+      ['exploreQuickGrid', 'exploreHealthyGrid', 'exploreBudgetGrid'].forEach(function (id) {
+        const grid = document.getElementById(id);
+        if (grid) grid.innerHTML = exploreSkeletonCardsHtml(3, true);
+      });
+      if (exploreHydrateError) { exploreHydrateError.hidden = true; exploreHydrateError.innerHTML = ''; }
+      if (exploreCurated) exploreCurated.hidden = false;
+      if (exploreResults) { exploreResults.innerHTML = ''; exploreResults.setAttribute('aria-busy', 'false'); }
+      if (exploreResultsHead) exploreResultsHead.hidden = true;
+      if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
+      if (exploreCount) exploreCount.textContent = 'Loading recipes…';
+      if (exploreClear) exploreClear.hidden = true;
+      if (exploreActiveChips) exploreActiveChips.innerHTML = '';
+    }
+
+    function renderExploreHydrateError() {
+      if (exploreCurated) exploreCurated.hidden = true;
+      if (exploreResults) { exploreResults.innerHTML = ''; exploreResults.setAttribute('aria-busy', 'false'); }
+      if (exploreResultsHead) exploreResultsHead.hidden = true;
+      if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
+      if (exploreCount) exploreCount.textContent = 'Recipes could not be loaded';
+      if (exploreClear) exploreClear.hidden = true;
+      if (exploreActiveChips) exploreActiveChips.innerHTML = '';
+      if (exploreHydrateError) {
+        exploreHydrateError.hidden = false;
+        exploreHydrateError.innerHTML = exploreErrorHtml(
+          'We couldn\u2019t load the recipe collection',
+          'Something interrupted the recipe catalog on this page. Your own saved recipes are safe — try loading the collection again.',
+          'hydrate',
+          'Try again'
+        );
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Filtering, sorting and pagination
+    // ------------------------------------------------------------------
     function exploreCategoryMatch(recipe, categoryId) {
       if (!categoryId) return true;
-      if (['breakfast', 'lunch', 'dinner', 'dessert', 'snack'].indexOf(categoryId) >= 0) {
+      if (EXPLORE_MEALS.indexOf(categoryId) >= 0) {
         return (recipe.meals || []).indexOf(categoryId) >= 0;
       }
       if (categoryId === 'healthy') return !!recipe.healthy;
@@ -4160,26 +4946,13 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       return true;
     }
 
-    function exploreSearchText(recipe) {
-      const flagWords = [];
-      if (recipe.vegetarian) flagWords.push('vegetarian');
-      if (recipe.vegan) flagWords.push('vegan');
-      if (recipe.highProtein) flagWords.push('high protein protein');
-      if (recipe.healthy) flagWords.push('healthy');
-      if (recipe.budget) flagWords.push('budget budget-friendly');
-      return [
-        recipe.name, recipe.description, recipe.cuisine, recipe.style,
-        (recipe.meals || []).join(' '),
-        (recipe.ingredients || []).map(function (i) { return i.item; }).join(' '),
-        flagWords.join(' ')
-      ].join(' ').toLowerCase();
-    }
-
     function exploreFilterMatch(recipe) {
       const f = exploreState.filters;
       if (f.vegetarian && !recipe.vegetarian) return false;
       if (f.vegan && !recipe.vegan) return false;
       if (f.highProtein && !recipe.highProtein) return false;
+      if (f.glutenFree && !recipe.glutenFree) return false;
+      if (f.dairyFree && !recipe.dairyFree) return false;
       if (f.healthy && !recipe.healthy) return false;
       if (f.quick15 && !(recipe.totalTime <= 15)) return false;
       if (f.quick30 && !(recipe.totalTime <= 30)) return false;
@@ -4190,28 +4963,52 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
 
     function exploreSortList(list) {
       const sorted = list.slice();
+      const mode = exploreState.sort;
       sorted.sort(function (a, b) {
-        if (exploreState.sort === 'newest') return b.added - a.added;
-        if (exploreState.sort === 'quickest') return (a.totalTime - b.totalTime) || (b.popularity - a.popularity);
-        if (exploreState.sort === 'alpha') return a.name.localeCompare(b.name);
-        return b.popularity - a.popularity;
+        if (mode === 'newest') return (b.added - a.added) || (b.popularity - a.popularity);
+        if (mode === 'quickest') return (a.totalTime - b.totalTime) || (b.popularity - a.popularity);
+        if (mode === 'rating') return (exploreRatingValue(b) - exploreRatingValue(a)) || (b.popularity - a.popularity);
+        if (mode === 'alpha') return a.name.localeCompare(b.name);
+        return (b.popularity - a.popularity) || (b.added - a.added);
       });
       return sorted;
     }
 
     function getExploreResults() {
-      const tokens = exploreState.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const list = EXPLORE_RECIPES.filter(function (recipe) {
+      if (!exploreHydrated) throw new Error('The recipe collection has not loaded yet.');
+      const tokens = exploreNormalize(exploreState.query).split(' ').filter(Boolean);
+      const list = exploreCatalog.filter(function (recipe) {
         if (!exploreCategoryMatch(recipe, exploreState.category)) return false;
         if (exploreState.cuisine && recipe.cuisine !== exploreState.cuisine) return false;
         if (!exploreFilterMatch(recipe)) return false;
         if (tokens.length) {
-          const hay = exploreSearchText(recipe);
+          const hay = exploreSearchIndex[recipe.id] || exploreSearchText(recipe);
           if (!tokens.every(function (token) { return hay.indexOf(token) >= 0; })) return false;
         }
         return true;
       });
       return exploreSortList(list);
+    }
+
+    function exploreTrendingList() {
+      if (!exploreCatalog.length) return [];
+      let newest = 0;
+      exploreCatalog.forEach(function (recipe) { if (typeof recipe.added === 'number' && recipe.added > newest) newest = recipe.added; });
+      const recent = exploreCatalog.filter(function (recipe) {
+        return typeof recipe.added === 'number' && recipe.added >= newest - 7;
+      });
+      const pool = recent.length >= 3 ? recent : exploreCatalog;
+      return pool.slice().sort(function (a, b) {
+        return (b.popularity - a.popularity) || (b.added - a.added);
+      }).slice(0, 3);
+    }
+
+    function explorePopularList(excludeIds) {
+      return exploreCatalog.slice().sort(function (a, b) {
+        return (b.popularity - a.popularity) || (b.added - a.added);
+      }).filter(function (recipe) {
+        return !excludeIds || !excludeIds[recipe.id];
+      }).slice(0, 6);
     }
 
     function exploreHasActiveView() {
@@ -4221,23 +5018,54 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         Object.keys(f).some(function (key) { return f[key]; }));
     }
 
+    function exploreFilterPanelCount() {
+      let count = 0;
+      if (exploreState.cuisine) count++;
+      if (exploreState.category) count++;
+      if (exploreState.difficulty !== 'Any') count++;
+      Object.keys(exploreState.filters).forEach(function (key) { if (exploreState.filters[key]) count++; });
+      return count;
+    }
+
+    function exploreActiveFilterLabels() {
+      const labels = [];
+      if (exploreState.cuisine) labels.push(exploreState.cuisine);
+      if (exploreState.category) labels.push(exploreCategoryLabel(exploreState.category) || exploreState.category);
+      EXPLORE_FILTERS.forEach(function (filter) {
+        if (exploreState.filters[filter.key]) labels.push(filter.label);
+      });
+      if (exploreState.difficulty !== 'Any') labels.push(exploreState.difficulty);
+      return labels;
+    }
+
+    function exploreSortLabel() {
+      if (exploreState.sort === 'newest') return 'Newest first';
+      if (exploreState.sort === 'quickest') return 'Quickest first';
+      if (exploreState.sort === 'rating') return 'Highest rated';
+      if (exploreState.sort === 'alpha') return 'A–Z';
+      return 'Most popular';
+    }
+
+    // ------------------------------------------------------------------
+    // Card & curated section markup
+    // ------------------------------------------------------------------
     function exploreCardHtml(recipe, compact) {
       const tags = [];
       if (recipe.vegan) tags.push({ label: 'Vegan', cls: 'vegan' });
       else if (recipe.vegetarian) tags.push({ label: 'Vegetarian', cls: '' });
       if (recipe.highProtein) tags.push({ label: 'High protein', cls: 'protein' });
+      if (recipe.glutenFree) tags.push({ label: 'Gluten-free', cls: 'gf' });
+      if (recipe.dairyFree) tags.push({ label: 'Dairy-free', cls: 'df' });
       if (recipe.healthy) tags.push({ label: 'Healthy', cls: 'healthy' });
       if (recipe.budget) tags.push({ label: 'Budget', cls: '' });
       const tagHtml = tags.slice(0, 3).map(function (tag) {
         return '<span class="explore-tag ' + tag.cls + '">' + escapeHtml(tag.label) + '</span>';
       }).join('');
-      // Editorial rating derived from the recipe's real popularity score.
-      const rating = (typeof recipe.popularity === 'number' && recipe.popularity > 0)
-        ? (Math.min(5, recipe.popularity / 20)).toFixed(1)
-        : '';
+      const rating = exploreRating(recipe);
       const ratingHtml = rating
         ? '<span class="explore-rating" aria-label="Rated ' + rating + ' out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z"/></svg>' + rating + ' <em>rating</em></span>'
         : '';
+      const prep = (typeof recipe.prepTime === 'number' && recipe.prepTime > 0) ? recipe.prepTime : recipe.totalTime;
       return '<article class="explore-card' + (compact ? ' compact' : '') + '" data-explore-id="' + escapeHtml(recipe.id) +
         '" tabindex="0" role="button" aria-label="Open the ' + escapeHtml(recipe.name) + ' recipe">' +
         '<div class="explore-media">' +
@@ -4253,7 +5081,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           '<h4>' + escapeHtml(recipe.name) + '</h4>' +
           '<p>' + escapeHtml(recipe.description) + '</p>' +
           '<div class="explore-card-meta">' +
-            '<span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + recipe.totalTime + ' min</span>' +
+            '<span title="Preparation time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + prep + ' min prep</span>' +
             '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>' + escapeHtml(recipe.difficulty) + '</span>' +
             '<span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6A5 5 0 0 1 21 19.5"/></svg>' + servingLabel(recipe.servings) + '</span>' +
           '</div>' +
@@ -4262,23 +5090,41 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       '</article>';
     }
 
+    function explorePopularRowHtml(recipe, index) {
+      const rating = exploreRating(recipe);
+      const meta = [recipe.cuisine, recipe.totalTime + ' min', recipe.difficulty];
+      return '<button type="button" class="popular-row" data-explore-popular="' + escapeHtml(recipe.id) + '" aria-label="Open the ' + escapeHtml(recipe.name) + ' recipe">' +
+        '<span class="popular-rank" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</span>' +
+        '<span class="popular-thumb"><img class="popular-img" src="' + escapeHtml(recipe.image) + '" alt="" loading="lazy" decoding="async" /></span>' +
+        '<span class="popular-info"><b>' + escapeHtml(recipe.name) + '</b><span>' + meta.map(function (part) { return '<em>' + escapeHtml(part) + '</em>'; }).join('') + '</span></span>' +
+        (rating ? '<span class="popular-rating" aria-label="Rated ' + rating + ' out of 5"><span aria-hidden="true">★</span> ' + rating + '</span>' : '') +
+      '</button>';
+    }
+
+    // Inline fallback-aware image enhancer: reveals the photo when loaded, and
+    // guarantees the branded fallback becomes visible if the photo fails later.
     function enhanceExploreImages(scope) {
       (scope || document).querySelectorAll('.explore-img').forEach(function (img) {
+        if (img.dataset.exploreBound === '1') return;
+        img.dataset.exploreBound = '1';
         function finish() {
           img.classList.add('is-loaded');
           const skeleton = img.parentElement ? img.parentElement.querySelector('.explore-skeleton') : null;
           if (skeleton) skeleton.remove();
         }
-        if (img.complete) {
-          if (img.naturalWidth) finish();
-          else if (!img.dataset.ruviaFallback) {
+        function useFallback() {
+          if (!img.dataset.ruviaFallback) {
             img.dataset.ruviaFallback = '1';
             img.src = FALLBACK_IMG;
             img.classList.add('img-fallback');
-            finish();
           }
-        } else {
-          img.addEventListener('load', finish, { once: true });
+          finish();
+        }
+        img.addEventListener('load', finish);
+        img.addEventListener('error', useFallback);
+        if (img.complete) {
+          if (img.naturalWidth) finish();
+          else useFallback();
         }
       });
     }
@@ -4298,8 +5144,8 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const wrap = document.getElementById('exploreCuisines');
       if (!wrap) return;
       wrap.innerHTML = EXPLORE_CUISINES.map(function (cuisine) {
-        const count = EXPLORE_RECIPES.filter(function (r) { return r.cuisine === cuisine.name; }).length;
-        return '<button type="button" class="cuisine-tile" data-explore-cuisine="' + escapeHtml(cuisine.name) + '" aria-pressed="false" aria-label="Browse ' + escapeHtml(cuisine.name) + ' recipes">' +
+        const count = exploreCatalog.filter(function (r) { return r.cuisine === cuisine.name; }).length;
+        return '<button type="button" class="cuisine-tile" data-explore-cuisine="' + escapeHtml(cuisine.name) + '" aria-pressed="false" aria-label="Browse ' + escapeHtml(cuisine.name) + ' recipes (' + count + ')">' +
           '<img src="' + escapeHtml(cuisine.image) + '" alt="" loading="lazy" />' +
           '<small>' + count + ' recipe' + (count === 1 ? '' : 's') + '</small>' +
           '<b>' + escapeHtml(cuisine.name) + '</b>' +
@@ -4309,22 +5155,50 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
 
     function renderExploreFilters() {
       const wrap = document.getElementById('exploreFilters');
-      if (!wrap) return;
-      wrap.innerHTML = EXPLORE_FILTERS.map(function (filter) {
-        return '<button type="button" class="explore-chip' + (filter.time ? ' time' : '') + '" data-explore-filter="' + filter.key + '" aria-pressed="false">' + escapeHtml(filter.label) + '</button>';
-      }).join('');
+      if (wrap) {
+        wrap.innerHTML = EXPLORE_FILTERS.map(function (filter) {
+          return '<button type="button" class="explore-chip' + (filter.time ? ' time' : '') + '" data-explore-filter="' + filter.key + '" aria-pressed="false">' + escapeHtml(filter.label) + '</button>';
+        }).join('');
+      }
+      const cuisineWrap = document.getElementById('exploreCuisineChips');
+      if (cuisineWrap) {
+        const names = EXPLORE_CUISINES.map(function (c) { return c.name; });
+        cuisineWrap.innerHTML = '<button type="button" class="explore-chip all" data-explore-cuisine-all aria-pressed="true">All</button>' +
+          names.map(function (name) {
+            return '<button type="button" class="explore-chip cuisine" data-explore-cuisine="' + escapeHtml(name) + '" aria-pressed="false">' + escapeHtml(name) + '</button>';
+          }).join('');
+      }
+      const mealWrap = document.getElementById('exploreMealChips');
+      if (mealWrap) {
+        mealWrap.innerHTML = '<button type="button" class="explore-chip all" data-explore-category-all aria-pressed="true">All</button>' +
+          EXPLORE_MEALS.map(function (id) {
+            const label = exploreCategoryLabel(id) || id;
+            return '<button type="button" class="explore-chip meal" data-explore-category="' + id + '" aria-pressed="false">' + escapeHtml(label) + '</button>';
+          }).join('');
+      }
     }
 
     function renderExploreCurated() {
-      const trending = exploreSortList(EXPLORE_RECIPES).slice(0, 3);
+      if (!exploreHydrated) return;
+      const trending = exploreTrendingList();
       const trendingGrid = document.getElementById('trendingGrid');
-      if (trendingGrid) trendingGrid.innerHTML = trending.map(function (r) { return exploreCardHtml(r, false); }).join('');
+      if (trendingGrid) {
+        trendingGrid.innerHTML = trending.map(function (r) { return exploreCardHtml(r, false); }).join('');
+      }
 
-      const quick = EXPLORE_RECIPES.filter(function (r) { return r.totalTime <= 15; })
+      const popularList = document.getElementById('popularList');
+      if (popularList) {
+        const trendingIds = {};
+        trending.forEach(function (r) { trendingIds[r.id] = true; });
+        const popular = explorePopularList(trendingIds);
+        popularList.innerHTML = popular.map(function (r, i) { return explorePopularRowHtml(r, i); }).join('');
+      }
+
+      const quick = exploreCatalog.filter(function (r) { return r.totalTime <= 15; })
         .sort(function (a, b) { return (a.totalTime - b.totalTime) || (b.popularity - a.popularity); }).slice(0, 3);
-      const healthy = EXPLORE_RECIPES.filter(function (r) { return r.healthy; })
+      const healthy = exploreCatalog.filter(function (r) { return r.healthy; })
         .sort(function (a, b) { return b.popularity - a.popularity; }).slice(0, 3);
-      const budget = EXPLORE_RECIPES.filter(function (r) { return r.budget; })
+      const budget = exploreCatalog.filter(function (r) { return r.budget; })
         .sort(function (a, b) { return b.popularity - a.popularity; }).slice(0, 3);
 
       const rows = [
@@ -4338,6 +5212,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         if (!grid) return;
         if (!row.list.length) {
           if (section) section.hidden = true;
+          grid.innerHTML = '';
           return;
         }
         if (section) section.hidden = false;
@@ -4347,102 +5222,397 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       enhanceExploreImages(document.getElementById('exploreCurated'));
     }
 
-    function exploreActiveFilterLabels() {
-      const labels = [];
+    // ------------------------------------------------------------------
+    // Active filter chips
+    // ------------------------------------------------------------------
+    function exploreActiveChipsHtml() {
+      const chips = [];
+      function push(kind, value, label) {
+        chips.push('<button type="button" class="explore-active-chip" data-explore-remove="' + kind + '"' +
+          (value ? ' data-explore-remove-value="' + escapeHtml(value) + '"' : '') +
+          ' aria-label="Remove ' + escapeHtml(label) + ' filter">' + escapeHtml(label) + ' <span aria-hidden="true">×</span></button>');
+      }
+      if (exploreState.query.trim()) push('query', '', '“' + exploreState.query.trim() + '”');
+      if (exploreState.category) push('category', exploreState.category, exploreCategoryLabel(exploreState.category) || exploreState.category);
+      if (exploreState.cuisine) push('cuisine', exploreState.cuisine, exploreState.cuisine);
       EXPLORE_FILTERS.forEach(function (filter) {
-        if (exploreState.filters[filter.key]) labels.push(filter.label);
+        if (exploreState.filters[filter.key]) push('filter', filter.key, filter.label);
       });
-      if (exploreState.difficulty !== 'Any') labels.push(exploreState.difficulty);
-      return labels;
+      if (exploreState.difficulty !== 'Any') push('difficulty', '', exploreState.difficulty);
+      if (exploreState.sort !== 'popular') push('sort', '', exploreSortLabel());
+      return chips.join('');
     }
 
-    function exploreSortLabel() {
-      if (exploreState.sort === 'newest') return 'Newest first';
-      if (exploreState.sort === 'quickest') return 'Quickest first';
-      if (exploreState.sort === 'alpha') return 'Alphabetical';
-      return 'Most popular';
+    // ------------------------------------------------------------------
+    // View rendering
+    // ------------------------------------------------------------------
+    function syncExploreControls() {
+      if (exploreSearchInput && exploreSearchInput.value !== exploreState.query) exploreSearchInput.value = exploreState.query;
+      if (exploreToolSearch && exploreToolSearch.value !== exploreState.query) exploreToolSearch.value = exploreState.query;
+      if (exploreSearchClear) exploreSearchClear.hidden = !exploreState.query.trim();
+      document.querySelectorAll('[data-explore-category]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.exploreCategory === exploreState.category ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-explore-cuisine]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.exploreCuisine === exploreState.cuisine ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-explore-filter]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', exploreState.filters[btn.dataset.exploreFilter] ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-explore-cuisine-all]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', exploreState.cuisine ? 'false' : 'true');
+      });
+      document.querySelectorAll('[data-explore-category-all]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', exploreState.category ? 'false' : 'true');
+      });
+      if (exploreFilterCount) {
+        const count = exploreFilterPanelCount();
+        exploreFilterCount.textContent = String(count);
+        exploreFilterCount.hidden = !count;
+      }
+      const sortSelect = document.getElementById('exploreSort');
+      if (sortSelect && sortSelect.value !== exploreState.sort) sortSelect.value = exploreState.sort;
+      const diffSelect = document.getElementById('exploreDifficulty');
+      if (diffSelect && diffSelect.value !== exploreState.difficulty) diffSelect.value = exploreState.difficulty;
+    }
+
+    function renderExploreSearching(message) {
+      syncExploreControls();
+      if (exploreCurated) exploreCurated.hidden = true;
+      if (exploreResultsHead) exploreResultsHead.hidden = false;
+      if (exploreCatsClear) exploreCatsClear.hidden = !exploreState.category;
+      if (exploreClear) exploreClear.hidden = false;
+      if (exploreActiveChips) exploreActiveChips.innerHTML = exploreActiveChipsHtml();
+      if (exploreCount) exploreCount.textContent = message || 'Searching recipes…';
+      if (exploreResultsTitle) exploreResultsTitle.textContent = 'Searching recipes…';
+      if (exploreResultsSub) exploreResultsSub.textContent = 'Looking through ' + exploreCatalog.length + ' curated recipes for your best match.';
+      if (exploreResults) {
+        exploreResults.setAttribute('aria-busy', 'true');
+        exploreResults.innerHTML = exploreSkeletonCardsHtml(EXPLORE_PAGE_SIZE, false);
+      }
+      if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
+    }
+
+    function renderExploreErrorView(message) {
+      syncExploreControls();
+      if (exploreCurated) exploreCurated.hidden = true;
+      if (exploreResultsHead) exploreResultsHead.hidden = false;
+      if (exploreResultsTitle) exploreResultsTitle.textContent = 'Recipes couldn\u2019t load';
+      if (exploreResultsSub) exploreResultsSub.textContent = '';
+      if (exploreCount) exploreCount.textContent = 'Recipes could not be loaded';
+      if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
+      if (exploreClear) exploreClear.hidden = !exploreHasActiveView();
+      if (exploreActiveChips) exploreActiveChips.innerHTML = exploreActiveChipsHtml();
+      if (exploreResults) {
+        exploreResults.setAttribute('aria-busy', 'false');
+        exploreResults.innerHTML = exploreErrorHtml(
+          'Something went wrong while finding recipes',
+          (message || 'The filter engine hit an unexpected error.') + ' Nothing was invented or replaced — please try again.',
+          'search',
+          'Try again'
+        );
+      }
     }
 
     function renderExplore() {
       if (!exploreResults) return;
       try {
-        const active = exploreHasActiveView();
-        const results = getExploreResults();
-        const n = results.length;
+        syncExploreControls();
 
-        if (exploreSearchClear) exploreSearchClear.hidden = !exploreState.query.trim();
+        if (!exploreHydrated) {
+          if (exploreState.status === 'error') {
+            renderExploreHydrateError();
+          } else if (exploreHasActiveView()) {
+            renderExploreSearching('Loading recipes…');
+          }
+          return;
+        }
+
+        const active = exploreHasActiveView();
+        if (!active) exploreState.limit = EXPLORE_PAGE_SIZE;
+        const results = getExploreResults();
+        const total = results.length;
+        const limit = Math.max(EXPLORE_PAGE_SIZE, exploreState.limit || EXPLORE_PAGE_SIZE);
+        const visibleResults = results.slice(0, limit);
+
         if (exploreClear) exploreClear.hidden = !active;
         if (exploreCurated) exploreCurated.hidden = active;
         if (exploreResultsHead) exploreResultsHead.hidden = !active;
         if (exploreCatsClear) exploreCatsClear.hidden = !exploreState.category;
-
-        document.querySelectorAll('[data-explore-category]').forEach(function (btn) {
-          const on = btn.dataset.exploreCategory === exploreState.category;
-          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        document.querySelectorAll('[data-explore-cuisine]').forEach(function (btn) {
-          const on = btn.dataset.exploreCuisine === exploreState.cuisine;
-          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        document.querySelectorAll('[data-explore-filter]').forEach(function (btn) {
-          const on = !!exploreState.filters[btn.dataset.exploreFilter];
-          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        if (exploreActiveChips) exploreActiveChips.innerHTML = active ? exploreActiveChipsHtml() : '';
 
         if (exploreCount) {
           exploreCount.innerHTML = active
-            ? '<b>' + n + '</b> recipe' + (n === 1 ? '' : 's') + ' found · ' + exploreSortLabel()
-            : '<b>' + EXPLORE_RECIPES.length + '</b> curated recipes ready to explore';
+            ? '<b>' + total + '</b> recipe' + (total === 1 ? '' : 's') + ' found · ' + exploreSortLabel()
+            : '<b>' + exploreCatalog.length + '</b> curated recipes ready to explore';
         }
 
         if (!active) {
           exploreResults.innerHTML = '';
+          exploreResults.setAttribute('aria-busy', 'false');
+          if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
           return;
         }
 
         let title = 'All recipes';
         if (exploreState.query.trim()) title = 'Results for “' + exploreState.query.trim() + '”';
-        else if (exploreState.category) {
-          const cat = EXPLORE_CATEGORIES.find(function (c) { return c.id === exploreState.category; });
-          title = cat ? cat.label : 'Filtered recipes';
-        } else if (exploreState.cuisine) {
-          title = exploreState.cuisine + ' recipes';
-        }
+        else if (exploreState.category && exploreState.cuisine) title = exploreCategoryLabel(exploreState.category) + ' · ' + exploreState.cuisine;
+        else if (exploreState.category) title = exploreCategoryLabel(exploreState.category) || 'Filtered recipes';
+        else if (exploreState.cuisine) title = exploreState.cuisine + ' recipes';
         if (exploreResultsTitle) exploreResultsTitle.textContent = title;
 
-        const context = [];
-        if (exploreState.cuisine) context.push(exploreState.cuisine + ' cuisine');
-        exploreActiveFilterLabels().forEach(function (label) { context.push(label); });
+        const context = exploreActiveFilterLabels();
         if (exploreResultsSub) {
-          exploreResultsSub.textContent = n
+          exploreResultsSub.textContent = total
             ? (context.length ? context.join(' · ') + '.' : 'Browse the full collection, sorted by ' + exploreSortLabel().toLowerCase() + '.')
-            : 'Nothing matches every selected filter yet. Try removing one or two.';
+            : 'Nothing matches every selected filter together. Try removing one or two.';
         }
 
-        if (!n) {
+        if (!total) {
+          exploreResults.setAttribute('aria-busy', 'false');
           exploreResults.innerHTML = '<div class="explore-empty">' +
             '<div class="big" aria-hidden="true">🍽</div>' +
             '<h4>No recipes match those filters</h4>' +
-            '<p>Try a different search, remove a filter, or clear everything to browse the full collection.</p>' +
+            '<p>We couldn\u2019t find a recipe that fits everything you selected. Try a different search, remove a filter, or clear everything — try “paneer”, “pasta”, “tacos” or a cuisine like “Italian”.</p>' +
             '<div class="explore-empty-actions">' +
-              '<button type="button" data-explore-clear>Clear filters</button>' +
-              '<button type="button" class="ghost" data-explore-showall>Show all recipes</button>' +
+              '<button type="button" data-explore-clear>Clear all filters</button>' +
+              '<button type="button" class="ghost" data-explore-showall>Browse all recipes</button>' +
             '</div></div>';
+          exploreResults.setAttribute('aria-busy', 'false');
+          if (exploreLoadMore) { exploreLoadMore.hidden = true; exploreLoadMore.innerHTML = ''; }
           return;
         }
 
-        exploreResults.innerHTML = results.map(function (r) { return exploreCardHtml(r, false); }).join('');
+        exploreResults.setAttribute('aria-busy', 'false');
+        exploreResults.innerHTML = visibleResults.map(function (r) { return exploreCardHtml(r, false); }).join('');
         enhanceExploreImages(exploreResults);
+
+        if (exploreLoadMore) {
+          if (total > EXPLORE_PAGE_SIZE) {
+            exploreLoadMore.hidden = false;
+            if (visibleResults.length < total) {
+              const remaining = total - visibleResults.length;
+              const percent = Math.round((visibleResults.length / total) * 100);
+              exploreLoadMore.innerHTML =
+                '<p>Showing <b>' + visibleResults.length + '</b> of <b>' + total + '</b> recipes</p>' +
+                '<span class="explore-loadmore-bar" aria-hidden="true"><i style="width:' + percent + '%"></i></span>' +
+                '<button type="button" class="explore-loadmore-btn" data-explore-loadmore>Load more recipes <span aria-hidden="true">↓</span></button>' +
+                '<small>' + remaining + ' more to discover</small>';
+            } else {
+              exploreLoadMore.innerHTML =
+                '<p>You\u2019ve reached the end · showing all <b>' + total + '</b> recipes</p>' +
+                '<span class="explore-loadmore-bar" aria-hidden="true"><i style="width:100%"></i></span>';
+            }
+          } else {
+            exploreLoadMore.hidden = true;
+            exploreLoadMore.innerHTML = '';
+          }
+        }
       } catch (err) {
-        exploreResults.innerHTML = '<div class="explore-load-error">Something went wrong while filtering recipes. Please clear your filters and try again.</div>';
-        if (exploreCount) exploreCount.textContent = 'Recipes could not be loaded';
+        renderExploreErrorView((err && err.message) || 'Something went wrong while filtering recipes.');
       }
     }
 
+    // ------------------------------------------------------------------
+    // Search suggestions (live, built only from the real catalog)
+    // ------------------------------------------------------------------
+    function exploreHighlightHtml(text, query) {
+      const raw = String(text || '');
+      const q = String(query || '').trim();
+      if (!q) return escapeHtml(raw);
+      const idx = raw.toLowerCase().indexOf(q.toLowerCase());
+      if (idx < 0) return escapeHtml(raw);
+      return escapeHtml(raw.slice(0, idx)) + '<mark>' + escapeHtml(raw.slice(idx, idx + q.length)) + '</mark>' + escapeHtml(raw.slice(idx + q.length));
+    }
+
+    function getExploreSuggestions(query) {
+      const q = exploreNormalize(query);
+      if (!q || !exploreHydrated) return [];
+      const out = [];
+      const seen = {};
+      function add(type, label, sub, action, value, icon) {
+        const key = type + '|' + exploreNormalize(label);
+        if (seen[key]) return;
+        seen[key] = true;
+        out.push({ type: type, label: label, sub: sub, action: action, value: value, icon: icon });
+      }
+      exploreCatalog.slice().sort(function (a, b) { return b.popularity - a.popularity; }).forEach(function (recipe) {
+        if (exploreNormalize(recipe.name).indexOf(q) >= 0) {
+          const bits = [recipe.cuisine, recipe.totalTime + ' min'];
+          const rating = exploreRating(recipe);
+          if (rating) bits.push('★ ' + rating);
+          add('recipe', recipe.name, 'Recipe · ' + bits.join(' · '), 'query', recipe.name, '🍽');
+        }
+      });
+      EXPLORE_CATEGORIES.forEach(function (cat) {
+        if (exploreNormalize(cat.label).indexOf(q) >= 0) add('category', cat.label, 'Browse category', 'category', cat.id, '🍳');
+      });
+      EXPLORE_CUISINES.forEach(function (cuisine) {
+        if (exploreNormalize(cuisine.name).indexOf(q) >= 0) {
+          const count = exploreCatalog.filter(function (r) { return r.cuisine === cuisine.name; }).length;
+          add('cuisine', cuisine.name, 'Cuisine · ' + count + ' recipe' + (count === 1 ? '' : 's'), 'cuisine', cuisine.name, '🌍');
+        }
+      });
+      const ingredientCounts = {};
+      exploreCatalog.forEach(function (recipe) {
+        exploreIngredientNames(recipe).forEach(function (item) {
+          if (exploreNormalize(item).indexOf(q) >= 0) ingredientCounts[item] = (ingredientCounts[item] || 0) + 1;
+        });
+      });
+      Object.keys(ingredientCounts).sort(function (a, b) {
+        return (ingredientCounts[b] - ingredientCounts[a]) || a.localeCompare(b);
+      }).slice(0, 4).forEach(function (item) {
+        const count = ingredientCounts[item];
+        add('ingredient', item, 'Ingredient · in ' + count + ' recipe' + (count === 1 ? '' : 's'), 'query', item, '🥕');
+      });
+      EXPLORE_FILTERS.forEach(function (filter) {
+        const aliases = {
+          vegetarian: 'vegetarian veg veggie meatless',
+          vegan: 'vegan plant plant-based',
+          highProtein: 'high protein high-protein protein',
+          glutenFree: 'gluten gluten-free gluten free gf wheat',
+          dairyFree: 'dairy dairy-free dairy free lactose',
+          healthy: 'healthy light',
+          quick15: 'quick 15 quick-15',
+          quick30: 'quick 30 quick-30',
+          budget: 'budget cheap affordable'
+        }[filter.key] || '';
+        const match = exploreNormalize(filter.label).indexOf(q) >= 0 ||
+          aliases.split(' ').some(function (word) { return word && word.indexOf(q) === 0; });
+        if (match) add('filter', filter.label, 'Dietary filter', 'filter', filter.key, '🥗');
+      });
+      return out.slice(0, 7);
+    }
+
+    function renderExploreSuggestions(input) {
+      if (!input) return;
+      const isHero = input === exploreSearchInput;
+      const panel = document.getElementById(isHero ? 'exploreSuggestions' : 'exploreToolSuggestions');
+      if (!panel) return;
+      const value = input.value || '';
+      const items = getExploreSuggestions(value);
+      exploreSuggestionState = { input: input, panel: panel, items: items, active: -1 };
+      if (!items.length) {
+        panel.hidden = true;
+        panel.innerHTML = '';
+        input.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      panel.innerHTML = items.map(function (item, index) {
+        return '<button type="button" class="explore-suggestion" role="option" id="' + panel.id + '-' + index + '" data-explore-suggest-index="' + index + '" aria-selected="false">' +
+          '<span class="explore-suggestion-ico" aria-hidden="true">' + item.icon + '</span>' +
+          '<span class="explore-suggestion-text"><b>' + exploreHighlightHtml(item.label, value.trim()) + '</b><span>' + escapeHtml(item.sub) + '</span></span>' +
+          '<span class="explore-suggestion-go" aria-hidden="true">↵</span>' +
+        '</button>';
+      }).join('') + '<div class="explore-suggestions-foot">Use <kbd>↑</kbd> <kbd>↓</kbd> to browse and <kbd>Enter</kbd> to choose</div>';
+      panel.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    function hideExploreSuggestions() {
+      ['exploreSuggestions', 'exploreToolSuggestions'].forEach(function (id) {
+        const panel = document.getElementById(id);
+        if (panel) { panel.hidden = true; panel.innerHTML = ''; }
+      });
+      [exploreSearchInput, exploreToolSearch].forEach(function (input) {
+        if (!input) return;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+      });
+      exploreSuggestionState = { input: null, panel: null, items: [], active: -1 };
+    }
+
+    function chooseExploreSuggestion(index) {
+      const item = exploreSuggestionState.items[index];
+      if (!item) return;
+      clearTimeout(exploreSearchTimer);
+      exploreSearchTimer = null;
+      if (item.action === 'query') {
+        exploreState.query = item.value;
+        if (exploreSearchInput) exploreSearchInput.value = exploreState.query;
+        if (exploreToolSearch) exploreToolSearch.value = exploreState.query;
+      } else if (item.action === 'cuisine') {
+        exploreState.query = '';
+        exploreState.cuisine = item.value;
+        if (exploreSearchInput) exploreSearchInput.value = '';
+        if (exploreToolSearch) exploreToolSearch.value = '';
+      } else if (item.action === 'category') {
+        exploreState.query = '';
+        exploreState.category = item.value;
+        if (exploreSearchInput) exploreSearchInput.value = '';
+        if (exploreToolSearch) exploreToolSearch.value = '';
+      } else if (item.action === 'filter') {
+        exploreState.query = '';
+        exploreState.filters[item.value] = true;
+        if (exploreSearchInput) exploreSearchInput.value = '';
+        if (exploreToolSearch) exploreToolSearch.value = '';
+      }
+      exploreState.showAll = true;
+      exploreState.limit = EXPLORE_PAGE_SIZE;
+      exploreState.status = 'ready';
+      hideExploreSuggestions();
+      renderExplore();
+      scrollToExploreResults();
+    }
+
+    function handleExploreSuggestionKey(e, input) {
+      const hasPanel = exploreSuggestionState.input === input && exploreSuggestionState.panel && !exploreSuggestionState.panel.hidden;
+      const items = hasPanel ? exploreSuggestionState.items : [];
+      if (e.key === 'Escape') {
+        if (hasPanel) { hideExploreSuggestions(); e.preventDefault(); }
+        return;
+      }
+      if (!items.length) {
+        if (e.key === 'Enter' && input === exploreToolSearch) {
+          e.preventDefault();
+          setExploreQuery(input.value);
+          scrollToExploreResults();
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        let next = exploreSuggestionState.active + (e.key === 'ArrowDown' ? 1 : -1);
+        if (next < 0) next = items.length - 1;
+        if (next >= items.length) next = 0;
+        exploreSuggestionState.active = next;
+        exploreSuggestionState.panel.querySelectorAll('.explore-suggestion').forEach(function (btn, i) {
+          const on = i === next;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (on && btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest' });
+        });
+        input.setAttribute('aria-activedescendant', exploreSuggestionState.panel.id + '-' + next);
+      } else if (e.key === 'Enter' && exploreSuggestionState.active >= 0) {
+        e.preventDefault();
+        chooseExploreSuggestion(exploreSuggestionState.active);
+      } else if (e.key === 'Enter' && input === exploreToolSearch) {
+        e.preventDefault();
+        setExploreQuery(input.value);
+        scrollToExploreResults();
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // State mutation helpers
+    // ------------------------------------------------------------------
+    function commitExploreChange(resetLimit) {
+      clearTimeout(exploreSearchTimer);
+      exploreSearchTimer = null;
+      if (resetLimit !== false) exploreState.limit = EXPLORE_PAGE_SIZE;
+      exploreState.status = 'ready';
+      renderExplore();
+    }
+
     function setExploreQuery(value) {
+      clearTimeout(exploreSearchTimer);
+      exploreSearchTimer = null;
       exploreState.query = String(value || '');
-      if (exploreSearchInput && exploreSearchInput.value !== exploreState.query) exploreSearchInput.value = exploreState.query;
-      if (exploreToolSearch && exploreToolSearch.value !== exploreState.query) exploreToolSearch.value = exploreState.query;
+      exploreState.limit = EXPLORE_PAGE_SIZE;
+      exploreState.status = 'ready';
+      if (exploreSearchInput) exploreSearchInput.value = exploreState.query;
+      if (exploreToolSearch) exploreToolSearch.value = exploreState.query;
+      hideExploreSuggestions();
       renderExplore();
     }
 
@@ -4450,48 +5620,182 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const next = String(value || '');
       clearTimeout(exploreSearchTimer);
       exploreState.query = next;
-      if (exploreSearchInput) exploreSearchInput.value = next;
-      if (exploreToolSearch) exploreToolSearch.value = next;
-      renderExplore();
-      exploreSearchTimer = setTimeout(function () { renderExplore(); }, 180);
+      exploreState.limit = EXPLORE_PAGE_SIZE;
+      if (exploreSearchInput && exploreSearchInput.value !== next) exploreSearchInput.value = next;
+      if (exploreToolSearch && exploreToolSearch.value !== next) exploreToolSearch.value = next;
+      if (!next.trim()) {
+        exploreSearchTimer = null;
+        exploreState.status = 'ready';
+        renderExplore();
+        return;
+      }
+      exploreState.status = 'loading';
+      if (exploreHydrated) {
+        renderExploreSearching('Searching recipes…');
+      }
+      exploreSearchTimer = setTimeout(function () {
+        exploreSearchTimer = null;
+        exploreState.status = 'ready';
+        renderExplore();
+      }, 220);
     }
 
     function scrollToExploreResults() {
       const target = document.getElementById('exploreResultsHead') && !exploreResultsHead.hidden
         ? document.getElementById('exploreResultsHead')
-        : document.getElementById('exploreToolbar') || document.getElementById('discover');
+        : (document.getElementById('exploreToolbar') || document.getElementById('discover'));
       if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
     }
 
     function clearExploreFilters() {
+      clearTimeout(exploreSearchTimer);
+      exploreSearchTimer = null;
       exploreState.query = '';
       exploreState.category = null;
       exploreState.cuisine = null;
       exploreState.difficulty = 'Any';
       exploreState.sort = 'popular';
       exploreState.showAll = false;
-      Object.keys(exploreState.filters).forEach(function (key) { exploreState.filters[key] = false; });
+      exploreState.limit = EXPLORE_PAGE_SIZE;
+      exploreState.status = 'ready';
+      exploreState.filters = defaultExploreFilters();
       if (exploreSearchInput) exploreSearchInput.value = '';
       if (exploreToolSearch) exploreToolSearch.value = '';
       const sortSelect = document.getElementById('exploreSort');
       if (sortSelect) sortSelect.value = 'popular';
       const diffSelect = document.getElementById('exploreDifficulty');
       if (diffSelect) diffSelect.value = 'Any';
+      hideExploreSuggestions();
+      renderExplore();
+    }
+
+    function removeExploreFilter(kind, value) {
+      if (kind === 'query') {
+        exploreState.query = '';
+        if (exploreSearchInput) exploreSearchInput.value = '';
+        if (exploreToolSearch) exploreToolSearch.value = '';
+      } else if (kind === 'category') {
+        exploreState.category = null;
+      } else if (kind === 'cuisine') {
+        exploreState.cuisine = null;
+      } else if (kind === 'filter' && Object.prototype.hasOwnProperty.call(exploreState.filters, value)) {
+        exploreState.filters[value] = false;
+      } else if (kind === 'difficulty') {
+        exploreState.difficulty = 'Any';
+        const diffSelect = document.getElementById('exploreDifficulty');
+        if (diffSelect) diffSelect.value = 'Any';
+      } else if (kind === 'sort') {
+        exploreState.sort = 'popular';
+        const sortSelect = document.getElementById('exploreSort');
+        if (sortSelect) sortSelect.value = 'popular';
+      }
+      commitExploreChange();
+    }
+
+    function showAllExploreRecipes() {
+      clearExploreFilters();
+      exploreState.showAll = true;
+      exploreState.limit = EXPLORE_PAGE_SIZE;
+      renderExplore();
+      scrollToExploreResults();
+    }
+
+    function retryExplore(mode) {
+      if (mode === 'hydrate' || !exploreHydrated) {
+        loadExplore();
+        return;
+      }
+      exploreState.status = 'ready';
       renderExplore();
     }
 
     function openExploreRecipe(id, card) {
-      const recipe = EXPLORE_RECIPES.find(function (r) { return r.id === id; });
+      const recipe = exploreCatalog.find(function (r) { return r.id === id; });
       if (!recipe) return;
       openRecipeDetails(recipe, 'explore', card || null);
     }
 
-    function initExplore() {
-      renderExploreCats();
-      renderExploreCuisines();
-      renderExploreFilters();
-      renderExploreCurated();
+    // ------------------------------------------------------------------
+    // Delegated interactions
+    // ------------------------------------------------------------------
+    function onExploreClick(e) {
+      const discover = e.currentTarget;
+      const suggestion = e.target.closest('[data-explore-suggest-index]');
+      if (suggestion && exploreSuggestionState.panel && exploreSuggestionState.panel.contains(suggestion)) {
+        chooseExploreSuggestion(parseInt(suggestion.dataset.exploreSuggestIndex, 10));
+        return;
+      }
+      const remove = e.target.closest('[data-explore-remove]');
+      if (remove) {
+        removeExploreFilter(remove.dataset.exploreRemove, remove.dataset.exploreRemoveValue || '');
+        return;
+      }
+      const retry = e.target.closest('[data-explore-retry]');
+      if (retry) { retryExplore(retry.dataset.exploreRetry); return; }
+      if (e.target.closest('[data-explore-loadmore]')) {
+        exploreState.limit += EXPLORE_PAGE_SIZE;
+        exploreState.status = 'ready';
+        renderExplore();
+        return;
+      }
+      if (e.target.closest('[data-explore-cuisine-all]')) { exploreState.cuisine = null; commitExploreChange(); return; }
+      if (e.target.closest('[data-explore-category-all]')) { exploreState.category = null; commitExploreChange(); return; }
+      const fav = e.target.closest('[data-fav]');
+      if (fav && discover.contains(fav)) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFav(fav.dataset.fav, fav);
+        return;
+      }
+      const suggest = e.target.closest('[data-explore-suggest]');
+      if (suggest) {
+        setExploreQuery(suggest.dataset.exploreSuggest);
+        scrollToExploreResults();
+        return;
+      }
+      const cat = e.target.closest('[data-explore-category]');
+      if (cat) {
+        const id = cat.dataset.exploreCategory;
+        exploreState.category = exploreState.category === id ? null : id;
+        commitExploreChange();
+        if (exploreState.category && !cat.closest('#exploreToolbar')) scrollToExploreResults();
+        return;
+      }
+      const cuisine = e.target.closest('[data-explore-cuisine]');
+      if (cuisine) {
+        const name = cuisine.dataset.exploreCuisine;
+        exploreState.cuisine = exploreState.cuisine === name ? null : name;
+        commitExploreChange();
+        if (exploreState.cuisine && !cuisine.closest('#exploreToolbar')) scrollToExploreResults();
+        return;
+      }
+      const filter = e.target.closest('[data-explore-filter]');
+      if (filter) {
+        const key = filter.dataset.exploreFilter;
+        if (Object.prototype.hasOwnProperty.call(exploreState.filters, key)) {
+          exploreState.filters[key] = !exploreState.filters[key];
+          commitExploreChange();
+        }
+        return;
+      }
+      const popular = e.target.closest('[data-explore-popular]');
+      if (popular) {
+        openExploreRecipe(popular.dataset.explorePopular, popular);
+        return;
+      }
+      if (e.target.closest('[data-explore-clear]')) {
+        clearExploreFilters();
+        return;
+      }
+      if (e.target.closest('[data-explore-showall]')) {
+        showAllExploreRecipes();
+        return;
+      }
+      const card = e.target.closest('.explore-card[data-explore-id]');
+      if (card) openExploreRecipe(card.dataset.exploreId, card);
+    }
 
+    function initExplore() {
       if (exploreSearchForm) {
         exploreSearchForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -4499,12 +5803,19 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           scrollToExploreResults();
         });
       }
-      if (exploreSearchInput) {
-        exploreSearchInput.addEventListener('input', function () { queueExploreSearch(exploreSearchInput.value); });
-      }
-      if (exploreToolSearch) {
-        exploreToolSearch.addEventListener('input', function () { queueExploreSearch(exploreToolSearch.value); });
-      }
+      [exploreSearchInput, exploreToolSearch].forEach(function (input) {
+        if (!input) return;
+        input.addEventListener('input', function () {
+          renderExploreSuggestions(input);
+          queueExploreSearch(input.value);
+        });
+        input.addEventListener('focus', function () {
+          if (input.value.trim()) renderExploreSuggestions(input);
+        });
+        input.addEventListener('keydown', function (e) {
+          handleExploreSuggestionKey(e, input);
+        });
+      });
       if (exploreSearchClear) {
         exploreSearchClear.addEventListener('click', function () {
           setExploreQuery('');
@@ -4515,100 +5826,64 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (exploreCatsClear) {
         exploreCatsClear.addEventListener('click', function () {
           exploreState.category = null;
-          renderExplore();
+          commitExploreChange();
         });
       }
       const sortSelect = document.getElementById('exploreSort');
       if (sortSelect) {
         sortSelect.addEventListener('change', function () {
           exploreState.sort = sortSelect.value;
-          renderExplore();
+          commitExploreChange();
         });
       }
       const diffSelect = document.getElementById('exploreDifficulty');
       if (diffSelect) {
         diffSelect.addEventListener('change', function () {
           exploreState.difficulty = diffSelect.value;
-          renderExplore();
+          commitExploreChange();
         });
       }
-      const seeAll = document.getElementById('exploreSeeAllTrending');
-      if (seeAll) {
-        seeAll.addEventListener('click', function () {
-          exploreState.showAll = true;
-          renderExplore();
+      if (exploreFilterToggle) {
+        exploreFilterToggle.addEventListener('click', function () {
+          if (!exploreToolbar) return;
+          const open = !exploreToolbar.classList.contains('filters-open');
+          exploreToolbar.classList.toggle('filters-open', open);
+          exploreFilterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && exploreFilterPanel && exploreFilterPanel.scrollIntoView) {
+            setTimeout(function () { exploreFilterPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
+          }
+        });
+      }
+      if (exploreFilterApply) {
+        exploreFilterApply.addEventListener('click', function () {
+          if (exploreToolbar) exploreToolbar.classList.remove('filters-open');
+          if (exploreFilterToggle) exploreFilterToggle.setAttribute('aria-expanded', 'false');
           scrollToExploreResults();
         });
       }
+      if (exploreFilterClear) exploreFilterClear.addEventListener('click', clearExploreFilters);
+      const seeAll = document.getElementById('exploreSeeAllTrending');
+      if (seeAll) seeAll.addEventListener('click', showAllExploreRecipes);
+      const seeAllPopular = document.getElementById('exploreSeeAllPopular');
+      if (seeAllPopular) seeAllPopular.addEventListener('click', showAllExploreRecipes);
 
       const discover = document.getElementById('discover');
-      if (!discover) return;
-
-      discover.addEventListener('click', function (e) {
-        const fav = e.target.closest('[data-fav]');
-        if (fav && discover.contains(fav)) {
+      if (discover) {
+        discover.addEventListener('click', onExploreClick);
+        discover.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const card = e.target.closest('.explore-card[data-explore-id]');
+          if (!card || e.target.closest('[data-fav]')) return;
           e.preventDefault();
-          e.stopPropagation();
-          toggleFav(fav.dataset.fav, fav);
-          return;
-        }
-        const suggest = e.target.closest('[data-explore-suggest]');
-        if (suggest) {
-          setExploreQuery(suggest.dataset.exploreSuggest);
-          scrollToExploreResults();
-          return;
-        }
-        const cat = e.target.closest('[data-explore-category]');
-        if (cat) {
-          const id = cat.dataset.exploreCategory;
-          exploreState.category = exploreState.category === id ? null : id;
-          exploreState.cuisine = null;
-          renderExplore();
-          if (exploreState.category) scrollToExploreResults();
-          return;
-        }
-        const cuisine = e.target.closest('[data-explore-cuisine]');
-        if (cuisine) {
-          const name = cuisine.dataset.exploreCuisine;
-          exploreState.cuisine = exploreState.cuisine === name ? null : name;
-          exploreState.category = null;
-          renderExplore();
-          if (exploreState.cuisine) scrollToExploreResults();
-          return;
-        }
-        const filter = e.target.closest('[data-explore-filter]');
-        if (filter) {
-          const key = filter.dataset.exploreFilter;
-          if (Object.prototype.hasOwnProperty.call(exploreState.filters, key)) {
-            exploreState.filters[key] = !exploreState.filters[key];
-            renderExplore();
-          }
-          return;
-        }
-        if (e.target.closest('[data-explore-clear]')) {
-          clearExploreFilters();
-          return;
-        }
-        if (e.target.closest('[data-explore-showall]')) {
-          clearExploreFilters();
-          exploreState.showAll = true;
-          renderExplore();
-          scrollToExploreResults();
-          return;
-        }
-        const card = e.target.closest('.explore-card[data-explore-id]');
-        if (card) openExploreRecipe(card.dataset.exploreId, card);
+          openExploreRecipe(card.dataset.exploreId, card);
+        });
+      }
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.explore-search-wrap')) return;
+        hideExploreSuggestions();
       });
 
-      discover.addEventListener('keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        const card = e.target.closest('.explore-card[data-explore-id]');
-        if (!card || e.target.closest('[data-fav]')) return;
-        e.preventDefault();
-        openExploreRecipe(card.dataset.exploreId, card);
-      });
-
-      renderExplore();
+      loadExplore();
     }
 
     // Recently generated — REAL data from this device (localStorage).
