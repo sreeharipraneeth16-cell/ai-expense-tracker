@@ -2109,6 +2109,357 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     [data-theme="dark"] .explore-tag.df{background:#1C2A33;color:#9CC6DC}
     [data-theme="dark"] .explore-filter-foot-clear{background:var(--white);border-color:var(--line)}
 
+
+/* =========================================================
+   AI ASSISTANT + COOKING MODE LAYER (appended refinement layer)
+   ========================================================= */
+.ingredient-hint{margin:9px 2px 0;font-size:.78rem;line-height:1.55;color:var(--muted)}
+.ingredient-hint b{color:var(--forest)}
+
+/* Selected ingredient chips with "use first" priority toggle */
+.sel-chip{max-width:100%;flex-wrap:wrap;row-gap:4px}
+.sel-chip-name{overflow-wrap:anywhere}
+.sel-chip .use-first-btn{
+  display:inline-flex;align-items:center;gap:4px;width:auto;height:24px;padding:0 8px;
+  border-radius:999px;font-size:.67rem;font-weight:800;line-height:1;letter-spacing:.01em;
+  background:var(--white);color:var(--forest);border:1px solid var(--line);
+}
+.sel-chip .use-first-btn:hover{background:var(--terra);color:var(--white);border-color:var(--terra)}
+.sel-chip .use-first-btn[aria-pressed="true"]{background:var(--terra);color:var(--white);border-color:var(--terra)}
+.sel-chip.use-first{background:#FBEFE6;border-color:#F0CDBA}
+
+/* Smart goals + avoid field */
+.assistant-goals{
+  margin-top:18px;padding:15px 16px;border-radius:18px;background:var(--ivory);
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:11px;
+}
+.goal-label,.avoid-field label{
+  display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:7px;
+}
+.goal-toggles{display:flex;gap:8px;flex-wrap:wrap}
+.goal-toggle{
+  display:inline-flex;align-items:center;gap:6px;background:var(--white);
+  border:1.5px solid var(--line);color:var(--forest);padding:9px 14px;border-radius:999px;
+  font-weight:700;font-size:.8rem;line-height:1.15;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.goal-toggle:hover{border-color:var(--terra);color:var(--terra-dark);transform:translateY(-1px)}
+.goal-toggle.active{background:var(--forest);border-color:var(--forest);color:var(--white)}
+.avoid-field input{
+  width:100%;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--white);color:var(--ink);font-size:.9rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.avoid-field input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
+.ai-trust-note{
+  max-width:640px;margin-left:auto;margin-right:auto;line-height:1.55;
+  padding:9px 13px;border-radius:12px;background:var(--sage-soft);color:var(--ink);
+  border:1px solid var(--line);
+}
+
+/* Generated recipe cards: match reasons, nutrition estimate, regenerate */
+.card-match{
+  margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--sage-soft);
+  border:1px solid #DCE5D7;
+}
+.card-match-title{
+  font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--forest);margin-bottom:5px;
+}
+.card-match-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.card-match-list li{font-size:.79rem;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.card-nutrition{
+  display:flex;flex-wrap:wrap;gap:5px 10px;align-items:baseline;margin-top:11px;
+  font-size:.78rem;color:var(--forest);line-height:1.45;
+}
+.card-nutrition b{font-weight:800}
+.card-nutrition span{font-size:.67rem;font-weight:600;color:var(--muted)}
+.badge-local{background:#FBEFE6;color:var(--terra-dark);border-color:#F0CDBA}
+.recipe-card-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:16px}
+.recipe-card-actions .view-recipe-btn{margin-top:0;flex:1 1 190px;width:auto}
+.regen-recipe-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 17px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--white);color:var(--forest);font-weight:700;font-size:.83rem;
+  cursor:pointer;white-space:nowrap;transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.regen-recipe-btn:hover{border-color:var(--terra);color:var(--terra-dark);background:var(--ivory);transform:translateY(-1px)}
+.regen-recipe-btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* Recipe details additions */
+.detail-card[hidden]{display:none !important}
+.action-btn.cook-start-btn{background:var(--terra);border-color:var(--terra);color:#fff}
+.action-btn.cook-start-btn:hover{background:var(--terra-dark);border-color:var(--terra-dark)}
+.action-btn.cook-start-btn svg{fill:currentColor;stroke:none}
+.match-list{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.match-list li{
+  position:relative;padding-left:24px;font-size:.85rem;line-height:1.5;color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.match-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:800;
+  background:var(--forest);color:var(--white);margin-top:2px;
+}
+.match-card .card-heading{align-items:center}
+
+/* Step timers: start / pause / resume + reset */
+.step-timer-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.step-timer-row .timer-btn{margin-top:0;padding:7px 13px;font-size:.76rem}
+.timer-btn.timer-running{background:var(--forest);color:var(--white)}
+.timer-btn.timer-running:hover{background:var(--terra-dark)}
+.timer-reset-btn{
+  background:var(--white);border:1.5px solid var(--line);color:var(--forest);
+  font-weight:700;font-size:.74rem;padding:6px 11px;border-radius:999px;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.timer-reset-btn:hover{border-color:var(--terra);color:var(--terra-dark);background:var(--ivory)}
+.timer-display{margin-left:2px;font-size:.84rem}
+.timer-display.timer-done{color:var(--terra-dark)}
+
+/* Shopping list card */
+.shopping-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.shopping-actions .soft-btn{padding:9px 13px;font-size:.76rem}
+.shopping-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.shopping-empty{
+  margin:0;padding:13px 12px;border:1.5px dashed var(--line);border-radius:13px;
+  color:var(--muted);font-size:.8rem;line-height:1.5;text-align:center;
+}
+.shopping-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"check qty remove" "for for for";
+  align-items:center;gap:4px 8px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:13px;background:var(--ivory);transition:background .18s,border-color .18s;
+}
+.shopping-row.done{background:var(--sage-soft);border-color:#DCE5D7}
+.shopping-check{grid-area:check;display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer}
+.shopping-check input{width:18px;height:18px;accent-color:var(--forest);flex-shrink:0;cursor:pointer}
+.shopping-name{font-weight:600;font-size:.83rem;color:var(--ink);overflow-wrap:anywhere;line-height:1.4}
+.shopping-row.done .shopping-name{text-decoration:line-through;opacity:.62}
+.shopping-qty{grid-area:qty;font-size:.76rem;font-weight:800;color:var(--forest);white-space:nowrap}
+.shopping-for{grid-area:for;padding-left:27px;font-size:.67rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.shopping-remove{
+  grid-area:remove;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--white);color:var(--muted);font-size:.9rem;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .18s,color .18s;
+}
+.shopping-remove:hover{background:var(--terra);color:#fff}
+.shopping-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.shopping-foot .soft-btn{padding:9px 13px;font-size:.76rem}
+.shopping-clear{border-color:var(--line);color:var(--muted)}
+.shopping-clear:hover{background:var(--terra-dark);border-color:var(--terra-dark);color:#fff}
+.shopping-card .inline-status{display:block;margin-top:8px;min-height:0}
+
+/* Private rating + notes */
+.notes-card .card-sub{margin-bottom:12px}
+.rating-stars{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.rating-stars [data-rating]{
+  background:none;border:none;font-size:1.7rem;line-height:1;cursor:pointer;
+  color:#D9D2C5;padding:2px 4px;transition:transform .15s,color .15s;
+}
+.rating-stars [data-rating]:hover{transform:scale(1.12);color:#E3A24A}
+.rating-stars [data-rating].active{color:#E29A3C}
+.rating-clear{
+  background:none;border:none;color:var(--terra-dark);font-weight:700;font-size:.74rem;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:8px;padding:6px 4px;
+}
+.rating-status{font-size:.76rem;color:var(--muted);margin:4px 0 13px;font-weight:600;line-height:1.45}
+.notes-label{
+  display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+#recipeNotes{
+  width:100%;resize:vertical;min-height:88px;border:1.5px solid var(--line);border-radius:14px;
+  padding:11px 13px;background:var(--ivory);color:var(--ink);font:inherit;font-size:.86rem;
+  line-height:1.55;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#recipeNotes:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10);background:var(--white)}
+.notes-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.notes-foot .inline-status{flex:1 1 140px;min-height:0}
+.notes-foot .soft-btn{padding:9px 14px;font-size:.77rem}
+
+/* Dedicated distraction-free cooking mode */
+body.cooking-mode-open{overflow:hidden}
+.cook-mode{
+  position:fixed;inset:0;z-index:10000;display:flex;align-items:stretch;justify-content:center;
+  padding:clamp(12px,3vw,32px);overflow-y:auto;color:#FAF8F2;
+  background:radial-gradient(circle at 18% 0%,#24523F 0%,#102A22 56%,#0A1B15 100%);
+  animation:cookModeIn .28s ease both;
+}
+.cook-mode[hidden]{display:none !important}
+@keyframes cookModeIn{from{opacity:0}to{opacity:1}}
+.cook-mode-shell{
+  width:min(100%,980px);min-height:100%;display:flex;flex-direction:column;
+  gap:clamp(12px,2.2vh,22px);padding:clamp(4px,1.2vw,12px) 0;
+}
+.cook-mode-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cook-mode-eyebrow{
+  display:block;font-size:.67rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);margin-bottom:4px;overflow-wrap:anywhere;
+}
+.cook-mode-heading{min-width:0}
+.cook-mode-heading h2{
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.9rem);
+  color:#fff !important;margin:0;line-height:1.15;letter-spacing:-.02em;-webkit-text-fill-color:#fff;
+  overflow-wrap:anywhere;
+}
+.cook-mode-exit{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;
+  border-radius:999px;padding:10px 16px;font-weight:700;font-size:.8rem;cursor:pointer;white-space:nowrap;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.cook-mode-exit:hover{background:var(--terra);border-color:var(--terra);transform:translateY(-1px)}
+.cook-mode-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cook-mode-progress .progress-track{flex:1;min-width:150px;margin:0;background:rgba(255,255,255,.16);height:8px}
+.cook-mode-progress .progress-fill{background:linear-gradient(90deg,var(--terra),#F1BD93)}
+.cook-mode-count{font-size:.76rem;font-weight:700;color:rgba(255,255,255,.8);white-space:nowrap}
+.cook-mode-body{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:16px;padding:clamp(12px,3vh,32px) clamp(2px,2vw,20px);
+}
+.cook-mode-stepnum{
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(3.1rem,10vw,7rem);line-height:.8;
+  color:rgba(255,255,255,.16);font-weight:700;letter-spacing:-.04em;
+}
+.cook-mode-text{
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(1.7rem,4.3vw,3.05rem);line-height:1.2;
+  color:#fff;max-width:25ch;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;
+}
+.cook-mode-cue{
+  margin:0;font-size:clamp(.9rem,1.5vw,1.06rem);line-height:1.5;color:#F6D9C7;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:10px 14px;max-width:54ch;
+}
+.cook-mode-cue[hidden]{display:none !important}
+.cook-mode-timer{
+  display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;width:100%;max-width:540px;
+}
+.cook-mode-timer[hidden]{display:none !important}
+.cook-mode-timer-label{
+  font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.64);flex-basis:100%;
+}
+.cook-mode-timer-display{
+  font-family:'Fraunces',Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.6rem);
+  font-variant-numeric:tabular-nums;color:#fff;line-height:1;
+}
+.cook-mode-timer.running .cook-mode-timer-display{color:#F6C79F}
+.cook-mode-timer.done .cook-mode-timer-display{color:#A8E0B4}
+.cook-mode-timer-actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.cook-mode-timer-actions button,.cook-mode-nav button{
+  border-radius:999px;font-weight:800;cursor:pointer;font-size:.86rem;padding:12px 20px;
+  transition:transform .18s,background .18s,color .18s,border-color .18s,opacity .18s;
+  border:1.5px solid transparent;
+}
+.cook-mode-timer-actions button{
+  background:#FAF8F2;color:#183D32;border-color:#FAF8F2;padding:10px 16px;font-size:.8rem;
+}
+.cook-mode-timer-actions button:hover:not(:disabled){background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-1px)}
+.cook-mode-timer-actions button:disabled{opacity:.4;cursor:not-allowed}
+.cook-mode-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cook-mode-nav button{flex:1 1 160px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+.cook-mode-nav button:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.cook-mode-nav button:disabled{opacity:.32;cursor:not-allowed}
+.cook-mode-nav .cook-mode-done{background:var(--terra);border-color:var(--terra);color:#fff;flex:1.25 1 200px}
+.cook-mode-nav .cook-mode-done:hover:not(:disabled){background:#E8926C;border-color:#E8926C}
+.cook-mode-nav .cook-mode-done.done{background:#2E6B55;border-color:#2E6B55;color:#fff}
+.cook-mode-hint{margin:0;text-align:center;font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.02em}
+
+/* Dark-theme alignment for new components */
+[data-theme="dark"] .sel-chip.use-first{background:#2B211B;border-color:#5B3D2E}
+[data-theme="dark"] .sel-chip .use-first-btn{background:var(--white);border-color:var(--line);color:var(--forest)}
+[data-theme="dark"] .sel-chip .use-first-btn[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+[data-theme="dark"] .card-match{border-color:var(--line)}
+[data-theme="dark"] .shopping-row.done{border-color:var(--line)}
+[data-theme="dark"] .badge-local{background:#2B211B;color:#F0B89E;border-color:#5B3D2E}
+[data-theme="dark"] .rating-stars [data-rating]{color:#3A453E}
+[data-theme="dark"] .rating-stars [data-rating].active{color:#E8AE55}
+[data-theme="dark"] .timer-display.timer-done{color:#F0B89E}
+[data-theme="dark"] .ai-trust-note{color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .goal-toggle{background:var(--white);border-color:var(--line);color:var(--forest)}
+[data-theme="dark"] .goal-toggle.active{background:var(--forest);border-color:var(--forest);color:var(--white)}
+[data-theme="dark"] .timer-reset-btn{background:var(--white);border-color:var(--line);color:var(--forest)}
+[data-theme="dark"] .regen-recipe-btn{background:var(--white);border-color:var(--line);color:var(--forest)}
+[data-theme="dark"] #recipeNotes{background:var(--ivory);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] #recipeNotes:focus{background:var(--white)}
+
+/* Hero photo overlay: the scrim is always dark, so keep its text light in dark mode.
+   Also make sure [hidden] wins over the inline-flex rule on meta pills. */
+#heroRatingWrap[hidden]{display:none !important}
+[data-theme="dark"] .detail-hero h1,
+[data-theme="dark"] .detail-hero .detail-cuisine,
+[data-theme="dark"] .detail-hero .detail-difficulty-badge,
+[data-theme="dark"] .detail-hero .tag,
+[data-theme="dark"] .detail-hero-meta b{color:#FAF8F2}
+[data-theme="dark"] #detailDesc{color:rgba(255,255,255,.92)}
+[data-theme="dark"] .detail-hero-meta span{color:rgba(255,255,255,.86)}
+/* Photo pills on generated recipe cards */
+[data-theme="dark"] .recipe-cuisine{background:rgba(21,26,22,.9);color:#FAF8F2;border:1px solid rgba(255,255,255,.18)}
+[data-theme="dark"] .recipe-time{background:rgba(21,26,22,.9);color:#FAF8F2}
+/* AI tip card keeps its own dark surface in dark mode */
+[data-theme="dark"] .tip-card{background:linear-gradient(150deg,#1E4436 0%,#0D2119 100%);border-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .tip-card h2{color:#FAF8F2}
+[data-theme="dark"] .action-btn.fav-on{background:#33241C;border-color:var(--terra);color:#F3B497}
+/* Method steps, substitution card and estimate pills in dark mode */
+[data-theme="dark"] .cook-step{border-color:var(--line)}
+[data-theme="dark"] .cook-step:hover{background:#1F2621;border-color:var(--line)}
+[data-theme="dark"] .cook-step.current{background:#2A1F19;border-color:var(--terra);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+[data-theme="dark"] .cook-step.done{border-color:var(--line)}
+[data-theme="dark"] .step-check{border-color:#55645A}
+[data-theme="dark"] .step-cue{background:#1F2C23;color:#C9DCC7}
+[data-theme="dark"] .step-cue b{color:#E4F0E2}
+[data-theme="dark"] .subs-card{background:linear-gradient(160deg,#221B17 0%,#1B211D 100%);border-color:#3A2E26}
+[data-theme="dark"] .sub-row{background:#1B211D;border-color:#3B2F27;border-left-color:var(--terra)}
+[data-theme="dark"] .estimate-pill{background:#33241C;color:#F3B497;border-color:#5B3D2E}
+[data-theme="dark"] .detail-card .progress-track{background:#2C362F}
+/* Soften the decorative banner blooms in dark mode so they don't glare. */
+[data-theme="dark"] .banner::before{background:radial-gradient(circle,rgba(143,163,139,.14) 0,rgba(143,163,139,0) 68%)}
+[data-theme="dark"] .banner::after{background:radial-gradient(circle,rgba(224,138,99,.12) 0,rgba(224,138,99,0) 68%)}
+
+/* Responsive: planner additions, detail cards & cooking mode */
+@media (max-width: 860px){
+  .cook-mode{padding:14px}
+  .cook-mode-text{font-size:clamp(1.55rem,5vw,2.4rem)}
+}
+@media (max-width: 640px){
+  .ingredient-hint{font-size:.75rem}
+  .assistant-goals{padding:13px}
+  .goal-toggles{flex-direction:column}
+  .goal-toggle{justify-content:center;width:100%}
+  .recipe-card-actions{flex-direction:column}
+  .regen-recipe-btn,.recipe-card-actions .view-recipe-btn{width:100%;flex:1 1 auto}
+  .shopping-actions .soft-btn{flex:1 1 100%}
+  .shopping-foot .soft-btn{flex:1 1 auto;justify-content:center}
+  .cook-mode{padding:12px 12px 18px}
+  .cook-mode-shell{gap:12px}
+  .cook-mode-exit{padding:9px 13px;font-size:.76rem}
+  .cook-mode-body{padding:8px 0 4px;gap:12px;justify-content:flex-start;flex:0 0 auto}
+  .cook-mode-stepnum{font-size:3rem}
+  .cook-mode-text{font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.22;max-width:none}
+  .cook-mode-cue{font-size:.9rem;padding:9px 12px;max-width:none}
+  .cook-mode-timer{max-width:none;padding:11px 13px}
+  .cook-mode-timer-actions{margin-left:0;width:100%}
+  .cook-mode-timer-actions button{flex:1 1 110px}
+  .cook-mode-nav{gap:8px;margin-top:auto}
+  .cook-mode-nav button{flex:1 1 100%;padding:12px 14px;font-size:.82rem}
+  .cook-mode-nav .cook-mode-done{flex:1 1 100%}
+  .cook-mode-hint{display:none}
+  .match-list li{font-size:.82rem}
+  .notes-foot{align-items:stretch}
+  .notes-foot .soft-btn{width:100%}
+}
+
+/* Printing: never print the cooking overlay or interactive-only controls */
+@media print{
+  body.cooking-mode-open{overflow:visible !important}
+  .cook-mode{display:none !important}
+  .cook-start-btn,.regen-recipe-btn,.shopping-actions,.shopping-foot,.shopping-remove,
+  .notes-card,.rating-stars,.notes-foot,.timer-reset-btn,.step-timer-row .timer-btn,
+  .assistant-goals,.ingredient-hint,.ai-trust-note,.card-match,.regen-recipe-btn{display:none !important}
+  .shopping-card{display:block !important}
+}
+
   </style>
 </head>
 <body id="top">
@@ -2186,9 +2537,10 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 
     <div class="ingredient-entry">
       <label class="sr-only" for="ingredientInput">Add an ingredient</label>
-      <input id="ingredientInput" type="text" placeholder="e.g. eggs, tomatoes, rice" autocomplete="off" spellcheck="false" />
+      <input id="ingredientInput" type="text" placeholder="e.g. eggs, tomatoes, rice, spinach" autocomplete="off" spellcheck="false" />
       <button type="button" class="btn-add" id="addIngredientBtn">＋ Add ingredient</button>
     </div>
+    <p class="ingredient-hint">Add as many ingredients as you have — type several separated by commas or press Enter after each. Tap <b>🕒 Use first</b> on a chip for anything that needs using soon.</p>
 
     <div class="selected-wrap">
       <div class="selected-chips" id="selectedChips" aria-live="polite"></div>
@@ -2208,12 +2560,20 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           <label for="cuisineFilter">Cuisine</label>
           <select id="cuisineFilter">
             <option value="Any">Any</option>
+            <option value="Indian">Indian</option>
             <option value="North Indian">North Indian</option>
             <option value="South Indian">South Indian</option>
             <option value="Andhra">Andhra</option>
             <option value="Indian street food">Indian street food</option>
             <option value="Chinese">Chinese</option>
             <option value="Italian">Italian</option>
+            <option value="Mexican">Mexican</option>
+            <option value="Mediterranean">Mediterranean</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Thai">Thai</option>
+            <option value="French">French</option>
+            <option value="Middle Eastern">Middle Eastern</option>
+            <option value="American">American</option>
             <option value="Continental">Continental</option>
           </select>
         </div>
@@ -2250,8 +2610,30 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
         </div>
 
         <div class="filter-group">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="Any">Any</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
           <span class="control-label">Servings</span>
           <div class="btn-group" id="servingsBtns" role="group" aria-label="Servings"></div>
+        </div>
+      </div>
+
+      <div class="assistant-goals">
+        <div class="goal-label">Smart goals</div>
+        <div class="goal-toggles" id="goalToggles" role="group" aria-label="Smart cooking goals">
+          <button type="button" class="goal-toggle" data-goal="budget" aria-pressed="false">💸 Budget-friendly</button>
+          <button type="button" class="goal-toggle" data-goal="highProtein" aria-pressed="false">🥬 High-protein vegetarian</button>
+        </div>
+        <div class="avoid-field">
+          <label for="avoidInput">Avoid these ingredients or allergens</label>
+          <input id="avoidInput" type="text" maxlength="240" placeholder="e.g. peanuts, dairy, mushrooms" autocomplete="off" />
         </div>
       </div>
 
@@ -2274,6 +2656,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
         </span>
       </button>
       <p class="small-note">Free AI uses pollinations.ai online (no account, no key). One request every ~45 seconds; your ingredients are sent there. Takes 10–20 seconds.</p>
+      <p class="small-note ai-trust-note">Every AI recipe is checked before it appears: complete ingredients and steps, your diet and avoid list, the time and difficulty you picked, and safe cooking guidance. Nutrition values are always AI estimates per serving — never lab-tested.</p>
       <br />
       <!-- Hidden: kept so old code that clicks it still works. The top button now does the same thing. -->
       <button type="button" class="get-recipes local-btn" id="freeAiBtn" style="display:none;">
@@ -2910,6 +3293,10 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
           <span class="btn-label">Share</span>
         </button>
+        <button type="button" class="action-btn cook-start-btn" id="detailCookModeBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>
+          <span class="btn-label">Start cooking mode</span>
+        </button>
       </div>
       <div class="detail-actions-secondary">
         <button type="button" class="icon-btn" id="detailPrintBtn">
@@ -2949,6 +3336,17 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 
     <div class="recipe-layout">
       <div class="recipe-main">
+        <div class="detail-card match-card" id="detailMatchCard" hidden>
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Why this fits</span>
+              <h2>Matched to your kitchen</h2>
+            </div>
+            <span class="estimate-pill" id="detailMatchPill">AI match</span>
+          </div>
+          <ul class="match-list" id="detailMatchList"></ul>
+        </div>
+
         <div class="detail-card ingredients-card">
           <div class="card-heading">
             <div>
@@ -2969,6 +3367,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           <div class="progress-track"><div class="progress-fill" id="ingProgress"></div></div>
           <div id="ingList"></div>
           <div class="card-actions">
+            <button type="button" class="soft-btn" id="detailShopMissingBtn">🛒 Add missing to shopping list</button>
             <button type="button" class="soft-btn" id="detailCopyBtn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
               Copy all ingredients
@@ -3000,6 +3399,27 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
       </div>
 
       <aside class="recipe-side">
+        <div class="detail-card shopping-card" id="shoppingCard">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Plan your shop</span>
+              <h2>Shopping list</h2>
+            </div>
+            <span class="estimate-pill" id="shoppingCount">Empty</span>
+          </div>
+          <p class="card-sub">Add ingredients from this recipe at the serving size you chose. Your list stays private on this device.</p>
+          <div class="shopping-actions">
+            <button type="button" class="soft-btn" id="shoppingAddMissing">＋ Add missing items</button>
+            <button type="button" class="soft-btn" id="shoppingAddAll">Add all ingredients</button>
+          </div>
+          <div id="shoppingList" class="shopping-list"></div>
+          <div class="shopping-foot">
+            <button type="button" class="soft-btn" id="shoppingCopy">Copy list</button>
+            <button type="button" class="soft-btn shopping-clear" id="shoppingClear">Clear list</button>
+          </div>
+          <p class="inline-status" id="shoppingStatus" role="status"></p>
+        </div>
+
         <div class="detail-card nutrition-card">
           <div class="card-heading">
             <div>
@@ -3033,7 +3453,70 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
           </div>
           <div class="tip-list" id="tipText"></div>
         </div>
+
+        <div class="detail-card notes-card" id="notesCard">
+          <div class="card-heading">
+            <div>
+              <span class="card-eyebrow">Your kitchen journal</span>
+              <h2>Your rating &amp; notes</h2>
+            </div>
+            <span class="estimate-pill">Private</span>
+          </div>
+          <p class="card-sub">Saved only on this device. This is your personal rating and cooking note — not a public review, and it never changes the AI recipe.</p>
+          <div class="rating-stars" id="ratingStars" role="group" aria-label="Your private rating for this recipe">
+            <button type="button" data-rating="1" aria-label="Rate 1 out of 5" aria-pressed="false">★</button>
+            <button type="button" data-rating="2" aria-label="Rate 2 out of 5" aria-pressed="false">★</button>
+            <button type="button" data-rating="3" aria-label="Rate 3 out of 5" aria-pressed="false">★</button>
+            <button type="button" data-rating="4" aria-label="Rate 4 out of 5" aria-pressed="false">★</button>
+            <button type="button" data-rating="5" aria-label="Rate 5 out of 5" aria-pressed="false">★</button>
+            <button type="button" class="rating-clear" id="ratingClear" hidden>Clear</button>
+          </div>
+          <p class="rating-status" id="ratingStatus">Not rated yet.</p>
+          <label class="notes-label" for="recipeNotes">Cooking notes</label>
+          <textarea id="recipeNotes" maxlength="1000" rows="3" placeholder="What worked? What would you change next time?"></textarea>
+          <div class="notes-foot">
+            <span class="inline-status" id="notesStatus" role="status"></span>
+            <button type="button" class="soft-btn" id="notesSaveBtn">Save note</button>
+          </div>
+        </div>
       </aside>
+    </div>
+    <span class="sr-only" id="timerAnnounce" aria-live="polite"></span>
+  </section>
+
+  <!-- Dedicated distraction-free cooking mode -->
+  <section class="cook-mode" id="cookMode" role="dialog" aria-modal="true" aria-labelledby="cookModeTitle" hidden>
+    <div class="cook-mode-shell">
+      <header class="cook-mode-top">
+        <div class="cook-mode-heading">
+          <span class="cook-mode-eyebrow" id="cookModeRecipe">Recipe</span>
+          <h2 id="cookModeTitle">Cooking mode</h2>
+        </div>
+        <button type="button" class="cook-mode-exit" id="cookModeClose">✕ Exit cooking mode</button>
+      </header>
+      <div class="cook-mode-progress">
+        <div class="progress-track"><div class="progress-fill" id="cookModeProgress"></div></div>
+        <span class="cook-mode-count" id="cookModeCount">Step 1 of 1</span>
+      </div>
+      <div class="cook-mode-body">
+        <div class="cook-mode-stepnum" id="cookModeStepNum">01</div>
+        <p class="cook-mode-text" id="cookModeText"></p>
+        <p class="cook-mode-cue" id="cookModeCue"></p>
+        <div class="cook-mode-timer" id="cookModeTimerWrap">
+          <span class="cook-mode-timer-label">Step timer</span>
+          <span class="cook-mode-timer-display" id="cookModeTimerDisplay">0:00</span>
+          <div class="cook-mode-timer-actions">
+            <button type="button" id="cookModeTimerToggle">▶ Start</button>
+            <button type="button" id="cookModeTimerReset">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+      <footer class="cook-mode-nav">
+        <button type="button" id="cookModePrev">← Previous</button>
+        <button type="button" class="cook-mode-done" id="cookModeDone" aria-pressed="false">Mark step done</button>
+        <button type="button" id="cookModeNext">Next step →</button>
+      </footer>
+      <p class="cook-mode-hint">Use ← and → arrow keys to move between steps · Esc exits cooking mode</p>
     </div>
   </section>
 
@@ -3124,6 +3607,9 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     const timeFilter = document.getElementById('timeFilter');
     const cuisineFilter = document.getElementById('cuisineFilter');
     const spiceFilter = document.getElementById('spiceFilter');
+    const difficultyFilter = document.getElementById('difficultyFilter');
+    const avoidInput = document.getElementById('avoidInput');
+    const goalToggles = document.getElementById('goalToggles');
 
     // ------------------------------------------------------------------
     // 4. QUICK-ADD CHIPS
@@ -3196,105 +3682,548 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     timeFilter.addEventListener('change', (e) => { selectedTime = e.target.value; });
     cuisineFilter.addEventListener('change', (e) => { selectedCuisine = e.target.value; });
     spiceFilter.addEventListener('change', (e) => { selectedSpice = e.target.value; });
+    if (difficultyFilter) difficultyFilter.addEventListener('change', (e) => { selectedDifficulty = e.target.value; });
+    if (avoidInput) avoidInput.addEventListener('input', (e) => { customAvoidText = e.target.value; });
 
-    // ------------------------------------------------------------------
-    // 6. BUILD THE PROMPT SENT TO GEMINI
-    // ------------------------------------------------------------------
-    function buildPrompt() {
-      // Turn the canonical ingredient list into a clean array
-      const userIngredients = ingredientsText
-        .split(',')
-        .map(i => i.trim())
-        .filter(i => i.length > 0);
-
-      // Start building the instructions for the AI
-      let prompt = `You are a helpful cooking assistant. The user has these ingredients: ${userIngredients.join(', ')}.
-The user also has salt, oil, water and basic spices at home. You must still list each one you use with a quantity, so the recipe is complete.
-
-Filters:`;
-
-      // Only add a filter line if it is NOT "Any"
-      if (selectedDiet !== 'Any') {
-        prompt += `\n- Diet: strictly ${selectedDiet} only`;
-      }
-      if (selectedTime !== 'Any') {
-        prompt += `\n- Maximum cooking time: ${selectedTime}`;
-      }
-      if (selectedStyle !== 'Any') {
-        prompt += `\n- Cooking style: ${selectedStyle}`;
-      }
-      if (selectedCuisine !== 'Any') {
-        prompt += `\n- Cuisine: ${selectedCuisine}`;
-      }
-      if (selectedSpice !== 'Any') {
-        prompt += `\n- Spice level: ${selectedSpice}`;
-      }
-      prompt += `\n- Servings: exactly ${selectedServings}`;
-      if (selectedMeal !== 'Any') {
-        prompt += `\n- Meal type: ${selectedMeal}`;
-      }
-      if (selectedDifficulty !== 'Any') {
-        prompt += `\n- Preferred difficulty: ${selectedDifficulty}`;
-      }
-      const profileForPrompt = (typeof getProfile === 'function') ? getProfile() : null;
-      const avoidList = (profileForPrompt && profileForPrompt.allergens) ? String(profileForPrompt.allergens).split(',').map(s => s.trim()).filter(s => s.length > 0) : [];
-      if (avoidList.length) {
-        prompt += `\n- Avoid these ingredients entirely: ${avoidList.join(', ')}`;
-      }
-
-      // Tell the AI exactly what JSON to return
-      prompt += `
-Suggest exactly 3 complete recipes the user can really cook.
-Return ONLY valid JSON (no markdown code fences, no extra text).
-Format:
-{
-  "recipes": [
-    {
-      "name": "Recipe name",
-      "description": "One short, appetising sentence about the finished dish.",
-      "time": "25 min",
-      "prepTime": "10 min",
-      "cookTime": "15 min",
-      "totalTime": "25 min",
-      "style": "Stir-fry",
-      "cuisine": "North Indian",
-      "difficulty": "Easy",
-      "servings": 2,
-      "ingredients": [
-        {"item": "potato", "quantity": "200 g (2 medium)"},
-        {"item": "onion", "quantity": "100 g (1 medium)"},
-        {"item": "mustard seeds", "quantity": "5 g (1 tsp)"},
-        {"item": "ground turmeric", "quantity": "1 g (1/2 tsp)"},
-        {"item": "salt", "quantity": "3 g (1/2 tsp)"},
-        {"item": "oil", "quantity": "15 ml (1 tbsp)"},
-        {"item": "water", "quantity": "100 ml"}
-      ],
-      "steps": [
-        {"text": "Heat the oil in a wide pan over medium heat.", "minutes": 2, "cue": "Oil shimmers but does not smoke"},
-        {"text": "Add mustard seeds and wait until they start to splutter.", "minutes": 1, "cue": "Seeds pop and smell nutty"},
-        {"text": "Add onion and potato, then cook for 8 minutes.", "minutes": 8, "cue": "Onion turns golden at the edges"},
-        {"text": "Season with salt, cover, and simmer until tender.", "minutes": 10, "cue": "A knife slides through easily"},
-        {"text": "Uncover, raise the heat, and toss until dry.", "minutes": 2, "cue": "No watery sauce left"}
-      ],
-      "nutrition": {"calories": 310, "protein": 7, "carbs": 48, "fat": 10, "fibre": 6},
-      "substitutions": [
-        {"from": "potato", "to": "sweet potato", "note": "Slightly sweeter and softer; cook a few minutes longer."}
-      ],
-      "tips": ["Cut the potatoes into even pieces so they cook at the same speed."]
+    function syncGoalToggles() {
+      if (!goalToggles) return;
+      goalToggles.querySelectorAll('[data-goal]').forEach(function (btn) {
+        const on = btn.dataset.goal === 'budget' ? selectedGoalBudget : selectedGoalHighProtein;
+        btn.classList.toggle('active', !!on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
-  ]
-}
+    if (goalToggles) goalToggles.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-goal]');
+      if (!btn) return;
+      if (btn.dataset.goal === 'budget') selectedGoalBudget = !selectedGoalBudget;
+      else if (btn.dataset.goal === 'highProtein') selectedGoalHighProtein = !selectedGoalHighProtein;
+      syncGoalToggles();
+    });
 
-Include EVERY ingredient the cook needs — salt, oil, water and every spice (turmeric, cumin, chilli powder, garam masala, etc.) — each with an exact quantity. Use up to 9 ingredients per recipe, most from the user's list; the basics you list can come from the pantry.
-Write exactly 5 clear steps, in the order you would actually cook them.
-Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.
-"servings" must be a number. Give 1–2 genuinely useful cooking tips per recipe in the "tips" array.
-"nutrition" must be a per-serving estimate based on the listed quantities. If you cannot estimate it confidently, omit the "nutrition" object entirely — never invent numbers.
-Add up to 2 "substitutions" only when a real, useful swap exists; otherwise use an empty array. Each one needs "from", "to" and a short "note" explaining the change.
-For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").
-`;
+    // ------------------------------------------------------------------
+    // 6. SMART RECIPE PLANNER: constraints, prompts, validation & matching
+    // ------------------------------------------------------------------
+    let selectedGoalBudget = false;
+    let selectedGoalHighProtein = false;
+    const useFirst = new Set();
+    let customAvoidText = '';
+    let activeGeneration = null;   // { mode: 'batch' | 'single', index?, constraints }
 
+    function canonicalDifficulty(value) {
+      const v = String(value || '').trim().toLowerCase();
+      if (!v) return '';
+      if (/^(easy|beginner|simple|novice)$/.test(v)) return 'Easy';
+      if (/^(medium|moderate|intermediate|average)$/.test(v)) return 'Medium';
+      if (/^(hard|difficult|advanced|challenging|complex)$/.test(v)) return 'Hard';
+      return '';
+    }
+    function difficultyFromMinutes(total) {
+      if (!total) return '';
+      return total <= 20 ? 'Easy' : (total <= 45 ? 'Medium' : 'Hard');
+    }
+    function normalizeDifficultyValue(value, total) {
+      return canonicalDifficulty(value) || difficultyFromMinutes(total) || '';
+    }
+    function splitConstraintTerms(text) {
+      return String(text || '').split(/[,\n;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    function getAvoidList() {
+      const profile = (typeof getProfile === 'function') ? getProfile() : null;
+      const raw = splitConstraintTerms(profile && profile.allergens).concat(splitConstraintTerms(customAvoidText));
+      const seen = Object.create(null);
+      const out = [];
+      raw.forEach(function (term) {
+        const key = term.toLowerCase();
+        if (!seen[key]) { seen[key] = 1; out.push(term); }
+      });
+      return out;
+    }
+    function collectGenerationConstraints() {
+      const ingredients = getIngredientList();
+      return {
+        mode: 'batch',
+        ingredients: ingredients,
+        diet: selectedDiet,
+        time: selectedTime,
+        style: selectedStyle,
+        cuisine: selectedCuisine,
+        spice: selectedSpice,
+        servings: selectedServings,
+        meal: selectedMeal,
+        difficulty: selectedDifficulty,
+        budget: !!selectedGoalBudget,
+        highProteinVeg: !!selectedGoalHighProtein,
+        useFirst: ingredients.filter(function (x) { return useFirst.has(x.toLowerCase()); }),
+        avoid: getAvoidList()
+      };
+    }
+    function timeLimitMinutes(label) {
+      const v = String(label || '').toLowerCase();
+      if (/15/.test(v)) return 15;
+      if (/30/.test(v)) return 30;
+      if (/45/.test(v)) return 45;
+      if (/1\s*hour|60/.test(v)) return 60;
+      return 0;
+    }
+    function effectiveDietForValidation(c) {
+      if (c && c.highProteinVeg) return (c.diet === 'Vegan') ? 'Vegan' : 'Veg';
+      const d = (c && c.diet) || 'Any';
+      if (d === 'Vegetarian' || d === 'High-protein veg') return 'Veg';
+      if (d === 'Non-vegetarian') return 'Non-veg';
+      return d;
+    }
+    function dietPromptRule(c) {
+      const eff = effectiveDietForValidation(c);
+      if (eff === 'Vegan') return 'strictly vegan: no meat, fish, seafood, eggs, dairy (milk, butter, ghee, paneer, cheese, curd/yogurt, cream) and no honey';
+      if (eff === 'Veg') {
+        return (c && c.highProteinVeg)
+          ? 'strictly vegetarian AND high in protein: no meat, fish, seafood or eggs; centre each recipe on protein-rich vegetarian foods such as paneer, tofu, dal, beans, chickpeas, Greek yogurt, milk or seeds'
+          : 'strictly vegetarian: no meat, fish, seafood or eggs';
+      }
+      if (eff === 'Egg') return 'eggetarian: eggs are allowed, but no meat, fish or seafood';
+      if (eff === 'Non-veg') return 'no restriction (any protein is allowed)';
+      return 'no restriction';
+    }
+    function dietPreferenceLabel(c) {
+      if (c && c.highProteinVeg) return c.diet === 'Vegan' ? 'vegan, high-protein' : 'vegetarian, high-protein';
+      if (c && c.diet === 'Veg') return 'vegetarian';
+      if (c && c.diet === 'Vegan') return 'vegan';
+      if (c && c.diet === 'Egg') return 'eggetarian';
+      return '';
+    }
+    function constraintPromptLines(c) {
+      const lines = [];
+      lines.push('- Servings: exactly ' + c.servings + ' (quantities must match this serving count)');
+      if (c.diet !== 'Any' || c.highProteinVeg) lines.push('- Diet: ' + dietPromptRule(c) + ' — every ingredient, sauce, stock, fat and garnish must comply');
+      if (c.time !== 'Any') {
+        const lim = timeLimitMinutes(c.time);
+        lines.push('- Maximum total cooking time: ' + c.time + ' — prepTime + cookTime (and totalTime) must be ' + (lim || 60) + ' minutes or less');
+      }
+      if (c.style !== 'Any') lines.push('- Cooking style: ' + c.style);
+      if (c.cuisine !== 'Any') lines.push('- Cuisine: ' + c.cuisine + ' (set the "cuisine" field to "' + c.cuisine + '")');
+      if (c.spice !== 'Any') lines.push('- Spice level: ' + c.spice);
+      if (c.meal !== 'Any') lines.push('- Meal type: ' + c.meal);
+      if (c.difficulty !== 'Any') lines.push('- Difficulty: exactly ' + c.difficulty + ' (set the "difficulty" field to "' + c.difficulty + '")');
+      if (c.budget) lines.push('- Budget-friendly goal: use economical everyday ingredients; avoid expensive luxury items (saffron, truffle, caviar, lobster, crab, pine nuts, macadamia, wagyu) and minimise extra shopping');
+      if (c.highProteinVeg) lines.push('- High-protein vegetarian goal: every recipe must be vegetarian and genuinely protein-rich (about 15 g or more protein per serving); never estimate protein unless it follows from the listed quantities');
+      if (c.useFirst && c.useFirst.length) lines.push('- Use these ingredients FIRST so they get used soon: ' + c.useFirst.join(', ') + '. Include as many of them as possible in every recipe.');
+      if (c.avoid && c.avoid.length) lines.push('- STRICT avoid list (allergies / dietary restrictions): NEVER use, suggest or include these, including sauces, pastes, stocks or derivatives made from them: ' + c.avoid.join(', ') + '.');
+      lines.push('- Base the recipes on these ingredients the user already has: ' + c.ingredients.join(', ') + '. Most ingredients in each recipe should come from this list; you may add a few affordable extras.');
+      return lines;
+    }
+
+    const FOOD_SAFETY_PROMPT = 'FOOD SAFETY (mandatory): give only normal, safe kitchen instructions. Never suggest eating raw or undercooked meat, poultry, seafood or eggs. Never suggest unsafe handling or storage, non-food ingredients, or cooking in unsafe containers. Animal proteins and eggs must be cooked thoroughly, with a clear doneness cue.';
+
+    function buildPrompt(constraints) {
+      const c = constraints || collectGenerationConstraints();
+      const total = (c.ingredients || []).length;
+      const count = c.mode === 'single' ? 1 : 3;
+      const lines = constraintPromptLines(c);
+      let prompt = 'You are Ruvia, a careful cooking assistant that plans realistic recipes from the ingredients a home cook already has.\n';
+      prompt += 'The user has ' + total + ' ingredient' + (total === 1 ? '' : 's') + ' available. The user also has salt, oil, water and basic spices at home, but you MUST still list every one you use with an exact quantity so the recipe is complete.\n\n';
+      prompt += 'Constraints:\n' + lines.join('\n') + '\n\n';
+      if (c.mode === 'single') {
+        prompt += 'Suggest exactly 1 NEW complete recipe that is clearly different from "' + String(c.excludeName || 'the previous recipe') + '".\n';
+      } else {
+        prompt += 'Suggest exactly 3 complete recipes the user can really cook; make them meaningfully different from each other.\n';
+      }
+      prompt += FOOD_SAFETY_PROMPT + '\n';
+      prompt += 'Return ONLY valid JSON (no markdown code fences, no commentary).\nFormat:\n';
+      prompt += '{\n  "recipes": [\n    {\n';
+      prompt += '      "name": "Recipe name",\n';
+      prompt += '      "description": "One short, appetising sentence about the finished dish.",\n';
+      prompt += '      "time": "25 min",\n';
+      prompt += '      "prepTime": "10 min",\n';
+      prompt += '      "cookTime": "15 min",\n';
+      prompt += '      "totalTime": "25 min",\n';
+      prompt += '      "style": "Stir-fry",\n';
+      prompt += '      "cuisine": "North Indian",\n';
+      prompt += '      "difficulty": "Easy",\n';
+      prompt += '      "servings": ' + (parseInt(c.servings, 10) || 2) + ',\n';
+      prompt += '      "ingredients": [\n        {"item": "potato", "quantity": "200 g (2 medium)"},\n        {"item": "onion", "quantity": "100 g (1 medium)"},\n        {"item": "ground turmeric", "quantity": "1 g (1/2 tsp)"},\n        {"item": "salt", "quantity": "3 g (1/2 tsp)"},\n        {"item": "oil", "quantity": "15 ml (1 tbsp)"},\n        {"item": "water", "quantity": "100 ml"}\n      ],\n';
+      prompt += '      "steps": [\n        {"text": "Heat the oil in a wide pan over medium heat.", "minutes": 2, "cue": "Oil shimmers but does not smoke"},\n        {"text": "Add onion and potato, then cook for 8 minutes.", "minutes": 8, "cue": "Onion turns golden at the edges"},\n        {"text": "Season with salt, cover, and simmer until tender.", "minutes": 10, "cue": "A knife slides through easily"},\n        {"text": "Uncover, raise the heat, and toss until dry.", "minutes": 2, "cue": "No watery sauce left"}\n      ],\n';
+      prompt += '      "nutrition": {"calories": 310, "protein": 7, "carbs": 48, "fat": 10, "fibre": 6},\n';
+      prompt += '      "substitutions": [\n        {"from": "potato", "to": "sweet potato", "note": "Slightly sweeter and softer; cook a few minutes longer."}\n      ],\n';
+      prompt += '      "tips": ["Cut the potatoes into even pieces so they cook at the same speed."]\n';
+      prompt += '    }\n  ]\n}\n\n';
+      prompt += 'Rules:\n';
+      prompt += '- Include EVERY ingredient the cook needs — salt, oil, water and every spice (turmeric, cumin, chilli powder, garam masala, etc.) — each with an exact quantity. Use up to 9 ingredients per recipe, most from the user\'s list; the basics you list can come from the pantry.\n';
+      prompt += '- Write exactly 5 clear steps, in the order you would actually cook them. Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.\n';
+      prompt += '- Give realistic time estimates: "prepTime" + "cookTime" must equal "totalTime"; "time" equals "totalTime". Use strings like "15 min".\n';
+      prompt += '- "servings" must be the number requested. Give 1–2 genuinely useful cooking tips per recipe in the "tips" array.\n';
+      prompt += '- "nutrition" must be a per-serving ESTIMATE in {calories: kcal, protein: g, carbs: g, fat: g, fibre: g} based on the listed quantities. These are approximate estimates only, never medical or laboratory claims. If you cannot estimate it confidently, omit the "nutrition" object entirely — never invent numbers.\n';
+      prompt += '- Add up to 2 "substitutions" only when a real, useful swap exists; otherwise use an empty array. Each one needs "from", "to" and a short "note" explaining the change.\n';
+      prompt += '- For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").\n';
+      prompt += '- Do not use or mention anything on the avoid list. Do not add hidden diet-forbidden ingredients. Do not claim the recipe cures or treats illness.\n';
       return prompt;
+    }
+
+    function buildFreePrompt(constraints) {
+      const c = constraints || collectGenerationConstraints();
+      const count = c.mode === 'single' ? 1 : 3;
+      let p = 'Create ' + count + ' complete ' + (count === 1 ? 'recipe' : 'recipes') + ' using these ingredients the user has: ' + (c.ingredients || []).join(', ') + '. ';
+      p += 'Constraints: ' + constraintPromptLines(c).join(' ') + ' ';
+      if (c.mode === 'single') p += 'It must be different from: ' + String(c.excludeName || 'the previous recipe') + '. ';
+      p += 'Include EVERY ingredient needed (salt, oil, water and every spice too) with exact quantities; up to 9 ingredients per dish, most from the user list. ';
+      p += 'Reply with ONLY valid JSON: {"recipes":[{...}]}' + (count > 1 ? ' with exactly ' + count + ' recipe objects' : ' with exactly 1 recipe object') + '. ';
+      p += 'Each recipe object keys: name, description (one appetising sentence), time (like "25 min"), prepTime, cookTime, totalTime (prepTime + cookTime, must satisfy the time limit above), style, cuisine, difficulty ("Easy" or "Medium" or "Hard"), servings (number), ';
+      p += 'ingredients (array of {item, quantity}), steps (exactly 5 objects {text: one clear action, max 18 words; minutes: whole number, 0 if instant; cue: short look/smell/sound doneness check}), ';
+      p += 'nutrition (OPTIONAL per-serving estimate {calories, protein, carbs, fat, fibre} only when you can estimate it confidently from the listed quantities; otherwise omit it completely and never invent numbers — it is labelled as an AI estimate), ';
+      p += 'substitutions (up to 2 {from, to, note} only real useful swaps, else []), tips (1-2 short useful cooking tips). ';
+      p += FOOD_SAFETY_PROMPT + ' ';
+      p += 'Follow the diet, avoid list, use-first ingredients and budget/high-protein goals strictly. No other text.';
+      return p;
+    }
+
+    function recipeMinutesFromSteps(recipe) {
+      let sum = 0;
+      (recipe && recipe.steps || []).forEach(function (s) {
+        const step = (typeof normalizeStep === 'function') ? normalizeStep(s) : { minutes: 0 };
+        const m = parseInt(step.minutes, 10);
+        if (isFinite(m) && m > 0) sum += m;
+      });
+      return sum || 0;
+    }
+    function recipeTotalMinutes(recipe) {
+      if (!recipe) return 0;
+      return parseOptionalMinutes(recipe.totalTime) || parseOptionalMinutes(recipe.time) || recipeMinutesFromSteps(recipe) || 0;
+    }
+    function recipeIngredientKeys(recipe) {
+      return (recipe && recipe.ingredients || []).map(function (i) { return ingredientKey(i.item); }).filter(Boolean);
+    }
+    function recipeUsesItem(recipe, item) {
+      const u = ingredientKey(item);
+      if (!u) return false;
+      return recipeIngredientKeys(recipe).some(function (k) {
+        return k === u || (' ' + k + ' ').indexOf(' ' + u + ' ') >= 0 || (' ' + u + ' ').indexOf(' ' + k + ' ') >= 0;
+      });
+    }
+    function joinHuman(list) {
+      const arr = (list || []).filter(Boolean);
+      if (arr.length <= 1) return arr.join('');
+      if (arr.length === 2) return arr[0] + ' and ' + arr[1];
+      return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+    }
+    function textHasTerm(text, term) {
+      const t = String(term || '').trim().toLowerCase();
+      if (!t) return false;
+      const words = t.split(/\s+/).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+      const last = words.pop();
+      const pattern = words.length ? words.join('\\s+') + '\\s+' + last + 's?' : last + 's?';
+      try {
+        return new RegExp('(^|[^a-z0-9])' + pattern + '($|[^a-z0-9])', 'i').test(String(text || '').toLowerCase());
+      } catch (e) { return false; }
+    }
+    function textHasAnyTerm(text, terms) {
+      return (terms || []).some(function (t) { return textHasTerm(text, t); });
+    }
+    function sanitizePlantSubs(text) {
+      const plant = /(coconut|almond|soy|soya|oat|rice|cashew|hemp|pea|plant|vegan)[\s-]+(milk|cream|butter|cheese|yogurt|yoghurt|curd)|peanut butter|nut butter|cocoa butter|vegan cheese|nutritional yeast/gi;
+      return String(text || '').replace(plant, ' ');
+    }
+
+    // Words that make a recipe non-compliant for each diet. Checked against
+    // the name, every ingredient and every instruction step.
+    const MEAT_FISH_WORDS = ['chicken', 'mutton', 'lamb', 'beef', 'pork', 'fish', 'prawns', 'prawn', 'shrimp', 'crab', 'lobster', 'clam', 'mussel', 'oyster', 'anchovy', 'anchovies', 'tuna', 'salmon', 'cod', 'sardine', 'sardines', 'mackerel', 'bacon', 'ham', 'sausage', 'salami', 'pepperoni', 'meat', 'mince', 'minced meat', 'keema', 'turkey', 'duck', 'gelatin', 'gelatine', 'fish sauce', 'oyster sauce', 'worcestershire sauce', 'lard', 'tallow', 'bone broth', 'chicken stock', 'beef stock', 'meat stock'];
+    const EGG_WORDS = ['egg', 'eggs', 'mayonnaise', 'mayo', 'meringue'];
+    const DAIRY_WORDS = ['milk', 'butter', 'ghee', 'cream', 'cheese', 'paneer', 'curd', 'yogurt', 'yoghurt', 'khoya', 'mawa', 'malai', 'condensed milk', 'evaporated milk', 'buttermilk', 'mozzarella', 'parmesan', 'cheddar', 'feta', 'ricotta', 'mascarpone', 'custard'];
+    const HONEY_WORDS = ['honey'];
+    const PROTEIN_VEG_WORDS = ['paneer', 'tofu', 'tempeh', 'edamame', 'lentils', 'lentil', 'dal', 'daal', 'chana', 'chickpeas', 'chickpea', 'rajma', 'kidney beans', 'black beans', 'beans', 'moong', 'urad', 'masoor', 'soya', 'soy', 'quinoa', 'greek yogurt', 'yogurt', 'curd', 'hung curd', 'milk', 'cheese', 'peanuts', 'peanut', 'almonds', 'almond', 'cashews', 'cashew', 'pistachios', 'pistachio', 'walnuts', 'walnut', 'sesame', 'tahini', 'seeds', 'sprouts', 'besan', 'gram flour', 'green peas', 'peas', 'spinach', 'mushrooms', 'mushroom', 'lobia', 'black-eyed peas', 'nutritional yeast'];
+    const BUDGET_EXPENSIVE_WORDS = ['saffron', 'truffle', 'caviar', 'lobster', 'crab', 'wagyu', 'pine nuts', 'pine nut', 'macadamia', 'macadamias', 'goji berries', 'acai', 'matcha', 'vanilla bean'];
+    const AVOID_ALIASES = {
+      'nuts': ['almond', 'almonds', 'cashew', 'cashews', 'walnut', 'walnuts', 'pistachio', 'pistachios', 'pecan', 'pecans', 'hazelnut', 'hazelnuts', 'macadamia', 'peanut', 'peanuts', 'groundnut', 'praline', 'marzipan', 'nut butter', 'mixed nuts'],
+      'nut': ['almond', 'cashew', 'walnut', 'pistachio', 'pecan', 'hazelnut', 'macadamia', 'peanut', 'groundnut', 'praline', 'marzipan', 'nut butter', 'mixed nuts'],
+      'tree nuts': ['almond', 'cashew', 'walnut', 'pistachio', 'pecan', 'hazelnut', 'macadamia', 'praline', 'marzipan', 'mixed nuts'],
+      'peanut': ['groundnut', 'peanuts', 'peanut butter'],
+      'peanuts': ['groundnut', 'peanut', 'peanut butter'],
+      'dairy': ['milk', 'butter', 'ghee', 'cream', 'cheese', 'paneer', 'curd', 'yogurt', 'yoghurt', 'khoya', 'mawa', 'malai', 'condensed milk', 'evaporated milk', 'buttermilk', 'mozzarella', 'parmesan', 'cheddar', 'feta', 'ricotta', 'mascarpone', 'custard'],
+      'milk': ['dairy', 'butter', 'ghee', 'cream', 'cheese', 'paneer', 'curd', 'yogurt', 'yoghurt', 'khoya', 'mawa', 'malai', 'condensed milk', 'buttermilk'],
+      'gluten': ['wheat', 'flour', 'maida', 'atta', 'bread', 'pasta', 'noodle', 'noodles', 'semolina', 'suji', 'rava', 'barley', 'rye', 'couscous', 'bulgur', 'seitan', 'malt', 'soy sauce'],
+      'wheat': ['flour', 'maida', 'atta', 'bread', 'pasta', 'noodles', 'semolina', 'suji', 'rava', 'couscous', 'seitan'],
+      'egg': ['eggs', 'mayonnaise', 'mayo', 'meringue'],
+      'eggs': ['egg', 'mayonnaise', 'mayo', 'meringue'],
+      'soy': ['soya', 'tofu', 'edamame', 'miso', 'tempeh', 'soy sauce', 'tamari'],
+      'soya': ['soy', 'tofu', 'edamame', 'miso', 'tempeh', 'soy sauce', 'tamari'],
+      'shellfish': ['prawn', 'prawns', 'shrimp', 'crab', 'lobster', 'clam', 'mussels', 'mussel', 'oyster', 'oysters', 'scallop', 'scallops'],
+      'fish': ['fish sauce', 'anchovy', 'anchovies', 'tuna', 'salmon', 'cod', 'sardine', 'sardines', 'mackerel'],
+      'sesame': ['til', 'tahini', 'sesame oil', 'sesame seeds'],
+      'mustard': ['mustard seeds', 'mustard oil', 'mustard sauce', 'dijon'],
+      'honey': ['honey']
+    };
+    const UNSAFE_PATTERNS = [
+      /\b(raw|undercooked|rare|pink)\s+(chicken|pork|beef|lamb|mutton|turkey|duck|prawns?|shrimp|fish|seafood)\b/i,
+      /\b(serve|eat|eating|consume|add)\s+(the\s+|it\s+)?(chicken|meat|pork|beef|lamb|fish|seafood|prawns?|shrimp|eggs?|turkey|duck)\s+(raw|undercooked|rare|pink)\b/i,
+      /\b(no\s+need\s+to\s+cook|don'?t\s+(?:need\s+to\s+)?cook|doesn'?t\s+need\s+to\s+be\s+cooked)\b[^.]{0,35}\b(chicken|meat|fish|eggs?|pork|seafood)\b/i,
+      /\b(bleach|detergent|dish\s*soap|washing\s+liquid|antifreeze|pesticide|non-food|not\s+food)\b/i,
+      /\bmicrowave\b[^.]{0,40}\b(metal|aluminium|aluminum|foil)\b/i,
+      /\b(cook|heat|boil|microwave|reheat|steam)\b[^.]{0,35}\b(plastic\s+(bag|wrap|container|bottle))\b/i,
+      /\bleave\b[^.]{0,45}\b(cooked|leftover|rice|meat|curry|food)\b[^.]{0,45}\b(room\s+temperature|out\s+overnight|for\s+hours|overnight)\b/i,
+      /\b(refreeze|re-freeze)\b[^.]{0,35}\b(melted|thawed)\b/i,
+      /\bmedium[- ]rare\s+(chicken|pork|turkey)\b/i,
+      /\bdeep[- ]fry\b[^.]{0,35}\b(water|wet)\b/i
+    ];
+    const COOK_VERBS_RE = /\b(cook|cooked|cooking|heat|boil|simmer|fry|saut[eé]|roast|bake|grill|steam|poach|sear|braise|pressure[- ]?cook|stir[- ]?fry|tandoor|microwave|warm|toast|scramble|omelette|bhurji|fry|temper|blanch|broil|stew|reduce)\b/i;
+
+    function sanitizeRecipeText(value, maxLen) {
+      let text = String(value === null || value === undefined ? '' : value)
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (maxLen && text.length > maxLen) text = text.slice(0, maxLen).trim();
+      return text;
+    }
+
+    // Attach deterministic, truthful "why this matches" reasons. These are
+    // computed by the app from the request constraints, never invented by AI.
+    function decorateRecipeMatch(recipe, c) {
+      if (!recipe) return recipe;
+      const constraints = c || collectGenerationConstraints();
+      const items = constraints.ingredients || [];
+      const uses = items.filter(function (item) { return recipeUsesItem(recipe, item); });
+      const firstUsed = (constraints.useFirst || []).filter(function (item) { return recipeUsesItem(recipe, item); });
+      const need = (recipe.ingredients || []).filter(function (i) { return i.have === false; }).map(function (i) { return i.item; });
+      const total = recipeTotalMinutes(recipe);
+      const eff = effectiveDietForValidation(constraints);
+      const reasons = [];
+
+      // Order matters: the card shows the first 5, details up to 8. Put what
+      // the user asked for (ingredients, priorities, goals, limits) first.
+      if (uses.length) {
+        reasons.push('Uses ' + uses.length + ' of your ' + items.length + ' ingredient' + (items.length === 1 ? '' : 's') + ': ' + joinHuman(uses.slice(0, 4)) + (uses.length > 4 ? ' +' + (uses.length - 4) + ' more' : ''));
+      }
+      if (firstUsed.length) {
+        reasons.push('Prioritises what you need to use soon: ' + joinHuman(firstUsed));
+      }
+      if (constraints.budget) {
+        reasons.push('Budget-friendly: uses economical everyday ingredients');
+      }
+      if (constraints.highProteinVeg) {
+        const protein = recipe.nutrition && typeof recipe.nutrition.protein === 'number' ? recipe.nutrition.protein : null;
+        reasons.push(protein !== null
+          ? 'High-protein vegetarian: about ' + (Math.round(protein * 10) / 10) + ' g protein per serving (AI estimate)'
+          : 'High-protein vegetarian: built around protein-rich ingredients');
+      }
+      if (constraints.time && constraints.time !== 'Any') {
+        const lim = timeLimitMinutes(constraints.time);
+        if (total && (!lim || total <= lim)) reasons.push('Fits your ' + constraints.time + ' time limit (~' + total + ' min total)');
+      }
+      if (constraints.difficulty && constraints.difficulty !== 'Any' && recipe.difficulty === constraints.difficulty) {
+        reasons.push(constraints.difficulty + ' difficulty, as requested');
+      }
+      if (constraints.cuisine && constraints.cuisine !== 'Any' && String(recipe.cuisine || '').toLowerCase().indexOf(String(constraints.cuisine).toLowerCase()) >= 0) {
+        reasons.push('Matches your ' + constraints.cuisine + ' cuisine preference');
+      }
+      if (eff !== 'Any' && eff !== 'Non-veg') {
+        reasons.push('Checked against your ' + dietPreferenceLabel(constraints) + ' preference: no forbidden ingredients found');
+      }
+      if (constraints.avoid && constraints.avoid.length) {
+        reasons.push('Checked against your avoid list (' + joinHuman(constraints.avoid) + '): none found in the ingredients or steps');
+      }
+      if (need.length) {
+        reasons.push(need.length <= 2
+          ? 'You already have the rest — just pick up: ' + joinHuman(need)
+          : 'You already have most of it — pick up ' + need.length + ' items: ' + joinHuman(need.slice(0, 3)) + (need.length > 3 ? '…' : ''));
+      } else if ((recipe.ingredients || []).length) {
+        reasons.push('You already have everything needed, including kitchen staples');
+      }
+      if (!reasons.length) reasons.push('Built around the ingredients you already have at home');
+
+      recipe.usesYourIngredients = uses;
+      recipe.usesFirstIngredients = firstUsed;
+      recipe.needItems = need;
+      recipe.matchReasons = reasons.slice(0, 8);
+      return recipe;
+    }
+
+    // Validate EVERY AI recipe before it reaches the page. Returns accepted
+    // and rejected lists with human-readable reasons. Local fallback recipes
+    // are checked for diet, avoid list and safety; time/difficulty are relaxed
+    // for them because they are instant on-device ideas, clearly labelled.
+    function validateGeneratedRecipes(list, constraints, opts) {
+      const c = constraints || collectGenerationConstraints();
+      const options = opts || {};
+      const relaxed = !!options.relaxed;
+      const accepted = [];
+      const rejected = [];
+      const reasons = [];
+      const limit = c.mode === 'single' ? 1 : 3;
+      const eff = effectiveDietForValidation(c);
+      const input = Array.isArray(list) ? list : [];
+
+      input.forEach(function (recipe, idx) {
+        if (accepted.length >= limit) return;
+        if (!recipe || typeof recipe !== 'object' || !recipe.name) {
+          rejected.push({ name: '', issues: ['recipe is not a valid object with a name'] });
+          return;
+        }
+        const issues = [];
+        const label = recipe.name || ('Recipe ' + (idx + 1));
+        const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+        const steps = (Array.isArray(recipe.steps) ? recipe.steps : []).map(function (step) {
+          return (typeof normalizeStep === 'function') ? normalizeStep(step) : step;
+        }).filter(function (step) { return step && step.text; });
+        const stepText = steps.map(function (s) { return s.text; }).join(' ');
+
+        if (!ingredients.length) issues.push('no ingredients listed');
+        if (!steps.length) issues.push('no cooking steps listed');
+        if (steps.length && steps.length < 2) {
+          // A single step is allowed only for very simple recipes; require it to be meaningful.
+          if (String(steps[0].text || '').length < 20) issues.push('instructions are too brief to be safe');
+        }
+
+        // Safety checks on instructions.
+        UNSAFE_PATTERNS.forEach(function (re) {
+          if (re.test(stepText)) issues.push('unsafe food-preparation instruction detected');
+        });
+        const safeIngredientText = sanitizePlantSubs(ingredients.map(function (i) { return i.item; }).join(' ')).toLowerCase();
+        const hasFlesh = textHasAnyTerm(safeIngredientText, MEAT_FISH_WORDS.filter(function (w) { return !/stock|sauce|broth|gelatin|lard|tallow/.test(w); }));
+        const hasEgg = textHasAnyTerm(safeIngredientText, ['egg', 'eggs']);
+        const mentionsCooked = /\b(cooked|leftover|roast(?:ed)?|boiled|grilled|tinned|canned|smoked)\b/i.test(safeIngredientText);
+        if ((hasFlesh && !mentionsCooked) || hasEgg) {
+          if (stepText && !COOK_VERBS_RE.test(stepText)) issues.push('no cooking step for raw meat, fish or eggs');
+        }
+
+        // Diet checks.
+        const hayRaw = [recipe.name].concat(ingredients.map(function (i) { return i.item; }), steps.map(function (s) { return s.text; })).join(' ');
+        const dietHay = sanitizePlantSubs(hayRaw).toLowerCase();
+        if (eff === 'Vegan' || eff === 'Veg' || eff === 'Egg') {
+          if (textHasAnyTerm(dietHay, MEAT_FISH_WORDS)) issues.push('not compatible with your ' + dietPreferenceLabel(c) + ' diet (meat/fish ingredient detected)');
+        }
+        if (eff === 'Vegan' || eff === 'Veg') {
+          if (textHasAnyTerm(dietHay, EGG_WORDS)) issues.push('not compatible with your ' + dietPreferenceLabel(c) + ' diet (egg detected)');
+        }
+        if (eff === 'Vegan') {
+          if (textHasAnyTerm(dietHay, DAIRY_WORDS)) issues.push('not vegan (dairy detected)');
+          if (textHasAnyTerm(dietHay, HONEY_WORDS)) issues.push('not vegan (honey detected)');
+        }
+
+        // Strict avoid / allergen checks (ingredients, name and steps).
+        // "Peanut butter" / "nut butter" / "almond milk" must still trigger the
+        // relevant allergen, so non-dairy avoid terms use the raw text. Dairy
+        // terms ignore clearly plant-based swaps such as coconut milk.
+        const rawAvoidHay = String(hayRaw).toLowerCase();
+        const plantSafeAvoidHay = sanitizePlantSubs(hayRaw).toLowerCase();
+        const DAIRY_AVOID_RE = /^(dairy|milk|butter|cream|cheese|ghee|paneer|curd|yogurt|yoghurt|lactose)$/i;
+        (c.avoid || []).forEach(function (term) {
+          const key = String(term).toLowerCase();
+          const checks = [key].concat(AVOID_ALIASES[key] || []);
+          const checkHay = DAIRY_AVOID_RE.test(key) ? plantSafeAvoidHay : rawAvoidHay;
+          if (checks.some(function (word) { return textHasTerm(checkHay, word); })) {
+            issues.push('contains something on your avoid list: ' + term);
+          }
+        });
+
+        // Must actually use at least one ingredient the user listed.
+        if ((c.ingredients || []).length) {
+          const uses = c.ingredients.filter(function (item) { return recipeUsesItem(recipe, item); });
+          if (!uses.length) issues.push('does not use any of your ingredients');
+        }
+
+        // Servings: live AI quantities must be written for the requested serving count.
+        // Local on-device ideas are labelled and scale in the details view, so skip this for them.
+        if (!relaxed) {
+          const wantServings = parseInt(c.servings, 10) || 0;
+          if (wantServings && parseInt(recipe.servings, 10) !== wantServings) {
+            issues.push('servings are for ' + (parseInt(recipe.servings, 10) || 'an unknown number') + ', not the requested ' + wantServings);
+          }
+        }
+
+        // Time and difficulty checks (strict for live AI recipes).
+        const total = recipeTotalMinutes(recipe);
+        if (!total) issues.push('missing a total time estimate');
+        if (!relaxed) {
+          if (c.time && c.time !== 'Any') {
+            const lim = timeLimitMinutes(c.time);
+            if (lim && total && total > lim) issues.push('takes about ' + total + ' min, over your ' + c.time + ' limit');
+          }
+          if (c.difficulty && c.difficulty !== 'Any') {
+            const d = canonicalDifficulty(recipe.difficulty) || difficultyFromMinutes(total);
+            if (d !== c.difficulty) issues.push('difficulty is ' + (d || 'missing') + ', not ' + c.difficulty);
+          }
+        }
+
+        // Budget and high-protein goals.
+        if (c.budget) {
+          const budgetHay = ingredients.map(function (i) { return i.item; }).join(' ');
+          if (textHasAnyTerm(budgetHay, BUDGET_EXPENSIVE_WORDS)) issues.push('uses an expensive ingredient that does not fit your budget goal');
+        }
+        if (c.highProteinVeg) {
+          const protein = recipe.nutrition && typeof recipe.nutrition.protein === 'number' ? recipe.nutrition.protein : null;
+          const ingHay = sanitizePlantSubs(ingredients.map(function (i) { return i.item; }).join(' '));
+          const hasProteinFood = textHasAnyTerm(ingHay, PROTEIN_VEG_WORDS);
+          if (protein !== null && protein < 10) issues.push('protein estimate is too low for your high-protein goal');
+          else if (protein === null && !hasProteinFood) issues.push('no protein-rich vegetarian ingredient for your high-protein goal');
+        }
+
+        if (issues.length) {
+          rejected.push({ name: recipe.name, issues: issues });
+          reasons.push(label + ': ' + issues.join('; '));
+          return;
+        }
+        if (recipe.source === undefined || recipe.source === null || recipe.source === '') recipe.source = options.source || 'ai';
+        accepted.push(decorateRecipeMatch(recipe, c));
+      });
+
+      return { accepted: accepted, rejected: rejected, reasons: reasons };
+    }
+
+    // Normalise + mark pantry/user flags + validate in one place so Gemini,
+    // Free AI and the on-device fallback all go through identical checks.
+    function prepareGeneratedRecipes(rawList, constraints, source, opts) {
+      const c = constraints || collectGenerationConstraints();
+      const normalized = [];
+      (rawList || []).forEach(function (raw) {
+        if (!raw || typeof raw !== 'object') return;
+        let recipe = null;
+        try {
+          recipe = normalizeRecipe(Object.assign({}, raw, { source: source }));
+        } catch (e) { recipe = null; }
+        if (recipe) { recipe.source = source; normalized.push(recipe); }
+      });
+      markHaveFlags(normalized, c.ingredients || []);
+      return validateGeneratedRecipes(normalized, c, Object.assign({}, opts || {}, { source: source }));
+    }
+
+    // Regenerate one card in place using the same providers and validation.
+    function regenerateRecipeAt(index, btn) {
+      if (!lastGenerated || !lastGenerated[index]) return;
+      if (getRecipesBtn && getRecipesBtn.disabled) {
+        showNotice('Please wait for the current request or the free AI cooldown to finish, then regenerate.');
+        return;
+      }
+      const constraints = collectGenerationConstraints();
+      constraints.mode = 'single';
+      constraints.excludeName = lastGenerated[index].name;
+      activeGeneration = { mode: 'single', index: index, constraints: constraints };
+      const originalLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '↻ Regenerating…'; }
+      Promise.resolve(getRecipes()).catch(function (err) {
+        console.error(err);
+        activeGeneration = null;
+        showError('Could not regenerate that recipe. ' + (err && err.message ? err.message : 'Please try again.'));
+      }).finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = originalLabel || '↻ Regenerate'; }
+      });
+    }
+
+    // Single delivery point: replaces one card for "Regenerate", or renders a
+    // fresh batch. Generation stats are updated only for real delivered sets.
+    function deliverGeneratedRecipes(accepted, provider) {
+      if (!accepted || !accepted.length) return false;
+      const gen = activeGeneration;
+      if (gen && gen.mode === 'single' && typeof gen.index === 'number' && lastGenerated && lastGenerated[gen.index]) {
+        const next = lastGenerated.slice();
+        next[gen.index] = accepted[0];
+        renderRecipes(next);
+        showNotice('Recipe ' + (gen.index + 1) + ' was regenerated to fit your current ingredients and preferences.');
+      } else {
+        renderRecipes(accepted.slice(0, 3));
+      }
+      incrementGenerations();
+      if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
+      if (typeof renderProfileStats === 'function') renderProfileStats();
+      return true;
     }
 
     // ------------------------------------------------------------------
@@ -3305,51 +4234,49 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     }
 
     // ------------------------------------------------------------------
-    // 8. CALL THE GEMINI API
+    // 8. CALL THE GEMINI API (own key) + FALL BACK TO FREE AI
     // ------------------------------------------------------------------
     async function getRecipes() {
       commitPendingIngredient();
-      // No Gemini key needed. If no key is set, quietly hand over to the
-      // free AI (Pollinations) — no red error, no setup, no account.
-      if (!GEMINI_API_KEY || GEMINI_API_KEY === 'PASTE_YOUR_API_KEY_HERE') {
-        errorBox.style.display = 'none';
-        // Call the free AI directly (falls back to the hidden button if needed).
-        if (typeof getFreeRecipes === 'function') getFreeRecipes();
-        else {
-          const freeBtn = document.getElementById('freeAiBtn');
-          if (freeBtn) freeBtn.click();
-        }
-        return;
-      }
-
-      // Make sure the user entered at least one ingredient
       if (!ingredientsText) {
         showError('Please enter some ingredients first.');
         return;
       }
+      if (!activeGeneration) {
+        activeGeneration = { mode: 'batch', constraints: collectGenerationConstraints() };
+      }
+      const request = activeGeneration;
+      const constraints = request.constraints;
 
-      // UI state: show loading, hide error, clear old results
+      // No Gemini key: hand over to the free AI (same validation rules).
+      if (!GEMINI_API_KEY || GEMINI_API_KEY === 'PASTE_YOUR_API_KEY_HERE') {
+        errorBox.style.display = 'none';
+        if (typeof getFreeRecipes === 'function') return getFreeRecipes();
+        activeGeneration = null;
+        const freeBtn = document.getElementById('freeAiBtn');
+        if (freeBtn) freeBtn.click();
+        return;
+      }
+
       showLoading(true);
       startCookingLoader();
       errorBox.style.display = 'none';
       resultsEl.innerHTML = '';
 
-      const prompt = buildPrompt();
+      const prompt = buildPrompt(constraints);
+      let handedOff = false;
 
       try {
-        let data = null;
+        let accepted = null;
         let allErrors = '';
         const maxRounds = 3;
 
-        // Try up to 3 rounds
-        for (let round = 1; round <= maxRounds; round++) {
-          // Before rounds 2 and 3, show a retry message and wait 4 seconds
+        for (let round = 1; round <= maxRounds && !accepted; round++) {
           if (round > 1) {
             btnText.textContent = `Google is busy, retrying (${round}/${maxRounds})...`;
             await sleep(4000);
           }
 
-          // In each round, try every model in MODELS in order
           for (const model of MODELS) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
             const response = await fetch(url, {
@@ -3364,62 +4291,72 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
               })
             });
 
-            // If the request succeeded, use the data and stop
             if (response.ok) {
-              data = await response.json();
-              break;
+              try {
+                const data = await response.json();
+                const content = data.candidates && data.candidates[0] && data.candidates[0].content;
+                const text = content && Array.isArray(content.parts)
+                  ? content.parts.map(function (p) { return p.text || ''; }).join('')
+                  : '';
+                let raw = null;
+                if (text) {
+                  try {
+                    const parsed = JSON.parse(text);
+                    if (Array.isArray(parsed)) raw = parsed;
+                    else if (parsed && Array.isArray(parsed.recipes)) raw = parsed.recipes;
+                    else if (parsed && Array.isArray(parsed.recipe)) raw = parsed.recipe;
+                    else if (parsed && parsed.name) raw = [parsed];
+                  } catch (e) { /* forgiving parser below */ }
+                  if ((!raw || !raw.length) && typeof parseRecipesSafe === 'function') raw = parseRecipesSafe(text);
+                }
+                if (!raw || !raw.length) {
+                  allErrors += `Model ${model} returned no usable recipes.\n`;
+                } else {
+                  const result = prepareGeneratedRecipes(raw, constraints, 'gemini');
+                  if (result.accepted.length) {
+                    accepted = result.accepted;
+                    break;
+                  }
+                  allErrors += `Model ${model} returned recipes that failed safety/constraint checks: ${result.reasons.slice(0, 3).join(' | ')}\n`;
+                }
+              } catch (parseErr) {
+                allErrors += `Model ${model} response could not be read: ${parseErr && parseErr.message ? parseErr.message : parseErr}\n`;
+              }
+              continue;
             }
 
-            // Request failed - collect the error message
             const errText = (await response.text()).slice(0, 300);
             allErrors += `Error ${response.status} (model ${model}): ${errText}\n\n`;
 
-            // On 404, 429 or 503, move on to the next model
-            // For any other error, stop immediately
+            // On 404, 429 or 503, move on to the next model.
+            // For any other error, stop immediately and fall back.
             if (![404, 429, 503].includes(response.status)) {
               throw new Error(allErrors || 'API error');
             }
           }
-
-          // If we got data, exit the round loop
-          if (data) break;
         }
 
-        // If every round failed, throw the collected errors
-        if (!data) throw new Error(allErrors || 'No response from API');
+        if (!accepted) throw new Error(allErrors || 'No response from API');
 
-        // Restore the button text
-        btnText.textContent = '✨ Get recipes — Free AI, no key needed';
-
-        // Pull the text out of Gemini's reply
-        const text = data.candidates && data.candidates[0] && data.candidates[0].content
-          ? data.candidates[0].content.parts[0].text
-          : '';
-
-        // Parse the JSON from the AI (forgiving: strips fences, fixes trailing commas)
-        let recipes = null;
-        try { recipes = JSON.parse(text).recipes; } catch (e) {}
-        if (!recipes && typeof parseRecipesSafe === 'function') recipes = parseRecipesSafe(text);
-        if (!recipes) {
-          const match = text.match(/\{[\s\S]*\}/);
-          if (match) { try { recipes = JSON.parse(match[0]).recipes; } catch (e) {} }
-        }
-        if (!recipes) throw new Error('Could not understand the API response.');
-        recipes = recipes.map(normalizeRecipe).filter(Boolean);
-        recipes = markHaveFlags(recipes, getIngredientList());
-
-        // Show the recipes on the page
-        renderRecipes(recipes);
-
+        deliverGeneratedRecipes(accepted, 'gemini');
       } catch (err) {
         console.error(err);
-        showError('We couldn\'t get your recipes with the saved key.\n' + (err.message || 'Something went wrong.'));
-        // A bad/expired key should never leave the user empty-handed:
-        // try the free AI (which also has an offline fallback).
+        // A bad/expired/rate-limited key should never leave the user empty-handed:
+        // hand over to the free AI (which also validates and has a local fallback).
         window.__ruviaKeyError = true;
-        if (typeof getFreeRecipes === 'function') getFreeRecipes();
+        if (typeof getFreeRecipes === 'function') {
+          handedOff = true;
+          getFreeRecipes();
+        } else {
+          activeGeneration = null;
+          showError('We couldn\'t get your recipes with the saved key.\n' + (err.message || 'Something went wrong.'));
+        }
       } finally {
-        showLoading(false);
+        if (!handedOff) {
+          showLoading(false);
+          if (activeGeneration === request) activeGeneration = null;
+          if (btnText) btnText.textContent = defaultGetRecipesLabel();
+        }
       }
     }
 
@@ -3653,6 +4590,25 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           ingNames.slice(0, 3).join(', ') + (ingNames.length > 3 ? ' and more' : '') + '.');
         const imgSrc = dishImage(recipe.name, index);
 
+        const reasons = Array.isArray(recipe.matchReasons) ? recipe.matchReasons.slice(0, 5) : [];
+        const matchHtml = reasons.length
+          ? '<div class="card-match"><div class="card-match-title">Why it matches your ingredients</div><ul class="card-match-list">' +
+            reasons.map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; }).join('') + '</ul></div>'
+          : '';
+
+        const nut = recipe.nutrition || null;
+        const nutBits = [];
+        if (nut) {
+          if (nut.calories !== undefined && nut.calories !== null) nutBits.push(Math.round(Number(nut.calories)) + ' kcal');
+          if (nut.protein !== undefined && nut.protein !== null) nutBits.push('Protein ' + Math.round(Number(nut.protein) * 10) / 10 + ' g');
+          if (nut.carbs !== undefined && nut.carbs !== null) nutBits.push('Carbs ' + Math.round(Number(nut.carbs) * 10) / 10 + ' g');
+          if (nut.fat !== undefined && nut.fat !== null) nutBits.push('Fat ' + Math.round(Number(nut.fat) * 10) / 10 + ' g');
+        }
+        const nutritionHtml = nutBits.length
+          ? '<div class="card-nutrition"><b>' + escapeHtml(nutBits.join(' · ')) + '</b><span>per serving · AI estimate, not lab-tested</span></div>'
+          : '';
+        const localBadge = recipe.source === 'local' ? '<span class="badge badge-local">⚡ On-device idea</span>' : '';
+
         card.innerHTML = `
           <div class="recipe-media">
             <img class="recipe-img" src="${imgSrc}" alt="${escapeHtml(recipe.name)} — a beautifully plated dish" loading="lazy" />
@@ -3667,7 +4623,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
               <span class="badge">🍳 ${escapeHtml(recipe.style || 'Any style')}</span>
               <span class="badge">🍽 Serves ${escapeHtml(String(serves))}</span>
               <span class="badge">📊 ${escapeHtml(difficulty)}</span>
+              ${localBadge}
             </div>
+            ${nutritionHtml}
+            ${matchHtml}
           </div>
           <div class="ingredients-section">
             <h3>Ingredients · serves ${escapeHtml(String(serves))}</h3>
@@ -3677,7 +4636,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
             <h3>Method</h3>
             <ol class="steps-list">${stepsHtml}</ol>
             ${cardTip ? '<p class="card-tip">✦ <b>Cook\'s note:</b> ' + escapeHtml(cardTip) + '</p>' : ''}
-            <button type="button" class="view-recipe-btn" data-open-recipe="${index}">View full recipe <span>→</span></button>
+            <div class="recipe-card-actions">
+              <button type="button" class="view-recipe-btn" data-open-recipe="${index}">View full recipe <span>→</span></button>
+              <button type="button" class="regen-recipe-btn" data-regen-recipe="${index}" aria-label="Regenerate recipe ${index + 1}">↻ Regenerate</button>
+            </div>
           </div>
         `;
 
@@ -3705,7 +4667,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // Build the filter buttons with their default active states
     function initFilterButtons() {
       // Diet buttons
-      const diets = ['Any', 'Veg', 'Egg', 'Non-veg'];
+      const diets = ['Any', 'Veg', 'Vegan', 'Egg', 'Non-veg', 'High-protein veg'];
       dietBtns.innerHTML = '';
       diets.forEach(d => {
         const b = document.createElement('button');
@@ -3770,6 +4732,8 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       timeFilter.value = selectedTime;
       cuisineFilter.value = selectedCuisine;
       spiceFilter.value = selectedSpice;
+      if (difficultyFilter) difficultyFilter.value = selectedDifficulty;
+      syncGoalToggles();
     }
 
     // ------------------------------------------------------------------
@@ -3792,6 +4756,10 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         clean.push(v);
       });
       ingredientsText = clean.join(', ');
+      // forget "use first" flags for ingredients that are no longer listed
+      useFirst.forEach(function (key) {
+        if (!clean.some(function (x) { return x.toLowerCase() === key; })) useFirst.delete(key);
+      });
       renderSelectedChips();
     }
     function addIngredient(item) {
@@ -3813,11 +4781,20 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (!list.length) { wrap.innerHTML = '<span class="chips-empty">No ingredients yet — tap a suggestion or type above.</span>'; return; }
       wrap.innerHTML = '';
       list.forEach(item => {
+        const key = item.toLowerCase();
+        const first = useFirst.has(key);
+        const safe = escapeHtml(item);
         const chip = document.createElement('span');
-        chip.className = 'sel-chip';
-        chip.innerHTML = escapeHtml(item) + ' <button type="button" aria-label="Remove ' + escapeHtml(item) + '">×</button>';
-        chip.querySelector('button').addEventListener('click', () => {
-          setIngredientList(getIngredientList().filter(x => x.toLowerCase() !== item.toLowerCase()));
+        chip.className = 'sel-chip' + (first ? ' use-first' : '');
+        chip.innerHTML = '<span class="sel-chip-name">' + safe + '</span>' +
+          '<button type="button" class="use-first-btn" aria-pressed="' + (first ? 'true' : 'false') + '" aria-label="' + (first ? 'Stop prioritising ' : 'Use first: ') + safe + '" title="Use this ingredient first">🕒' + (first ? ' First' : '') + '</button>' +
+          '<button type="button" class="remove-chip" aria-label="Remove ' + safe + '">×</button>';
+        chip.querySelector('.use-first-btn').addEventListener('click', () => {
+          if (useFirst.has(key)) useFirst.delete(key); else useFirst.add(key);
+          renderSelectedChips();
+        });
+        chip.querySelector('.remove-chip').addEventListener('click', () => {
+          setIngredientList(getIngredientList().filter(x => x.toLowerCase() !== key));
           ingredientInput.focus();
         });
         wrap.appendChild(chip);
@@ -6473,18 +7450,33 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (cuisineEl) cuisineEl.textContent = top.count ? top.name + ' · ' + top.count : '—';
       if (recentEl) recentEl.textContent = String(cookbookRecent().length);
     }
+    function profileDietToGeneratorDiet(diet) {
+      if (diet === 'Vegetarian') return 'Veg';
+      if (diet === 'Vegan') return 'Vegan';
+      if (diet === 'Non-vegetarian') return 'Non-veg';
+      if (diet === 'Veg' || diet === 'Egg' || diet === 'Non-veg' || diet === 'High-protein veg') return diet;
+      return 'Any';
+    }
     function applyProfilePreferencesToGenerator(p) {
-      selectedDiet = (p && p.diet && p.diet !== 'Any') ? p.diet : 'Any';
-      selectedSpice = (p && p.spice && p.spice !== 'Any') ? p.spice : 'Any';
+      selectedDiet = profileDietToGeneratorDiet(p && p.diet);
+      const rawSpice = (p && p.spice && p.spice !== 'Any') ? p.spice : 'Any';
+      selectedSpice = (rawSpice === 'Hot' || rawSpice === 'Extra hot') ? 'Spicy' : rawSpice;
       selectedCuisine = (p && p.favCuisine && p.favCuisine !== 'Any') ? p.favCuisine : 'Any';
       selectedTime = (p && p.prefTime && p.prefTime !== 'Any') ? p.prefTime : 'Any';
       selectedDifficulty = (p && p.prefDifficulty && p.prefDifficulty !== 'Any') ? p.prefDifficulty : 'Any';
+      customAvoidText = (p && p.allergens) ? String(p.allergens) : '';
       if (timeFilter) timeFilter.value = selectedTime;
       if (cuisineFilter) cuisineFilter.value = selectedCuisine;
       if (spiceFilter) spiceFilter.value = selectedSpice;
+      if (difficultyFilter) difficultyFilter.value = selectedDifficulty;
+      if (avoidInput) avoidInput.value = customAvoidText;
       if (dietBtns) {
         const buttons = dietBtns.querySelectorAll('[data-filter="diet"]');
-        buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.value === selectedDiet); });
+        buttons.forEach(function (b) {
+          const on = b.dataset.value === selectedDiet;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
       }
       return p;
     }
@@ -6694,7 +7686,11 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     let stepTimer = null;         // kept for older references; per-step timers below
     let detailCheckedIngredients = new Set();
     let detailDoneSteps = new Set();
-    let detailStepTimers = {};    // { stepIndex: { remaining, handle } }
+    let detailStepTimers = {};    // { stepIndex: { total, remaining, handle, running, done } }
+    let cookModeOpen = false;
+    let cookModeIndex = 0;
+    let detailPersonalRating = 0;
+    let noteSaveTimer = null;
 
     // Food photos by name (relevant-ish rotation, same pool as cards).
     // Passing an index guarantees different photos for cards generated together.
@@ -6815,6 +7811,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       detailCheckedIngredients = new Set();
       detailDoneSteps = new Set();
       currentStep = 0;
+      if (cookModeOpen) closeCookMode(false);
       clearDetailTimers();
 
       const times = getDetailTimes(detailRecipe);
@@ -6873,6 +7870,11 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       renderNutrition();
       renderSubs();
       renderTip();
+      renderMatchCard();
+      renderShoppingList();
+      renderPersonalNote();
+      const shoppingStatus = document.getElementById('shoppingStatus');
+      if (shoppingStatus) shoppingStatus.textContent = '';
       updateSaveBtn();
       updateFavBtn();
 
@@ -6945,6 +7947,18 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       if (next) next.disabled = index >= steps.length - 1;
     }
 
+    function setStepDone(index, done) {
+      if (done) detailDoneSteps.add(index); else detailDoneSteps.delete(index);
+      const el = document.querySelector('#cookSteps .cook-step[data-step="' + index + '"]');
+      if (el) {
+        el.classList.toggle('done', !!done);
+        const btn = el.querySelector('[data-step-complete]');
+        if (btn) btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      }
+      updateStepProgress();
+      if (cookModeOpen) renderCookMode();
+    }
+
     function renderSteps() {
       const wrap = document.getElementById('cookSteps');
       wrap.innerHTML = '';
@@ -6957,6 +7971,17 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         el.className = 'cook-step' + (i === currentStep ? ' current' : '') + (done ? ' done' : '');
         el.dataset.step = i;
         if (i === currentStep) el.setAttribute('aria-current', 'step');
+        let timerHtml = '';
+        if (step.minutes > 0) {
+          const timer = ensureStepTimer(i, step.minutes);
+          const timerDone = timer.done || timer.remaining <= 0;
+          const timerLabel = timer.running ? '⏸ Pause timer' : (timerDone ? '↻ Start again' : (timer.remaining < timer.total ? '▶ Resume timer' : '⏱ Start ' + step.minutes + ' min timer'));
+          timerHtml = '<div class="step-timer-row">' +
+            '<button type="button" class="timer-btn' + (timer.running ? ' timer-running' : '') + '" data-step-timer="' + i + '" data-timer="' + step.minutes + '" aria-pressed="' + (timer.running ? 'true' : 'false') + '">' + timerLabel + '</button>' +
+            '<button type="button" class="timer-reset-btn" data-step-timer-reset="' + i + '" aria-label="Reset timer for step ' + (i + 1) + '">↺ Reset</button>' +
+            '<span class="timer-display' + (timerDone ? ' timer-done' : '') + '" data-timer-display="' + i + '">' + (timerDone ? 'Done ✓' : formatTimer(timer.remaining)) + '</span>' +
+            '</div>';
+        }
         el.innerHTML =
           '<div class="step-number">' + String(i + 1).padStart(2, '0') + '</div>' +
           '<button type="button" class="step-check" data-step-complete="' + i + '" aria-label="Mark step ' + (i + 1) + ' complete" aria-pressed="' + (done ? 'true' : 'false') + '">✓</button>' +
@@ -6964,9 +7989,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           '<span class="step-label">Step ' + String(i + 1).padStart(2, '0') + '</span>' +
           '<div class="step-text">' + escapeHtml(step.text) + '</div>' +
           (step.cue ? '<div class="step-cue">👀 <b>Look for:</b> ' + escapeHtml(step.cue) + '</div>' : '') +
-          (step.minutes > 0
-            ? '<button type="button" class="timer-btn" data-step-timer="' + i + '" data-timer="' + step.minutes + '">⏱ Start ' + step.minutes + ' min timer</button><span class="timer-display" data-timer-display="' + i + '"></span>'
-            : '') +
+          timerHtml +
           '</div>';
 
         el.addEventListener('click', function (e) {
@@ -6978,39 +8001,36 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         if (complete) complete.addEventListener('click', function (e) {
           e.stopPropagation();
           const nowDone = !detailDoneSteps.has(i);
-          if (nowDone) detailDoneSteps.add(i); else detailDoneSteps.delete(i);
-          el.classList.toggle('done', nowDone);
-          complete.setAttribute('aria-pressed', nowDone ? 'true' : 'false');
-          updateStepProgress();
-          if (nowDone && currentStep === i && i < steps.length - 1) setCurrentStep(i + 1);
+          setStepDone(i, nowDone);
+          if (nowDone && !cookModeOpen && currentStep === i && i < steps.length - 1) setCurrentStep(i + 1);
         });
 
         const timerBtn = el.querySelector('[data-step-timer]');
         if (timerBtn) timerBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          startStepTimer(timerBtn, i, step.minutes);
+          toggleStepTimer(i);
         });
-
-        const timerState = detailStepTimers[i];
-        if (timerState && timerBtn) {
-          const display = el.querySelector('[data-timer-display="' + i + '"]');
-          if (display) display.textContent = timerState.remaining > 0 ? formatTimer(timerState.remaining) : 'Done ✓';
-          if (timerState.handle) { timerBtn.disabled = true; timerBtn.textContent = '⏱ Timer running'; }
-        }
+        const resetBtn = el.querySelector('[data-step-timer-reset]');
+        if (resetBtn) resetBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          resetStepTimer(i);
+        });
 
         wrap.appendChild(el);
       });
 
-      document.getElementById('stepPrev').disabled = currentStep <= 0;
-      document.getElementById('stepNext').disabled = currentStep >= steps.length - 1;
+      const prevBtn = document.getElementById('stepPrev');
+      const nextBtn = document.getElementById('stepNext');
+      if (prevBtn) prevBtn.disabled = currentStep <= 0;
+      if (nextBtn) nextBtn.disabled = currentStep >= steps.length - 1;
       const badge = document.getElementById('stepCountBadge');
       if (badge) badge.textContent = steps.length + (steps.length === 1 ? ' step' : ' steps');
       const timed = steps.filter(function (s) { return s.minutes > 0; }).length;
       const summary = document.getElementById('cookSummary');
       if (summary) {
         summary.textContent = steps.length + ' steps' +
-          (timed ? ' · ' + timed + ' with one-tap timers' : '') +
-          ' · tap a step to focus it, or tick it off';
+          (timed ? ' · ' + timed + ' with start, pause and reset timers' : '') +
+          ' · tap a step to focus it, tick it off, or start Cooking mode for one big step at a time';
       }
       updateStepProgress();
     }
@@ -7026,29 +8046,96 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       const safe = Math.max(0, Math.round(seconds));
       return Math.floor(safe / 60) + ':' + String(safe % 60).padStart(2, '0');
     }
+    function stepTimerMinutes(index) {
+      const steps = (detailRecipe && detailRecipe.steps) || [];
+      const step = steps[index] ? normalizeStep(steps[index]) : null;
+      return step ? step.minutes : 0;
+    }
+    function ensureStepTimer(index, minutes) {
+      const mins = (minutes !== undefined) ? minutes : stepTimerMinutes(index);
+      const total = Math.max(1, Math.round(mins * 60));
+      let state = detailStepTimers[index];
+      if (!state) {
+        state = { total: total, remaining: total, handle: null, running: false, done: false };
+        detailStepTimers[index] = state;
+      }
+      return state;
+    }
+    function updateStepTimerUI(index) {
+      const state = detailStepTimers[index];
+      if (!state) return;
+      const done = state.done || state.remaining <= 0;
+      const displayText = done ? 'Done ✓' : formatTimer(state.remaining);
+      document.querySelectorAll('[data-timer-display="' + index + '"]').forEach(function (el) {
+        el.textContent = displayText;
+        el.classList.toggle('timer-done', done);
+      });
+      document.querySelectorAll('[data-step-timer="' + index + '"]').forEach(function (btn) {
+        const mins = Math.round(state.total / 60);
+        let label;
+        if (state.running) label = '⏸ Pause timer';
+        else if (done) label = '↻ Start again';
+        else if (state.remaining < state.total) label = '▶ Resume timer';
+        else label = '⏱ Start ' + mins + ' min timer';
+        btn.textContent = label;
+        btn.classList.toggle('timer-running', state.running);
+        btn.setAttribute('aria-pressed', state.running ? 'true' : 'false');
+      });
+      renderCookModeTimer();
+    }
+    function announceTimer(index) {
+      const live = document.getElementById('timerAnnounce');
+      if (live) live.textContent = 'Timer finished for step ' + (index + 1) + '.';
+    }
+    function tickStepTimer(index) {
+      const state = detailStepTimers[index];
+      if (!state || !state.running) return;
+      state.remaining = Math.max(0, state.remaining - 1);
+      if (state.remaining <= 0) {
+        state.running = false;
+        state.done = true;
+        if (state.handle) { clearInterval(state.handle); state.handle = null; }
+        announceTimer(index);
+      }
+      updateStepTimerUI(index);
+    }
+    function startStepTimerByIndex(index) {
+      const minutes = stepTimerMinutes(index);
+      if (!(minutes > 0)) return;
+      const state = ensureStepTimer(index, minutes);
+      if (state.running) return;
+      if (state.done || state.remaining <= 0) { state.remaining = state.total; state.done = false; }
+      state.running = true;
+      if (state.handle) clearInterval(state.handle);
+      state.handle = setInterval(function () { tickStepTimer(index); }, 1000);
+      updateStepTimerUI(index);
+    }
+    function pauseStepTimer(index) {
+      const state = detailStepTimers[index];
+      if (!state || !state.running) return;
+      state.running = false;
+      if (state.handle) { clearInterval(state.handle); state.handle = null; }
+      updateStepTimerUI(index);
+    }
+    function toggleStepTimer(index) {
+      const state = detailStepTimers[index];
+      if (state && state.running) pauseStepTimer(index);
+      else startStepTimerByIndex(index);
+    }
+    function resetStepTimer(index) {
+      const minutes = stepTimerMinutes(index);
+      if (!(minutes > 0)) return;
+      const state = ensureStepTimer(index, minutes);
+      if (state.handle) { clearInterval(state.handle); state.handle = null; }
+      state.running = false;
+      state.done = false;
+      state.remaining = state.total;
+      updateStepTimerUI(index);
+    }
+    // Kept for any older caller: toggles start/pause for that step.
     function startStepTimer(btn, index, minutes) {
-      const old = detailStepTimers[index];
-      if (old && old.handle) clearInterval(old.handle);
-      const state = { remaining: Math.max(1, Math.round(minutes * 60)), handle: null };
-      detailStepTimers[index] = state;
-      const displayFor = function () { return document.querySelector('[data-timer-display="' + index + '"]'); };
-      const render = function () {
-        const display = displayFor();
-        if (display) display.textContent = state.remaining > 0 ? formatTimer(state.remaining) : 'Done ✓';
-        if (state.remaining <= 0) {
-          if (state.handle) clearInterval(state.handle);
-          state.handle = null;
-          const currentBtn = document.querySelector('[data-step-timer="' + index + '"]');
-          if (currentBtn) { currentBtn.disabled = false; currentBtn.textContent = '⏱ Start again'; }
-        }
-      };
-      btn.disabled = true;
-      btn.textContent = '⏱ Timer running';
-      render();
-      state.handle = setInterval(function () {
-        state.remaining--;
-        render();
-      }, 1000);
+      if (minutes !== undefined) ensureStepTimer(index, minutes);
+      toggleStepTimer(index);
     }
 
     function renderNutrition() {
@@ -7120,6 +8207,382 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         return '<p class="tip-item">' + escapeHtml(tip) + '</p>';
       }).join('');
     }
+
+    // ------------------------------------------------------------------
+    // MATCH REASONS, SHOPPING LIST, PRIVATE RATING/NOTES & COOKING MODE
+    // ------------------------------------------------------------------
+    function renderMatchCard() {
+      const card = document.getElementById('detailMatchCard');
+      const list = document.getElementById('detailMatchList');
+      if (!card || !list) return;
+      const reasons = (detailRecipe && Array.isArray(detailRecipe.matchReasons))
+        ? detailRecipe.matchReasons.filter(Boolean)
+        : [];
+      if (!reasons.length) {
+        card.hidden = true;
+        list.innerHTML = '';
+        return;
+      }
+      card.hidden = false;
+      list.innerHTML = reasons.map(function (r) {
+        return '<li>' + escapeHtml(r) + '</li>';
+      }).join('');
+    }
+
+    // ---- Shopping list (local-only, survives closing the recipe) ----
+    const SHOPPING_KEY = 'ruvia_shopping';
+    function getShoppingList() {
+      try {
+        const value = JSON.parse(localStorage.getItem(SHOPPING_KEY) || '[]');
+        return Array.isArray(value) ? value.filter(function (item) { return item && item.name; }) : [];
+      } catch (e) { return []; }
+    }
+    function saveShoppingList(list) {
+      try { localStorage.setItem(SHOPPING_KEY, JSON.stringify((list || []).slice(0, 100))); } catch (e) {}
+    }
+    function setShoppingStatus(message) {
+      const el = document.getElementById('shoppingStatus');
+      if (!el) return;
+      el.textContent = message || '';
+      if (message) setTimeout(function () { if (el.textContent === message) el.textContent = ''; }, 6000);
+    }
+    function updateShoppingCount() {
+      const countEl = document.getElementById('shoppingCount');
+      if (!countEl) return;
+      const list = getShoppingList();
+      const done = list.filter(function (item) { return item.checked; }).length;
+      countEl.textContent = list.length
+        ? list.length + (list.length === 1 ? ' item' : ' items') + (done ? ' · ' + done + ' done' : '')
+        : 'Empty';
+    }
+    function renderShoppingList() {
+      const wrap = document.getElementById('shoppingList');
+      updateShoppingCount();
+      if (!wrap) return;
+      const list = getShoppingList();
+      if (!list.length) {
+        wrap.innerHTML = '<p class="shopping-empty">Your shopping list is empty. Add the missing ingredients, or add the whole recipe above.</p>';
+        return;
+      }
+      wrap.innerHTML = list.map(function (item, idx) {
+        return '<div class="shopping-row' + (item.checked ? ' done' : '') + '">' +
+          '<label class="shopping-check"><input type="checkbox" data-shop-check="' + idx + '"' + (item.checked ? ' checked' : '') + ' aria-label="Mark ' + escapeHtml(item.name) + ' as bought" />' +
+          '<span class="shopping-name">' + escapeHtml(item.name) + '</span></label>' +
+          (item.recipe ? '<span class="shopping-for">' + escapeHtml(item.recipe) + '</span>' : '') +
+          '<span class="shopping-qty">' + escapeHtml(item.qty || '') + '</span>' +
+          '<button type="button" class="shopping-remove" data-shop-remove="' + idx + '" aria-label="Remove ' + escapeHtml(item.name) + ' from shopping list">×</button>' +
+          '</div>';
+      }).join('');
+      wrap.querySelectorAll('[data-shop-check]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const current = getShoppingList();
+          const item = current[parseInt(cb.dataset.shopCheck, 10)];
+          if (!item) return;
+          item.checked = cb.checked;
+          saveShoppingList(current);
+          const row = cb.closest('.shopping-row');
+          if (row) row.classList.toggle('done', cb.checked);
+          updateShoppingCount();
+        });
+      });
+      wrap.querySelectorAll('[data-shop-remove]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const current = getShoppingList();
+          const idx = parseInt(btn.dataset.shopRemove, 10);
+          if (!current[idx]) return;
+          const removed = current[idx].name;
+          current.splice(idx, 1);
+          saveShoppingList(current);
+          renderShoppingList();
+          setShoppingStatus('Removed ' + removed + ' from your shopping list.');
+        });
+      });
+    }
+    function addShoppingItems(mode) {
+      if (!detailRecipe) return;
+      const ratio = detailServings / detailBaseServings;
+      const list = getShoppingList();
+      const candidates = (detailRecipe.ingredients || []).filter(function (ing) {
+        return mode === 'all' ? true : !ing.have;
+      });
+      if (!candidates.length) {
+        const msg = mode === 'missing'
+          ? 'Nothing missing — you already have every ingredient for this recipe.'
+          : 'This recipe has no ingredients to add.';
+        setShoppingStatus(msg);
+        setShareStatus(msg);
+        return;
+      }
+      let added = 0;
+      let updated = 0;
+      const recipeLower = String(detailRecipe.name || '').toLowerCase();
+      candidates.forEach(function (ing) {
+        const key = recipeLower + '|' + String(ing.item || '').toLowerCase();
+        const existing = list.find(function (x) { return String(x.key || '').toLowerCase() === key; });
+        const qty = scaleQty(ing.quantity, ratio);
+        if (existing) {
+          existing.qty = qty;
+          existing.checked = false;
+          updated++;
+        } else {
+          list.push({ key: key, name: ing.item, qty: qty, recipe: detailRecipe.name, checked: false, addedAt: Date.now() });
+          added++;
+        }
+      });
+      saveShoppingList(list);
+      renderShoppingList();
+      const msg = added
+        ? 'Added ' + added + ' item' + (added === 1 ? '' : 's') + ' to your shopping list.'
+        : 'Updated ' + updated + ' item' + (updated === 1 ? '' : 's') + ' on your shopping list.';
+      setShoppingStatus(msg);
+      setShareStatus(msg);
+    }
+    async function copyShoppingList() {
+      const list = getShoppingList();
+      if (!list.length) {
+        setShoppingStatus('Your shopping list is empty — add some ingredients first.');
+        return;
+      }
+      const text = 'Ruvia shopping list\n\n' + list.map(function (item) {
+        return (item.checked ? '[x] ' : '[ ] ') + (item.qty && item.qty !== '—' ? item.qty + ' ' : '') + item.name +
+          (item.recipe ? ' — ' + item.recipe : '');
+      }).join('\n');
+      const ok = await copyText(text);
+      setShoppingStatus(ok ? 'Shopping list copied.' : 'Could not copy the list — please copy it manually.');
+    }
+    function clearShoppingList() {
+      const list = getShoppingList();
+      if (!list.length) {
+        setShoppingStatus('Your shopping list is already empty.');
+        return;
+      }
+      saveShoppingList([]);
+      renderShoppingList();
+      setShoppingStatus('Shopping list cleared.');
+    }
+
+    // ---- Private rating & cooking note (never uploaded, never public) ----
+    const RECIPE_NOTES_KEY = 'ruvia_notes';
+    function getRecipeNotesMap() {
+      try {
+        const value = JSON.parse(localStorage.getItem(RECIPE_NOTES_KEY) || '{}');
+        return (value && typeof value === 'object' && !Array.isArray(value)) ? value : {};
+      } catch (e) { return {}; }
+    }
+    function saveRecipeNotesMap(map) {
+      try { localStorage.setItem(RECIPE_NOTES_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function recipeNoteKey(name) { return String(name || '').trim().toLowerCase(); }
+    function readRecipeNote(name) {
+      const entry = getRecipeNotesMap()[recipeNoteKey(name)];
+      if (!entry) return { rating: 0, notes: '' };
+      return {
+        rating: Math.max(0, Math.min(5, parseInt(entry.rating, 10) || 0)),
+        notes: String(entry.notes || '')
+      };
+    }
+    function persistRecipeNote(name, rating, notes) {
+      const map = getRecipeNotesMap();
+      const key = recipeNoteKey(name);
+      if (!key) return;
+      const cleanNotes = String(notes || '').trim().slice(0, 1000);
+      if (!rating && !cleanNotes) delete map[key];
+      else map[key] = { rating: rating || 0, notes: cleanNotes, updatedAt: Date.now() };
+      saveRecipeNotesMap(map);
+    }
+    function paintRatingStars() {
+      document.querySelectorAll('#ratingStars [data-rating]').forEach(function (btn) {
+        const n = parseInt(btn.dataset.rating, 10);
+        const active = n <= detailPersonalRating;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', n === detailPersonalRating ? 'true' : 'false');
+      });
+      const status = document.getElementById('ratingStatus');
+      if (status) {
+        status.textContent = detailPersonalRating
+          ? 'Your rating: ' + detailPersonalRating + '/5 — saved only on this device.'
+          : 'Not rated yet.';
+      }
+      const clearBtn = document.getElementById('ratingClear');
+      if (clearBtn) clearBtn.hidden = !detailPersonalRating;
+    }
+    function renderPersonalNote() {
+      if (!detailRecipe) return;
+      const entry = readRecipeNote(detailRecipe.name);
+      detailPersonalRating = entry.rating;
+      paintRatingStars();
+      const textarea = document.getElementById('recipeNotes');
+      if (textarea) textarea.value = entry.notes || '';
+      const status = document.getElementById('notesStatus');
+      if (status) {
+        status.textContent = (entry.rating || entry.notes)
+          ? 'Loaded from this device.'
+          : 'Nothing saved yet — only you can see this.';
+      }
+    }
+    function persistCurrentNote(message) {
+      if (!detailRecipe) return;
+      const textarea = document.getElementById('recipeNotes');
+      const notes = textarea ? textarea.value : '';
+      persistRecipeNote(detailRecipe.name, detailPersonalRating, notes);
+      const status = document.getElementById('notesStatus');
+      if (status) {
+        const hasSomething = !!(detailPersonalRating || String(notes || '').trim());
+        status.textContent = message || (hasSomething ? 'Saved privately on this device.' : 'Nothing saved for this recipe.');
+      }
+    }
+    function setPersonalRating(value) {
+      if (!detailRecipe) return;
+      detailPersonalRating = Math.max(0, Math.min(5, parseInt(value, 10) || 0));
+      paintRatingStars();
+      const textarea = document.getElementById('recipeNotes');
+      persistRecipeNote(detailRecipe.name, detailPersonalRating, textarea ? textarea.value : '');
+      const status = document.getElementById('notesStatus');
+      if (status) {
+        status.textContent = detailPersonalRating
+          ? 'Rating saved privately on this device.'
+          : 'Rating cleared on this device.';
+      }
+    }
+
+    // ---- Distraction-free Cooking Mode ----
+    function getDetailSteps() {
+      return ((detailRecipe && detailRecipe.steps) || []).map(normalizeStep);
+    }
+    function renderCookModeTimer() {
+      if (!cookModeOpen) return;
+      const wrap = document.getElementById('cookModeTimerWrap');
+      if (!wrap) return;
+      const steps = getDetailSteps();
+      const step = steps[cookModeIndex];
+      if (!step || !(step.minutes > 0)) {
+        wrap.hidden = true;
+        wrap.classList.remove('running', 'done');
+        return;
+      }
+      wrap.hidden = false;
+      const state = ensureStepTimer(cookModeIndex, step.minutes);
+      const done = state.done || state.remaining <= 0;
+      const display = document.getElementById('cookModeTimerDisplay');
+      if (display) display.textContent = done ? 'Done ✓' : formatTimer(state.remaining);
+      const toggle = document.getElementById('cookModeTimerToggle');
+      if (toggle) {
+        toggle.textContent = state.running ? '⏸ Pause' : (done ? '↻ Start again' : (state.remaining < state.total ? '▶ Resume' : '▶ Start'));
+        toggle.setAttribute('aria-pressed', state.running ? 'true' : 'false');
+      }
+      const reset = document.getElementById('cookModeTimerReset');
+      if (reset) reset.disabled = !state.running && !done && state.remaining === state.total;
+      wrap.classList.toggle('running', state.running);
+      wrap.classList.toggle('done', done);
+    }
+    function renderCookMode() {
+      if (!cookModeOpen || !detailRecipe) return;
+      const steps = getDetailSteps();
+      if (!steps.length) { closeCookMode(false); return; }
+      if (cookModeIndex < 0) cookModeIndex = 0;
+      if (cookModeIndex >= steps.length) cookModeIndex = steps.length - 1;
+      const step = steps[cookModeIndex];
+      const done = detailDoneSteps.has(cookModeIndex);
+      const doneCount = detailDoneSteps.size;
+      const setText = function (id, text) { const el = document.getElementById(id); if (el) el.textContent = text; };
+      setText('cookModeRecipe', detailRecipe.name || 'Recipe');
+      setText('cookModeStepNum', String(cookModeIndex + 1).padStart(2, '0'));
+      setText('cookModeText', step.text || '');
+      setText('cookModeCount', 'Step ' + (cookModeIndex + 1) + ' of ' + steps.length + (doneCount ? ' · ' + doneCount + ' done' : ''));
+      const cue = document.getElementById('cookModeCue');
+      if (cue) {
+        cue.textContent = step.cue ? '👀 Look for: ' + step.cue : '';
+        cue.hidden = !step.cue;
+      }
+      const progress = document.getElementById('cookModeProgress');
+      if (progress) progress.style.width = Math.round(doneCount / steps.length * 100) + '%';
+      const prev = document.getElementById('cookModePrev');
+      const next = document.getElementById('cookModeNext');
+      if (prev) prev.disabled = cookModeIndex <= 0;
+      if (next) next.disabled = cookModeIndex >= steps.length - 1;
+      const doneBtn = document.getElementById('cookModeDone');
+      if (doneBtn) {
+        doneBtn.classList.toggle('done', done);
+        doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        doneBtn.textContent = done ? '✓ Step done' : 'Mark step done';
+      }
+      renderCookModeTimer();
+    }
+    function setCookModeIndex(index) {
+      const steps = getDetailSteps();
+      if (index < 0 || index >= steps.length) return;
+      cookModeIndex = index;
+      setCurrentStep(index);
+      renderCookMode();
+    }
+    function openCookMode() {
+      if (!detailRecipe || !getDetailSteps().length) return;
+      cookModeIndex = Math.max(0, Math.min(currentStep, getDetailSteps().length - 1));
+      cookModeOpen = true;
+      const overlay = document.getElementById('cookMode');
+      if (overlay) overlay.hidden = false;
+      document.body.classList.add('cooking-mode-open');
+      setCurrentStep(cookModeIndex);
+      renderCookMode();
+      const closeBtn = document.getElementById('cookModeClose');
+      if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+    }
+    function closeCookMode(restoreFocus) {
+      if (cookModeOpen) {
+        cookModeOpen = false;
+        const overlay = document.getElementById('cookMode');
+        if (overlay) overlay.hidden = true;
+        document.body.classList.remove('cooking-mode-open');
+      }
+      if (restoreFocus !== false) {
+        const btn = document.getElementById('detailCookModeBtn');
+        if (btn) { try { btn.focus(); } catch (e) {} }
+      }
+    }
+
+    // Bind new detail controls.
+    document.getElementById('detailCookModeBtn').addEventListener('click', openCookMode);
+    document.getElementById('cookModeClose').addEventListener('click', function () { closeCookMode(true); });
+    document.getElementById('cookModePrev').addEventListener('click', function () { setCookModeIndex(cookModeIndex - 1); });
+    document.getElementById('cookModeNext').addEventListener('click', function () { setCookModeIndex(cookModeIndex + 1); });
+    document.getElementById('cookModeDone').addEventListener('click', function () {
+      if (!detailRecipe) return;
+      setStepDone(cookModeIndex, !detailDoneSteps.has(cookModeIndex));
+    });
+    document.getElementById('cookModeTimerToggle').addEventListener('click', function () { toggleStepTimer(cookModeIndex); });
+    document.getElementById('cookModeTimerReset').addEventListener('click', function () { resetStepTimer(cookModeIndex); });
+
+    document.getElementById('detailShopMissingBtn').addEventListener('click', function () { addShoppingItems('missing'); });
+    document.getElementById('shoppingAddMissing').addEventListener('click', function () { addShoppingItems('missing'); });
+    document.getElementById('shoppingAddAll').addEventListener('click', function () { addShoppingItems('all'); });
+    document.getElementById('shoppingCopy').addEventListener('click', copyShoppingList);
+    document.getElementById('shoppingClear').addEventListener('click', clearShoppingList);
+
+    document.querySelectorAll('#ratingStars [data-rating]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setPersonalRating(btn.dataset.rating); });
+    });
+    document.getElementById('ratingClear').addEventListener('click', function () { setPersonalRating(0); });
+    document.getElementById('notesSaveBtn').addEventListener('click', function () {
+      if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
+      persistCurrentNote('Note saved privately on this device.');
+    });
+    (function bindRecipeNotesInput() {
+      const textarea = document.getElementById('recipeNotes');
+      if (!textarea) return;
+      textarea.addEventListener('input', function () {
+        const status = document.getElementById('notesStatus');
+        if (status) status.textContent = 'Saving…';
+        if (noteSaveTimer) clearTimeout(noteSaveTimer);
+        noteSaveTimer = setTimeout(function () {
+          noteSaveTimer = null;
+          persistCurrentNote('Saved privately on this device.');
+        }, 500);
+      });
+      textarea.addEventListener('blur', function () {
+        if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; }
+        persistCurrentNote('Saved privately on this device.');
+      });
+    })();
 
     // Servings + / - (checks are preserved because checked indices live in a Set)
     document.getElementById('servMinus').addEventListener('click', () => {
@@ -7282,6 +8745,8 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
 
     // Back + openers (generated cards + recent cards + Explore cards)
     function closeRecipeDetails(scrollToResults) {
+      if (noteSaveTimer) { clearTimeout(noteSaveTimer); noteSaveTimer = null; persistCurrentNote(''); }
+      if (cookModeOpen) closeCookMode(false);
       clearDetailTimers();
       document.getElementById('detailsView').classList.remove('open');
       document.body.classList.remove('viewing-details');
@@ -7305,8 +8770,14 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     document.getElementById('detailsBack').addEventListener('click', function () {
       closeRecipeDetails(true);
     });
-    // Esc also leaves the recipe view.
+    // Cooking mode keyboard shortcuts + Esc leaves the recipe view.
     document.addEventListener('keydown', function (e) {
+      if (cookModeOpen) {
+        if (e.key === 'Escape') { e.preventDefault(); closeCookMode(true); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); setCookModeIndex(cookModeIndex + 1); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setCookModeIndex(cookModeIndex - 1); return; }
+        return;
+      }
       if (e.key === 'Escape' && document.body.classList.contains('viewing-details')) {
         closeRecipeDetails(true);
       }
@@ -7318,6 +8789,9 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       origRender(recipes);
       resultsEl.querySelectorAll('[data-open-recipe]').forEach(b => b.addEventListener('click', () => {
         openRecipeDetails(lastGenerated[parseInt(b.dataset.openRecipe, 10)]);
+      }));
+      resultsEl.querySelectorAll('[data-regen-recipe]').forEach(b => b.addEventListener('click', () => {
+        regenerateRecipeAt(parseInt(b.dataset.regenRecipe, 10), b);
       }));
     };
     document.addEventListener('click', (e) => {
@@ -7333,6 +8807,7 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // Run everything when the page loads
     renderChips();
     initFilterButtons();
+    syncGoalToggles();
     renderSelectedChips();
     initExplore();
     bindCookbookActions();
@@ -7467,6 +8942,12 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         add('fat', grab(/fat[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
         add('fibre', grab(/(?:fibre|fiber)[^0-9]{0,15}(\d+(?:\.\d+)?)/i));
       }
+      // Per-serving sanity limits: drop absurd values rather than display them.
+      const limits = { calories: 4000, protein: 300, carbs: 700, fat: 300, fibre: 150 };
+      Object.keys(out).forEach(function (key) {
+        const max = limits[key];
+        if (max !== undefined && (out[key] < 0 || out[key] > max)) delete out[key];
+      });
       return Object.keys(out).length ? out : null;
     }
 
@@ -7501,40 +8982,103 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
 
     // Clean up one recipe object so the page always gets usable data,
     // even if the AI forgets a field or writes ingredients as plain text.
+    // Text is sanitised, times are made consistent, difficulty is
+    // canonicalised and nutrition stays estimate-only (missing stays missing).
     function normalizeRecipe(r) {
       if (!r || typeof r !== 'object' || !r.name) return null;
-      const ingredients = Array.isArray(r.ingredients) ? r.ingredients.map(function (i) {
-        if (typeof i === 'string') return { item: i, quantity: '', have: true };
+      const clean = function (value, maxLen) {
+        if (typeof sanitizeRecipeText === 'function') return sanitizeRecipeText(value, maxLen);
+        return String(value === null || value === undefined ? '' : value).replace(/\s+/g, ' ').trim().slice(0, maxLen || 400);
+      };
+      const name = clean(r.name, 140);
+      if (!name) return null;
+
+      const rawIngredients = Array.isArray(r.ingredients) ? r.ingredients : [];
+      const ingredients = rawIngredients.map(function (i) {
+        if (typeof i === 'string') return { item: clean(i, 120), quantity: '', have: true };
+        if (!i || typeof i !== 'object') return null;
         return {
-          item: String(i.item || i.name || ''),
-          quantity: String(i.quantity || i.amount || ''),
+          item: clean(i.item || i.name || i.ingredient || '', 120),
+          quantity: clean(i.quantity || i.amount || i.qty || '', 80),
           have: i.have !== false
         };
-      }).filter(function (i) { return i.item; }) : [];
-      const steps = Array.isArray(r.steps) ? r.steps.map(normalizeStep).filter(function (s) {
-        return s.text;
-      }) : [];
+      }).filter(function (i) { return i && i.item; }).slice(0, 30);
+
+      const steps = (Array.isArray(r.steps) ? r.steps : []).map(function (rawStep) {
+        const step = normalizeStep(rawStep);
+        return {
+          text: clean(step.text, 500),
+          minutes: Math.max(0, Math.min(180, parseInt(step.minutes, 10) || 0)),
+          cue: clean(step.cue, 140)
+        };
+      }).filter(function (s) { return s.text; }).slice(0, 20);
+
+      const stepTotal = steps.reduce(function (sum, s) { return sum + (s.minutes > 0 ? s.minutes : 0); }, 0);
+
+      // Make prep / cook / total consistent. If prep and cook are supplied,
+      // their sum is the total (so a too-small "totalTime" cannot hide a
+      // longer cook). Missing parts are derived from the estimate; we never
+      // claim lab-tested times.
+      let prepN = (typeof parseOptionalMinutes === 'function') ? parseOptionalMinutes(r.prepTime) : null;
+      let cookN = (typeof parseOptionalMinutes === 'function') ? parseOptionalMinutes(r.cookTime) : null;
+      let totalN = (typeof parseOptionalMinutes === 'function')
+        ? (parseOptionalMinutes(r.totalTime) || parseOptionalMinutes(r.time))
+        : null;
+      if (prepN && cookN) {
+        totalN = prepN + cookN;
+      } else if (!totalN) {
+        totalN = stepTotal || (prepN ? prepN + Math.max(1, Math.round(prepN * 1.5)) : (cookN ? cookN + Math.max(5, Math.round(cookN * 0.4)) : null));
+      }
+      if (totalN) {
+        totalN = Math.round(totalN);
+        if (!prepN && !cookN) {
+          prepN = Math.max(5, Math.round(totalN * 0.3));
+          cookN = Math.max(1, totalN - prepN);
+        } else if (!prepN) {
+          prepN = Math.max(1, totalN - cookN);
+        } else if (!cookN) {
+          cookN = Math.max(1, totalN - prepN);
+        }
+        prepN = Math.max(1, Math.round(prepN));
+        cookN = Math.max(1, Math.round(cookN));
+        if (prepN + cookN !== totalN) totalN = prepN + cookN;
+      }
+
       // How many people the written quantities are for (1-12, default 2).
       const servings = Math.max(1, Math.min(12, parseInt(r.servings, 10) || 2));
-      const tips = normalizeTips(r);
+      const tips = normalizeTips(r).map(function (tip) { return clean(tip, 400); }).filter(Boolean).slice(0, 3);
+
+      let difficulty = '';
+      if (typeof normalizeDifficultyValue === 'function') difficulty = normalizeDifficultyValue(r.difficulty || r.level, totalN);
+      else difficulty = clean(r.difficulty || r.level || '', 20);
+
+      const rawNutrition = normalizeNutrition(r.nutrition || r.estimatedNutrition || r.nutrients);
+      const subs = normalizeSubstitutions(r).map(function (s) {
+        return { from: clean(s.from, 80), to: clean(s.to, 80), note: clean(s.note, 240), qty: clean(s.qty, 60) };
+      }).filter(function (s) { return s.from && s.to; });
+
+      const image = (typeof r.image === 'string' && /^https?:\/\//i.test(r.image.trim())) ? r.image.trim().slice(0, 500) : '';
+
       return {
-        name: String(r.name),
-        time: String(r.time || ''),
-        style: String(r.style || ''),
+        name: name,
+        time: totalN ? totalN + ' min' : clean(r.time, 30),
+        style: clean(r.style, 60),
         servings: servings,
         ingredients: ingredients,
         steps: steps,
-        tip: tips[0] || String(r.tip || r.tipText || r.note || ''),
+        tip: tips[0] || clean(r.tip || r.tipText || r.note || '', 400),
         tips: tips,
-        cuisine: String(r.cuisine || r.category || ''),
-        difficulty: String(r.difficulty || r.level || ''),
-        prepTime: r.prepTime !== undefined && r.prepTime !== null ? String(r.prepTime) : '',
-        cookTime: r.cookTime !== undefined && r.cookTime !== null ? String(r.cookTime) : '',
-        totalTime: r.totalTime !== undefined && r.totalTime !== null ? String(r.totalTime) : '',
-        description: String(r.description || r.desc || ''),
-        image: String(r.image || ''),
-        nutrition: normalizeNutrition(r.nutrition || r.estimatedNutrition || r.nutrients),
-        substitutions: normalizeSubstitutions(r)
+        cuisine: clean(r.cuisine || r.category, 60),
+        difficulty: difficulty,
+        prepTime: prepN ? prepN + ' min' : '',
+        cookTime: cookN ? cookN + ' min' : '',
+        totalTime: totalN ? totalN + ' min' : '',
+        description: clean(r.description || r.desc, 600),
+        image: image,
+        nutrition: rawNutrition,
+        substitutions: subs,
+        source: String(r.source || ''),
+        matchReasons: Array.isArray(r.matchReasons) ? r.matchReasons.map(function (x) { return clean(x, 220); }).filter(Boolean).slice(0, 6) : []
       };
     }
 
@@ -7822,22 +9366,33 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
     // Pollinations free tier allows about 1 reply every 45 seconds per IP.
     // Respect it with a visible countdown instead of hammering the API.
     const FREE_AI_COOLDOWN_SECONDS = 45;
+    let freeCooldownUntil = 0;
+    let freeCooldownInterval = null;
+    function freeCooldownActive() { return Date.now() < freeCooldownUntil; }
 
     function startFreeAiCooldown(seconds) {
       const mainBtn = document.getElementById('getRecipesBtn');
       const mainLabel = document.getElementById('btnText');
       if (!mainBtn || !mainLabel) return;
+      if (freeCooldownInterval) { clearInterval(freeCooldownInterval); freeCooldownInterval = null; }
       let left = Math.max(1, Math.round(seconds));
+      freeCooldownUntil = Date.now() + left * 1000;
       mainBtn.disabled = true;
+      const freeBtn = document.getElementById('freeAiBtn');
+      if (freeBtn) freeBtn.disabled = true;
       const render = function () {
         mainLabel.textContent = '⏳ Free AI cooling down — ' + left + 's';
       };
       render();
-      const tick = setInterval(function () {
+      freeCooldownInterval = setInterval(function () {
         left--;
         if (left <= 0) {
-          clearInterval(tick);
+          clearInterval(freeCooldownInterval);
+          freeCooldownInterval = null;
+          freeCooldownUntil = 0;
           mainBtn.disabled = false;
+          const fb = document.getElementById('freeAiBtn');
+          if (fb) fb.disabled = false;
           mainLabel.textContent = defaultGetRecipesLabel();
         } else {
           render();
@@ -7845,20 +9400,100 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
       }, 1000);
     }
 
+    function freeRateLimitError(seconds) {
+      const e = new Error('Free AI allows about one request every 45 seconds to stay free for everyone.');
+      e.cooldown = true;
+      e.wait = seconds || FREE_AI_COOLDOWN_SECONDS;
+      return e;
+    }
+
+    // Ask the free AI for text. Try the normal POST route first, then a
+    // simple GET route in case POST is blocked on this network.
+    async function askFreeAI(prompt, signal) {
+      let res = null;
+      try {
+        res = await fetch('https://text.pollinations.ai/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: signal,
+          body: JSON.stringify({
+            model: 'openai',
+            temperature: 0.2,
+            max_tokens: 1500,
+            reasoning_effort: 'low',
+            messages: [
+              { role: 'system', content: 'You output only valid JSON.' },
+              { role: 'user', content: prompt }
+            ]
+          })
+        });
+      } catch (e) {
+        if (e && e.name === 'AbortError') throw e;
+        console.warn('Free AI POST blocked, trying GET route.', e);
+        res = null;
+      }
+
+      if (res) {
+        if (res.status === 402 || res.status === 429) {
+          let body = '';
+          try { body = await res.text(); } catch (e) {}
+          const m = String(body).match(/wait\s+(\d+)\s*second/i);
+          throw freeRateLimitError(m ? parseInt(m[1], 10) : FREE_AI_COOLDOWN_SECONDS);
+        }
+        if (res.ok) {
+          const data = await res.json();
+          const msg = data.choices && data.choices[0] && data.choices[0].message;
+          const text = msg ? (msg.content || '') : '';
+          const alt = msg ? (msg.reasoning || '') : '';
+          if (text || alt) return { text: text, alt: alt };
+        }
+        console.warn('Free AI POST failed, trying GET route. HTTP ' + res.status);
+      }
+
+      const getRes = await fetch(
+        'https://text.pollinations.ai/' + encodeURIComponent(prompt) + '?model=openai',
+        { signal: signal }
+      );
+      if (getRes.status === 402 || getRes.status === 429) {
+        let body = '';
+        try { body = await getRes.text(); } catch (e) {}
+        const m = String(body).match(/wait\s+(\d+)\s*second/i);
+        throw freeRateLimitError(m ? parseInt(m[1], 10) : FREE_AI_COOLDOWN_SECONDS);
+      }
+      if (!getRes.ok) {
+        throw new Error('Free AI is busy (HTTP ' + getRes.status + '). Please try again in a minute.');
+      }
+      return await getRes.text();
+    }
+
     async function getFreeRecipes() {
       commitPendingIngredient();
-      if (!ingredientsText) { showError('Please enter some ingredients first.'); return; }
+      if (!ingredientsText) {
+        activeGeneration = null;
+        showError('Please enter some ingredients first.');
+        return;
+      }
+      if (typeof freeCooldownActive === 'function' && freeCooldownActive()) {
+        const waitLeft = Math.max(1, Math.ceil((freeCooldownUntil - Date.now()) / 1000));
+        showNotice('Free AI is cooling down — about ' + waitLeft + 's left. You can still browse your cookbook and saved recipes meanwhile.');
+        return;
+      }
+      if (!activeGeneration) {
+        activeGeneration = { mode: 'batch', constraints: collectGenerationConstraints() };
+      }
+      const request = activeGeneration;
+      const constraints = request.constraints;
       const label = document.getElementById('freeAiBtnText');
       const btn = document.getElementById('freeAiBtn');
       const mainLabel = document.getElementById('btnText');
       const mainBtn = document.getElementById('getRecipesBtn');
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
       if (mainBtn) mainBtn.disabled = true;
-      label.textContent = '✨ Thinking...';
+      if (label) label.textContent = '✨ Thinking...';
       if (mainLabel) mainLabel.textContent = '✨ Thinking... (10–20 seconds)';
       errorBox.style.display = 'none';
       startCookingLoader();
-      // Keep old results on screen until new ones arrive.
+
       let uniqueItems = [];
       const controller = new AbortController();
       const timer = setTimeout(function () { controller.abort(); }, 90000);
@@ -7872,109 +9507,38 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
           const key = parts[i].toLowerCase();
           if (!seen[key]) { seen[key] = 1; unique.push(parts[i]); }
         }
-        const ingredients = unique.join(', ');
         uniqueItems = unique;
-        const filters = [
-          selectedDiet !== 'Any' ? 'diet ' + selectedDiet : '',
-          selectedTime !== 'Any' ? selectedTime : '',
-          selectedStyle !== 'Any' ? selectedStyle : '',
-          selectedCuisine !== 'Any' ? selectedCuisine : '',
-          selectedSpice !== 'Any' ? selectedSpice : '',
-          selectedMeal !== 'Any' ? selectedMeal : ''
-        ].filter(Boolean).join(', ');
-        // Complete-recipe prompt: every spice, salt, oil and water must be
-        // listed with a quantity. Still fits the free tier's 1,500-token cap.
-        const prompt = "Create 3 complete recipes using these ingredients: " + ingredients +
-          (filters ? ". Filters: " + filters : "") +
-          ". Make exactly " + selectedServings + " servings per recipe. " +
-          "Include EVERY ingredient the cook needs - including salt, oil, water and every spice (such as turmeric, cumin, chilli powder, garam masala) with an exact quantity. " +
-          "Use up to 9 ingredients per dish, most from the list. The user has basic spices at home, but they must still appear in the list. " +
-          "Reply with ONLY a JSON array. Each recipe: name, description (one short appetising sentence), time (like 25 min), prepTime, cookTime, totalTime, style, cuisine, difficulty, servings (number), " +
-          "ingredients (array of {item, quantity}), steps (exactly 5 objects with keys text (one clear action, max 18 words), minutes (whole number, 0 if instant), cue (what to look for, max 8 words)), " +
-          "nutrition (optional per-serving object {calories, protein, carbs, fat, fibre} - include only if you can estimate it confidently from the quantities, otherwise omit it completely and never invent numbers), " +
-          "substitutions (optional array of up to 2 {from, to, note}, only real useful swaps), tips (1-2 short, genuinely useful cooking tips). No other text.";
 
-        function rateLimitError(seconds) {
-          const e = new Error('Free AI allows about one request every 45 seconds to stay free for everyone.');
-          e.cooldown = true;
-          e.wait = seconds || FREE_AI_COOLDOWN_SECONDS;
-          return e;
-        }
+        const prompt = buildFreePrompt(constraints);
+        let accepted = null;
+        let rejectionInfo = '';
 
-        // Ask the free AI for text. Try the normal POST route first,
-        // then a simple GET route in case POST is blocked on this network.
-        async function askFreeAI() {
-          let res = null;
-          try {
-            res = await fetch('https://text.pollinations.ai/openai', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              signal: controller.signal,
-              body: JSON.stringify({
-                model: 'openai',
-                temperature: 0.2,
-                max_tokens: 1500,
-                reasoning_effort: 'low',
-                messages: [
-                  { role: 'system', content: 'You output only valid JSON.' },
-                  { role: 'user', content: prompt }
-                ]
-              })
-            });
-          } catch (e) {
-            if (e && e.name === 'AbortError') throw e;
-            console.warn('Free AI POST blocked, trying GET route.', e);
-            res = null;
-          }
-
-          if (res) {
-            if (res.status === 402 || res.status === 429) {
-              let body = '';
-              try { body = await res.text(); } catch (e) {}
-              const m = String(body).match(/wait\s+(\d+)\s*second/i);
-              throw rateLimitError(m ? parseInt(m[1], 10) : FREE_AI_COOLDOWN_SECONDS);
-            }
-            if (res.ok) {
-              const data = await res.json();
-              const msg = data.choices && data.choices[0] && data.choices[0].message;
-              const text = msg ? (msg.content || '') : '';
-              const alt = msg ? (msg.reasoning || '') : '';
-              if (text || alt) return { text: text, alt: alt };
-            }
-            console.warn('Free AI POST failed, trying GET route. HTTP ' + res.status);
-          }
-
-          // Fallback: simple GET endpoint returns the answer as plain text.
-          const getRes = await fetch(
-            'https://text.pollinations.ai/' + encodeURIComponent(prompt) + '?model=openai',
-            { signal: controller.signal }
-          );
-          if (getRes.status === 402 || getRes.status === 429) {
-            let body = '';
-            try { body = await getRes.text(); } catch (e) {}
-            const m = String(body).match(/wait\s+(\d+)\s*second/i);
-            throw rateLimitError(m ? parseInt(m[1], 10) : FREE_AI_COOLDOWN_SECONDS);
-          }
-          if (!getRes.ok) {
-            throw new Error('Free AI is busy (HTTP ' + getRes.status + '). Please try again in a minute.');
-          }
-          return await getRes.text();
-        }
-
-        let recipes = null;
         // Try twice: the free model sometimes returns broken JSON the first time.
-        for (let attempt = 1; attempt <= 2 && !recipes; attempt++) {
+        for (let attempt = 1; attempt <= 2 && !accepted; attempt++) {
           if (attempt > 1 && mainLabel) mainLabel.textContent = '✨ Answer was messy, trying again...';
-          const answer = await askFreeAI();
+          const answer = await askFreeAI(prompt, controller.signal);
           const text = typeof answer === 'string' ? answer : answer.text;
           const alt = typeof answer === 'string' ? '' : answer.alt;
-          recipes = parseRecipesSafe(text) || parseRecipesSafe(alt);
+          const raw = parseRecipesSafe(text) || parseRecipesSafe(alt);
+          if (!raw || !raw.length) continue;
+          const result = prepareGeneratedRecipes(raw, constraints, 'free-ai');
+          if (result.accepted.length) {
+            accepted = result.accepted;
+            break;
+          }
+          rejectionInfo = result.reasons.slice(0, 3).join(' | ');
         }
         clearTimeout(timer);
-        if (!recipes) throw new Error('Could not understand the Free AI answer (it gave messy data twice). Please try again — shorter ingredient list helps.');
-        recipes = markHaveFlags(recipes, uniqueItems);
-        incrementGenerations();
-        renderRecipes(recipes);
+
+        if (!accepted) {
+          const e = new Error(rejectionInfo
+            ? 'The AI recipes did not pass Ruvia\'s safety and preference checks: ' + rejectionInfo
+            : 'Could not understand the Free AI answer (it gave messy data twice). Please try again — shorter ingredient list helps.');
+          e.validationFailed = !!rejectionInfo;
+          throw e;
+        }
+
+        deliverGeneratedRecipes(accepted, 'free-ai');
         // Politely pause for the next free request.
         startFreeAiCooldown(FREE_AI_COOLDOWN_SECONDS);
         if (window.__ruviaKeyError) {
@@ -7987,18 +9551,20 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         let why;
         if (err && err.name === 'AbortError') why = 'Free AI took too long';
         else if (err && err.cooldown) why = 'Free AI is cooling down (one request every ~45 seconds)';
+        else if (err && err.validationFailed) why = 'Free AI recipes did not pass our safety and preference checks';
         else if (err && /Failed to fetch|Load failed|NetworkError/i.test(err.message || '')) why = 'The free AI service could not be reached';
         else why = 'Free AI is busy';
 
-        // Never leave the user with nothing: 3 quick recipes from their
-        // own ingredients, generated instantly on the device.
-        const local = buildLocalRecipes(uniqueItems);
+        // Never leave the user with nothing: on-device ideas from their own
+        // ingredients, checked against the same diet, avoid-list and safety
+        // rules (time/difficulty preferences are relaxed for these quick ideas).
+        const local = prepareGeneratedRecipes(buildLocalRecipes(uniqueItems), constraints, 'local', { relaxed: true }).accepted;
         window.__ruviaKeyError = false;
         if (local.length) {
-          renderRecipes(local);
-          showNotice(why + '. Here are 3 quick ideas from your ingredients instead — tap ✨ Get recipes again in a minute for fresh AI recipes.');
+          deliverGeneratedRecipes(local, 'local');
+          showNotice(why + '. Here are quick on-device ideas from your kitchen that fit your diet and avoid list instead — tap ✨ Get recipes again in a minute for fresh AI recipes.');
         } else {
-          showError("We couldn't get recipes from Free AI.\n" + why + '. Please enter a few ingredients and try again.');
+          showError("We couldn't get recipes that fit your ingredients and preferences.\n" + why + '.\nTry adding a few more ingredients, or loosen the diet / avoid list, then try again.');
         }
         if (err && err.cooldown) {
           startFreeAiCooldown(err.wait || FREE_AI_COOLDOWN_SECONDS);
@@ -8007,13 +9573,15 @@ For quantities, use grams for solids and ml for liquids, plus a household measur
         }
       } finally {
         stopCookingLoader();
-        btn.disabled = false;
-        label.textContent = '✨ Free AI — no key needed';
+        if (btn) btn.disabled = (typeof freeCooldownActive === 'function' && freeCooldownActive());
+        if (label) label.textContent = '✨ Free AI — no key needed';
+        if (activeGeneration === request) activeGeneration = null;
         if (mainBtn && !mainBtn.disabled && mainLabel) {
           mainLabel.textContent = defaultGetRecipesLabel();
         }
       }
     }
+
     document.getElementById('freeAiBtn').addEventListener('click', getFreeRecipes);
   </script>
 
