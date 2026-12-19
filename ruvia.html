@@ -3429,7 +3429,7 @@ body.cooking-mode-open{overflow:hidden}
             <span class="estimate-pill">Estimate</span>
           </div>
           <div class="nutrition-grid" id="nutritionGrid"></div>
-          <p class="disclaimer" id="nutritionNote">Only values provided by the AI are shown — nothing is invented.</p>
+          <p class="disclaimer" id="nutritionNote">Estimates appear only when the recipe provides values — nothing is invented.</p>
         </div>
 
         <div class="detail-card subs-card">
@@ -4844,6 +4844,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Italian', meals: ['lunch', 'dinner'], style: 'Pasta', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 98, added: 20260628,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 670, protein: 22, carbs: 78, fat: 31, fibre: 6 },
         ingredients: [
           { item: 'Spaghetti', quantity: '200 g', have: true },
           { item: 'Cherry tomatoes', quantity: '300 g', have: true },
@@ -4868,6 +4869,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Chinese', meals: ['lunch', 'dinner'], style: 'Stir-fry', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 10, totalTime: 20, popularity: 94, added: 20260625,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 410, protein: 14, carbs: 54, fat: 16, fibre: 3 },
         ingredients: [
           { item: 'Cooked cold rice', quantity: '2 cups', have: true },
           { item: 'Eggs', quantity: '2', have: true },
@@ -4892,6 +4894,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Indian', meals: ['dinner'], style: 'Curry', difficulty: 'Medium', servings: 3,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 97, added: 20260630,
         vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: false, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 310, protein: 17, carbs: 12, fat: 21, fibre: 3 },
         ingredients: [
           { item: 'Paneer', quantity: '250 g', have: false },
           { item: 'Onion', quantity: '1 large', have: true },
@@ -4917,6 +4920,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'French', meals: ['breakfast'], style: 'Breakfast', difficulty: 'Easy', servings: 1,
         prepTime: 5, cookTime: 10, totalTime: 15, popularity: 90, added: 20260620,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 270, protein: 19, carbs: 5, fat: 19, fibre: 1 },
         ingredients: [
           { item: 'Eggs', quantity: '3', have: true },
           { item: 'Red pepper', quantity: '½', have: true },
@@ -4939,6 +4943,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['lunch'], style: 'Bowl', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 92, added: 20260618,
         vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 620, protein: 22, carbs: 80, fat: 23, fibre: 15 },
         ingredients: [
           { item: 'Quinoa', quantity: '150 g', have: true },
           { item: 'Chickpeas', quantity: '1 can', have: true },
@@ -4963,6 +4968,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'French', meals: ['dinner'], style: 'Soup', difficulty: 'Medium', servings: 4,
         prepTime: 15, cookTime: 40, totalTime: 55, popularity: 82, added: 20260530,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 340, protein: 11, carbs: 31, fat: 18, fibre: 3 },
         ingredients: [
           { item: 'Onions', quantity: '4 large', have: true },
           { item: 'Butter', quantity: '30 g', have: true },
@@ -4987,6 +4993,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Japanese', meals: ['dinner'], style: 'Bowl', difficulty: 'Medium', servings: 2,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 93, added: 20260627,
         vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 680, protein: 38, carbs: 86, fat: 22, fibre: 7 },
         ingredients: [
           { item: 'Chicken thighs', quantity: '300 g', have: false },
           { item: 'Jasmine rice', quantity: '150 g', have: true },
@@ -5012,6 +5019,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Japanese', meals: ['dinner'], style: 'Noodles', difficulty: 'Medium', servings: 2,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 89, added: 20260622,
         vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 510, protein: 27, carbs: 60, fat: 21, fibre: 4 },
         ingredients: [
           { item: 'Ramen noodles', quantity: '2 portions', have: true },
           { item: 'White miso', quantity: '2 tbsp', have: false },
@@ -5037,6 +5045,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mexican', meals: ['dinner'], style: 'Tacos', difficulty: 'Easy', servings: 3,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 95, added: 20260626,
         vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 380, protein: 26, carbs: 31, fat: 17, fibre: 4 },
         ingredients: [
           { item: 'Chicken thighs', quantity: '350 g', have: false },
           { item: 'Corn tortillas', quantity: '6', have: false },
@@ -5061,6 +5070,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Chinese', meals: ['dinner'], style: 'Noodles', difficulty: 'Easy', servings: 2,
         prepTime: 5, cookTime: 10, totalTime: 15, popularity: 88, added: 20260629,
         vegetarian: true, vegan: true, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 380, protein: 12, carbs: 61, fat: 12, fibre: 4 },
         ingredients: [
           { item: 'Wheat noodles', quantity: '200 g', have: true },
           { item: 'Garlic', quantity: '4 cloves', have: true },
@@ -5084,6 +5094,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['dinner'], style: 'Grill', difficulty: 'Easy', servings: 4,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 86, added: 20260612,
         vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 260, protein: 40, carbs: 3, fat: 9, fibre: 1 },
         ingredients: [
           { item: 'Chicken breast', quantity: '500 g', have: false },
           { item: 'Greek yogurt', quantity: '4 tbsp', have: true },
@@ -5108,6 +5119,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Indian', meals: ['dinner'], style: 'Curry', difficulty: 'Easy', servings: 4,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 91, added: 20260624,
         vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 590, protein: 17, carbs: 78, fat: 28, fibre: 11 },
         ingredients: [
           { item: 'Chickpeas', quantity: '2 cans', have: true },
           { item: 'Coconut milk', quantity: '400 ml', have: true },
@@ -5133,6 +5145,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Thai', meals: ['dinner'], style: 'Noodles', difficulty: 'Medium', servings: 2,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 87, added: 20260610,
         vegetarian: false, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 590, protein: 33, carbs: 72, fat: 16, fibre: 4 },
         ingredients: [
           { item: 'Rice noodles', quantity: '150 g', have: false },
           { item: 'Prawns', quantity: '200 g', have: false },
@@ -5158,6 +5171,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Italian', meals: ['snack'], style: 'Starter', difficulty: 'Easy', servings: 4,
         prepTime: 10, cookTime: 5, totalTime: 15, popularity: 80, added: 20260615,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 310, protein: 8, carbs: 42, fat: 13, fibre: 4 },
         ingredients: [
           { item: 'Sourdough', quantity: '8 slices', have: false },
           { item: 'Ripe tomatoes', quantity: '4', have: true },
@@ -5180,6 +5194,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Italian', meals: ['dinner'], style: 'Rice', difficulty: 'Medium', servings: 4,
         prepTime: 10, cookTime: 30, totalTime: 40, popularity: 78, added: 20260528,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 450, protein: 12, carbs: 64, fat: 14, fibre: 2 },
         ingredients: [
           { item: 'Arborio rice', quantity: '300 g', have: false },
           { item: 'Vegetable stock', quantity: '1 litre', have: true },
@@ -5204,6 +5219,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'International', meals: ['breakfast', 'snack'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 84, added: 20260617,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 360, protein: 16, carbs: 52, fat: 10, fibre: 8 },
         ingredients: [
           { item: 'Rolled oats', quantity: '80 g', have: true },
           { item: 'Greek yogurt', quantity: '250 g', have: true },
@@ -5225,6 +5241,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['breakfast', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 83, added: 20260619,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 390, protein: 14, carbs: 54, fat: 12, fibre: 5 },
         ingredients: [
           { item: 'Greek yogurt', quantity: '300 g', have: true },
           { item: 'Granola', quantity: '80 g', have: true },
@@ -5246,6 +5263,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'French', meals: ['dessert'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 15, cookTime: 0, totalTime: 15, popularity: 83, added: 20260605,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 215, protein: 4, carbs: 29, fat: 13, fibre: 8 },
         ingredients: [
           { item: 'Ripe avocado', quantity: '1', have: true },
           { item: 'Cocoa powder', quantity: '3 tbsp', have: true },
@@ -5268,6 +5286,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Indian', meals: ['breakfast', 'lunch'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 8, cookTime: 12, totalTime: 20, popularity: 85, added: 20260621,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 560, protein: 25, carbs: 52, fat: 28, fibre: 5 },
         ingredients: [
           { item: 'Paneer', quantity: '200 g', have: false },
           { item: 'Onion', quantity: '1', have: true },
@@ -5291,6 +5310,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['lunch'], style: 'Wrap', difficulty: 'Medium', servings: 4,
         prepTime: 15, cookTime: 15, totalTime: 30, popularity: 81, added: 20260608,
         vegetarian: true, vegan: true, highProtein: true, healthy: true, budget: true, glutenFree: false, dairyFree: true,
+        nutrition: { calories: 530, protein: 21, carbs: 88, fat: 15, fibre: 12 },
         ingredients: [
           { item: 'Chickpeas', quantity: '2 cans', have: true },
           { item: 'Onion', quantity: '1 small', have: true },
@@ -5317,6 +5337,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Thai', meals: ['dinner'], style: 'Curry', difficulty: 'Medium', servings: 4,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 88, added: 20260623,
         vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 650, protein: 29, carbs: 55, fat: 36, fibre: 5 },
         ingredients: [
           { item: 'Chicken thigh', quantity: '500 g', have: false },
           { item: 'Green curry paste', quantity: '3 tbsp', have: false },
@@ -5342,6 +5363,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mexican', meals: ['breakfast'], style: 'Breakfast', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 79, added: 20260614,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 450, protein: 24, carbs: 55, fat: 15, fibre: 12 },
         ingredients: [
           { item: 'Eggs', quantity: '4', have: true },
           { item: 'Corn tortillas', quantity: '4', have: false },
@@ -5366,6 +5388,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'International', meals: ['dessert', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 3,
         prepTime: 15, cookTime: 0, totalTime: 15, popularity: 76, added: 20260607,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 360, protein: 7, carbs: 60, fat: 14, fibre: 9 },
         ingredients: [
           { item: 'Medjool dates', quantity: '200 g', have: true },
           { item: 'Cocoa powder', quantity: '3 tbsp', have: true },
@@ -5387,6 +5410,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['breakfast', 'lunch'], style: 'Skillet', difficulty: 'Easy', servings: 2,
         prepTime: 8, cookTime: 17, totalTime: 25, popularity: 91, added: 20260616,
         vegetarian: true, vegan: false, highProtein: true, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 410, protein: 22, carbs: 39, fat: 25, fibre: 11 },
         ingredients: [
           { item: 'Eggs', quantity: '4', have: true },
           { item: 'Cooked chickpeas', quantity: '1 cup', have: true },
@@ -5413,6 +5437,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Japanese', meals: ['dinner'], style: 'Glazed', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 92, added: 20260612,
         vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 560, protein: 36, carbs: 62, fat: 18, fibre: 4 },
         ingredients: [
           { item: 'Salmon fillets', quantity: '2', have: true },
           { item: 'White miso paste', quantity: '2 tbsp', have: true },
@@ -5439,6 +5464,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mediterranean', meals: ['lunch', 'dinner'], style: 'Bowl', difficulty: 'Medium', servings: 2,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 90, added: 20260611,
         vegetarian: false, vegan: false, highProtein: true, healthy: true, budget: false, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 670, protein: 38, carbs: 55, fat: 34, fibre: 8 },
         ingredients: [
           { item: 'Salmon fillets', quantity: '2', have: true },
           { item: 'Quinoa', quantity: '150 g', have: true },
@@ -5464,6 +5490,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Indian', meals: ['lunch', 'dinner'], style: 'Curry', difficulty: 'Easy', servings: 3,
         prepTime: 10, cookTime: 20, totalTime: 30, popularity: 89, added: 20260614,
         vegetarian: true, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 420, protein: 21, carbs: 20, fat: 29, fibre: 5 },
         ingredients: [
           { item: 'Paneer', quantity: '250 g cubed', have: true },
           { item: 'Green peas', quantity: '1 cup', have: true },
@@ -5490,6 +5517,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Mexican', meals: ['lunch', 'dinner'], style: 'Grilled', difficulty: 'Easy', servings: 3,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 88, added: 20260609,
         vegetarian: false, vegan: false, highProtein: true, healthy: false, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 390, protein: 33, carbs: 30, fat: 17, fibre: 3 },
         ingredients: [
           { item: 'Flank steak', quantity: '400 g', have: true },
           { item: 'Corn tortillas', quantity: '8 small', have: true },
@@ -5516,6 +5544,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Italian', meals: ['dessert'], style: 'Dessert', difficulty: 'Medium', servings: 4,
         prepTime: 25, cookTime: 5, totalTime: 30, popularity: 87, added: 20260608,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: false, glutenFree: false, dairyFree: false,
+        nutrition: { calories: 610, protein: 8, carbs: 55, fat: 39, fibre: 2 },
         ingredients: [
           { item: 'Ladyfinger biscuits', quantity: '200 g', have: false },
           { item: 'Mascarpone', quantity: '250 g', have: false },
@@ -5539,6 +5568,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'International', meals: ['lunch'], style: 'Raw bowl', difficulty: 'Easy', servings: 2,
         prepTime: 15, cookTime: 0, totalTime: 15, popularity: 85, added: 20260603,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 225, protein: 8, carbs: 23, fat: 13, fibre: 9 },
         ingredients: [
           { item: 'Carrots', quantity: '2', have: true },
           { item: 'Radishes', quantity: '6', have: true },
@@ -5565,6 +5595,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'Italian', meals: ['lunch', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 84, added: 20260606,
         vegetarian: true, vegan: false, highProtein: false, healthy: true, budget: false, glutenFree: true, dairyFree: false,
+        nutrition: { calories: 330, protein: 13, carbs: 15, fat: 25, fibre: 3 },
         ingredients: [
           { item: 'Ripe tomatoes', quantity: '3 large', have: true },
           { item: 'Fresh mozzarella', quantity: '1 ball', have: true },
@@ -5586,6 +5617,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'International', meals: ['breakfast', 'snack'], style: 'Blended', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 83, added: 20260602,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 250, protein: 5, carbs: 48, fat: 6, fibre: 11 },
         ingredients: [
           { item: 'Frozen strawberries', quantity: '250 g', have: true },
           { item: 'Banana', quantity: '2', have: true },
@@ -5607,6 +5639,7 @@ body.cooking-mode-open{overflow:hidden}
         cuisine: 'International', meals: ['breakfast', 'snack'], style: 'No-cook', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 81, added: 20260601,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
+        nutrition: { calories: 260, protein: 5, carbs: 60, fat: 5, fibre: 10 },
         ingredients: [
           { item: 'Ripe mango', quantity: '1', have: true },
           { item: 'Kiwi', quantity: '2', have: true },
@@ -7749,28 +7782,187 @@ body.cooking-mode-open{overflow:hidden}
       return total <= 15 ? 'Easy' : (total <= 35 ? 'Medium' : 'Hard');
     }
 
-    // Practical substitutions (general culinary knowledge, used only when the
-    // AI has not supplied recipe-specific swaps).
+    // Ingredient swaps are matched with ordered, whole-word rules so specific
+    // ingredients are handled before generic ones (for example "rice vinegar"
+    // never falls through to the rice rule, and "almond milk" never swaps to
+    // itself). AI recipes can still provide their own recipe-specific swaps.
     const SUBS = [
-      ['egg', 'flaxseed', '1 tbsp ground flax + 3 tbsp water per egg', 'More nutty, slightly denser texture.'],
-      ['butter', 'olive oil', 'same amount', 'Lighter, less creamy; fruitier flavour.'],
-      ['milk', 'almond milk', 'same amount', 'Lower fat, slightly sweet and thinner.'],
-      ['rice', 'quinoa', 'same amount', 'Nuttier, more protein, similar cooking time.'],
-      ['chicken', 'paneer', 'same amount', 'Vegetarian, softer texture, soaks up sauce well.'],
-      ['chicken', 'tofu', 'same amount', 'Milder flavour, absorbs spices well.'],
-      ['cheese', 'nutritional yeast', '2 tbsp', 'Cheesy flavour, less rich and salty.'],
-      ['cream', 'coconut milk', 'same amount', 'Richer and slightly sweet; best for curries.'],
-      ['sugar', 'honey', '3/4 amount', 'Sweeter and more floral; add at the end.'],
-      ['flour', 'cornflour', 'same amount', 'Gluten-free, gives a lighter, crispier result.']
+      { re: /\b(?:double|heavy|whipping)\s+cream\b/i, to: 'coconut cream or cashew cream', qty: 'same amount', note: 'Dairy-free and rich; add a splash of water if the sauce feels thick.' },
+      { re: /\bgreek\s+(?:yogurt|yoghurt)\b/i, to: 'skyr, labneh or thick coconut yogurt', qty: 'same amount', note: 'Keeps the creamy tang; coconut yogurt is dairy-free.' },
+      { re: /\balmond\s+milk\b/i, to: 'oat milk or soy milk', qty: 'same amount', note: 'Similar pour and mild sweetness; oat milk is closest in body.' },
+      { re: /\boat\s+milk\b/i, to: 'almond milk or soy milk', qty: 'same amount', note: 'Slightly thinner and nuttier; works in drinks, oats and batters.' },
+      { re: /\bsoy\s+milk\b/i, to: 'oat milk or almond milk', qty: 'same amount', note: 'Milder flavour; choose a barista-style plant milk for frothing.' },
+      { re: /\bcoconut\s+milk\b/i, to: 'cashew cream or oat cooking cream', qty: 'same amount', note: 'Dairy-free richness without coconut flavour; loosen with water as needed.' },
+      { re: /\brice\s+vinegar\b/i, to: 'white wine vinegar or lemon juice', qty: 'same amount', note: 'Sharper and less sweet; add a pinch of sugar if the dish needs balancing.' },
+      { re: /\bbalsamic\s+glaze\b/i, to: 'balsamic vinegar reduced with honey', qty: 'same amount', note: 'Simmer until syrupy and cool before drizzling.' },
+      { re: /\bbalsamic\s+vinegar\b/i, to: 'red wine vinegar or apple cider vinegar', qty: 'same amount', note: 'Tangier and less sweet; a pinch of sugar softens the edge.' },
+      { re: /\brice\s+noodles\b/i, to: 'wheat noodles or soba', qty: 'same amount', note: 'Cook until just tender; wheat and soba contain gluten.' },
+      { re: /\bramen\s+noodles\b/i, to: 'wheat noodles or soba', qty: 'same amount', note: 'Use fresh noodles if possible and rinse away excess starch.' },
+      { re: /\bwheat\s+noodles\b/i, to: 'rice noodles or soba', qty: 'same amount', note: 'Rice noodles are gluten-free and softer; soba is nutty and firm.' },
+      { re: /\bnoodles?\b/i, to: 'rice noodles or spaghetti', qty: 'same amount', note: 'Match the cooking time to the noodle you choose.' },
+      { re: /\bcooked\s+cold\s+rice\b/i, to: 'quinoa or leftover couscous', qty: 'same amount', note: 'Cold grains fry best; break up clumps before adding.' },
+      { re: /\bcooked\s+short[- ]grain\s+rice\b/i, to: 'cooked brown rice or quinoa', qty: 'same amount', note: 'Slightly firmer and nuttier; both work under a glaze.' },
+      { re: /\barborio\s+rice\b/i, to: 'carnaroli or short-grain pudding rice', qty: 'same amount', note: 'Starchy short-grain rice gives the creamiest risotto.' },
+      { re: /\bbasmati\s+rice\b/i, to: 'jasmine rice or long-grain rice', qty: 'same amount', note: 'Jasmine is softer and floral; long-grain stays separate.' },
+      { re: /\bjasmine\s+rice\b/i, to: 'basmati rice or long-grain rice', qty: 'same amount', note: 'Basmati is drier and more aromatic; rinse before cooking.' },
+      { re: /\brice\b/i, to: 'quinoa or bulgur wheat', qty: 'same amount (cooked)', note: 'Adjust liquid and cooking time to the grain you use.' },
+      { re: /\begg\s+yolks?\b/i, to: 'aquafaba (3 tbsp per yolk) or blended silken tofu', qty: 'see note', note: 'Best for binding and creamy desserts; texture may be slightly looser.' },
+      { re: /\beggs?\b/i, to: 'flax eggs (1 tbsp ground flax + 3 tbsp water per egg) or silken tofu', qty: '1 flax egg per egg', note: 'Rest the flax egg for 5 minutes; expect a slightly denser bake.' },
+      { re: /\bchicken\s+thighs?\b/i, to: 'chicken breast or firm tofu', qty: 'same amount', note: 'Breast cooks faster and is leaner; tofu makes it vegetarian.' },
+      { re: /\bchicken\s+breasts?\b/i, to: 'chicken thigh or firm tofu', qty: 'same amount', note: 'Thigh is juicier and needs a few extra minutes; tofu is meat-free.' },
+      { re: /\bchicken\b/i, to: 'firm tofu or chickpeas', qty: 'same amount', note: 'Press tofu dry and season well; chickpeas work in saucy dishes.' },
+      { re: /\b(?:prawns?|shrimp)\b/i, to: 'firm tofu or king oyster mushrooms', qty: 'same amount', note: 'Slice and sear until golden for a similar savoury bite.' },
+      { re: /\bsalmon(?:\s+fillets?)?\b/i, to: 'firm tofu steaks or trout fillets', qty: 'same amount', note: 'Tofu needs a little oil and a crisp sear; trout cooks faster.' },
+      { re: /\b(?:flank\s+)?steak\b/i, to: 'sliced chicken breast or portobello mushrooms', qty: 'same amount', note: 'Slice thinly against the grain; mushrooms are a meat-free option.' },
+      { re: /\bpaneer\b/i, to: 'firm tofu', qty: 'same amount', note: 'Press the tofu dry so it holds its shape and absorbs the spices.' },
+      { re: /\bfirm\s+tofu\b/i, to: 'paneer or tempeh', qty: 'same amount', note: 'Paneer is richer and holds shape; tempeh is nuttier and firmer.' },
+      { re: /\btofu\b/i, to: 'paneer or tempeh', qty: 'same amount', note: 'Both keep a firm bite in stir-fries and curries.' },
+      { re: /\bparmesan\b/i, to: 'nutritional yeast or pecorino', qty: 'same amount', note: 'Nutritional yeast is dairy-free and savoury; pecorino is sharper.' },
+      { re: /\bgruy[eè]re\b/i, to: 'Comté or Emmental', qty: 'same amount', note: 'Both melt smoothly with a similar nutty sweetness.' },
+      { re: /\bfresh\s+mozzarella\b/i, to: 'burrata or drained vegan mozzarella', qty: 'same amount', note: 'Burrata is creamier; pat vegan mozzarella dry before slicing.' },
+      { re: /\bmascarpone\b/i, to: 'cream cheese blended with a splash of cream', qty: 'same amount', note: 'Beat until smooth and spoonable; it will be a little tangier.' },
+      { re: /\bcheese\b/i, to: 'nutritional yeast or dairy-free cheese', qty: 'same amount', note: 'Meltability varies by brand; season to taste.' },
+      { re: /\bpeanut\s+butter\b/i, to: 'almond butter or sunflower seed butter', qty: 'same amount', note: 'Sunflower seed butter keeps it nut-free.' },
+      { re: /\bbutter\b/i, to: 'olive oil or coconut oil', qty: '¾ amount', note: 'Lighter and less creamy; fruitier with olive oil, sweeter with coconut.' },
+      { re: /\b(?:yogurt|yoghurt|curd)\b/i, to: 'dairy-free yogurt or sour cream', qty: 'same amount', note: 'Sour cream is richer; dairy-free yogurt is tangier and thinner.' },
+      { re: /\bmilk\b/i, to: 'oat milk or soy milk', qty: 'same amount', note: 'Use barista-style plant milk where foam or richness matters.' },
+      { re: /\bcream\b/i, to: 'coconut cream or evaporated milk', qty: 'same amount', note: 'Coconut cream is dairy-free; evaporated milk is lighter.' },
+      { re: /\bhoney\b/i, to: 'maple syrup or agave nectar', qty: 'same amount', note: 'Vegan-friendly and slightly less floral; add to taste.' },
+      { re: /\bmaple\s+syrup\b/i, to: 'honey or agave nectar', qty: 'same amount', note: 'Honey is floral; agave is milder and vegan.' },
+      { re: /\bcaster\s+sugar\b/i, to: 'granulated sugar or coconut sugar', qty: 'same amount', note: 'Granulated is closest for baking; coconut sugar is darker and caramel-like.' },
+      { re: /\bsugar\b/i, to: 'honey or maple syrup', qty: '¾ amount', note: 'Add a little at a time; liquid sweeteners brown faster.' },
+      { re: /\bplain\s+flour\b/i, to: 'all-purpose flour or 1:1 gluten-free flour blend', qty: 'same amount', note: 'Choose a blend with xanthan gum for baking.' },
+      { re: /\bflour\b/i, to: 'wholemeal flour or 1:1 gluten-free flour blend', qty: 'same amount', note: 'Wholemeal is nuttier and thirstier; add a splash more liquid if needed.' },
+      { re: /\bcocoa\s+powder\b/i, to: 'raw cacao powder or carob powder', qty: 'same amount', note: 'Cacao is fruitier; carob is naturally sweeter and caffeine-free.' },
+      { re: /\bsoy\s+sauce\b/i, to: 'tamari or coconut aminos', qty: 'same amount', note: 'Tamari is gluten-free soy; coconut aminos is soy-free and milder.' },
+      { re: /\bfish\s+sauce\b/i, to: 'light soy sauce with a squeeze of lime', qty: 'same amount', note: 'Salty and savoury; add lime for the missing tang. Use tamari for gluten-free.' },
+      { re: /\b(?:white\s+)?miso(?:\s+paste)?\b/i, to: 'yellow miso or white bean paste', qty: 'same amount', note: 'Yellow miso is stronger, so start with a little less; white bean paste is milder.' },
+      { re: /\bmirin\b/i, to: 'dry sherry or sweet marsala', qty: 'same amount', note: 'Both add sweetness and depth; a pinch of sugar helps if using dry sherry.' },
+      { re: /\btamarind\s+paste\b/i, to: 'lime juice with brown sugar', qty: 'see note', note: 'Use about 1 tbsp lime juice plus 1 tsp brown sugar per tbsp of tamarind.' },
+      { re: /\btomato\s+pur[eé]e\b/i, to: 'tomato paste thinned with water or passata', qty: 'same amount', note: 'Thin paste with water so it mixes evenly into the sauce.' },
+      { re: /\bchipotle\s+paste\b/i, to: 'chipotle in adobo blended smooth or smoked paprika + chilli powder', qty: 'same amount', note: 'The powder mix lacks heat; add cayenne if you want the kick.' },
+      { re: /\bgreen\s+curry\s+paste\b/i, to: 'red curry paste or curry powder + coconut milk', qty: 'same amount', note: 'Red paste is hotter and rounder; adjust chilli to taste.' },
+      { re: /\bcurry\s+paste\b/i, to: 'another colour curry paste or curry powder + coconut milk', qty: 'same amount', note: 'Heat levels vary; taste before adding more.' },
+      { re: /\bcurry\s+powder\b/i, to: 'garam masala + turmeric + cumin', qty: 'see note', note: 'Use equal parts garam masala and cumin with a pinch of turmeric.' },
+      { re: /\bgaram\s+masala\b/i, to: 'ground cumin + ground coriander + a pinch of cinnamon', qty: 'see note', note: 'Mix mostly cumin and coriander with a small pinch of cinnamon.' },
+      { re: /\bground\s+turmeric\b/i, to: 'mild curry powder or grated fresh turmeric', qty: 'same amount', note: 'Curry powder brings extra spices; use a light hand so it does not dominate.' },
+      { re: /\bground\s+cumin\b/i, to: 'ground coriander or ground caraway', qty: 'same amount', note: 'Coriander is warmer and milder; caraway is more peppery.' },
+      { re: /\bcumin\s+seeds\b/i, to: 'caraway seeds or fennel seeds', qty: 'same amount', note: 'Caraway is closest; fennel is sweeter, so use a little less.' },
+      { re: /\bground\s+coriander\b/i, to: 'ground cumin or ground caraway', qty: 'same amount', note: 'Cumin is earthier; caraway is sharper and more rye-like.' },
+      { re: /\bsmoked\s+paprika\b/i, to: 'sweet paprika with a pinch of smoked salt', qty: 'same amount', note: 'Restores the colour and smoke without the extra heat.' },
+      { re: /\bpaprika\b/i, to: 'smoked paprika or sweet chilli powder', qty: 'same amount', note: 'Smoked paprika adds depth; use less if you want it mild.' },
+      { re: /\bchill(?:i|e)\s+powder\b/i, to: 'cayenne pepper or paprika + a pinch of cumin', qty: 'half amount for cayenne', note: 'Cayenne is much hotter; add in stages and taste.' },
+      { re: /\bchill(?:i|e)\s+flakes\b/i, to: 'cayenne pepper or finely chopped fresh chilli', qty: 'half amount for cayenne', note: 'Fresh chilli is fruitier and less smoky.' },
+      { re: /\bchill(?:i|e)\s+oil\b/i, to: 'sesame oil mixed with chilli flakes', qty: 'same amount', note: 'Let the flakes steep for a few minutes for more heat.' },
+      { re: /\bgreen\s+chill(?:i|e)s?\b/i, to: 'jalapeño or serrano chilli', qty: 'same amount', note: 'Jalapeño is milder; serrano is closer in heat.' },
+      { re: /\bchill(?:i|e)s?\b/i, to: 'jalapeño or chilli flakes', qty: 'same amount', note: 'Use a pinch of flakes per fresh chilli and adjust to taste.' },
+      { re: /\bvanilla\s+extract\b/i, to: 'vanilla bean paste or vanilla sugar', qty: 'same amount', note: 'Paste adds seeds; use the same volume of vanilla sugar and adjust sweetness.' },
+      { re: /\bvegetable\s+stock\b/i, to: 'mushroom stock or vegetable bouillon', qty: 'same amount', note: 'Dissolve bouillon in water according to the packet.' },
+      { re: /\bchicken\s+stock\b/i, to: 'vegetable stock or mushroom stock', qty: 'same amount', note: 'Vegetable stock is lighter; mushroom stock adds savoury depth.' },
+      { re: /\bwhite\s+wine\b/i, to: 'extra vegetable stock with a squeeze of lemon', qty: 'same amount', note: 'Adds acidity without alcohol; reduce a little longer for depth.' },
+      { re: /\bsea\s+salt\b/i, to: 'kosher salt or table salt', qty: 'same amount; use less if fine', note: 'Fine salt dissolves faster and tastes saltier by volume.' },
+      { re: /\bsalt\b/i, to: 'sea salt or kosher salt', qty: 'same amount', note: 'Season gradually and taste as you go.' },
+      { re: /\bolive\s+oil\b/i, to: 'avocado oil or sunflower oil', qty: 'same amount', note: 'Neutral oils let the other flavours shine; avocado oil handles heat well.' },
+      { re: /\bsunflower\s+oil\b/i, to: 'olive oil or rapeseed oil', qty: 'same amount', note: 'Olive oil adds fruitiness; rapeseed stays neutral.' },
+      { re: /\bsesame\s+oil\b/i, to: 'walnut oil or peanut oil', qty: 'same amount', note: 'Less nutty; toast a few sesame seeds into the dish if you have them.' },
+      { re: /\boil\b/i, to: 'avocado oil or rapeseed oil', qty: 'same amount', note: 'Neutral oils work for frying, roasting and dressings.' },
+      { re: /\bvinegar\b/i, to: 'apple cider vinegar or lemon juice', qty: 'same amount', note: 'Both are bright and sharp; lemon is slightly fruitier.' },
+      { re: /\bpeanuts?\b/i, to: 'cashews or sunflower seeds', qty: 'same amount', note: 'Sunflower seeds keep it nut-free; toast either for more flavour.' },
+      { re: /\bflaked\s+almonds?\b/i, to: 'toasted coconut flakes or crushed cashews', qty: 'same amount', note: 'Toast lightly so the texture stays crisp.' },
+      { re: /\balmonds?\b/i, to: 'cashews or sunflower seeds', qty: 'same amount', note: 'Cashews are creamier; sunflower seeds are nut-free and crunchy.' },
+      { re: /\bpistachios?\b/i, to: 'cashews or pumpkin seeds', qty: 'same amount', note: 'Pumpkin seeds are nut-free and add a similar green colour.' },
+      { re: /\bdesiccated\s+coconut\b/i, to: 'finely chopped nuts or cocoa powder', qty: 'same amount', note: 'Nuts add crunch; cocoa powder gives a bittersweet dusting.' },
+      { re: /\btahini\b/i, to: 'peanut butter or sunflower seed butter', qty: 'same amount', note: 'Both are creamy and rich; loosen with water if needed.' },
+      { re: /\bpumpkin\s+seeds?\b/i, to: 'sunflower seeds or chopped almonds', qty: 'same amount', note: 'Toast lightly for extra crunch and flavour.' },
+      { re: /\bsesame\s+seeds?\b/i, to: 'hemp hearts or crushed peanuts', qty: 'same amount', note: 'Hemp hearts are softer; crushed peanuts add a nutty crunch.' },
+      { re: /\bchia\s+seeds?\b/i, to: 'ground flaxseed or basil seeds (sabja)', qty: 'same amount', note: 'Both thicken similarly; basil seeds need a few minutes to bloom.' },
+      { re: /\bchickpeas?\b/i, to: 'white beans or lentils', qty: 'same amount (drained)', note: 'White beans are creamier; lentils are earthier and cook quickly.' },
+      { re: /\b(?:red\s+|green\s+|brown\s+|black\s+)?lentils?\b/i, to: 'chickpeas or white beans', qty: 'same amount (cooked)', note: 'Chickpeas are firmer; white beans are creamier. Season to taste.' },
+      { re: /\bblack\s+beans\b/i, to: 'pinto beans or lentils', qty: 'same amount (drained)', note: 'Pinto beans are closest in texture; lentils are firmer and earthier.' },
+      { re: /\bgreen\s+beans?\b/i, to: 'mangetout or asparagus', qty: 'same amount', note: 'Both stay crisp-tender; asparagus needs a minute or two less.' },
+      { re: /\bbeans?\b/i, to: 'lentils or chickpeas', qty: 'same amount (cooked)', note: 'Use canned lentils or chickpeas for the quickest swap.' },
+      { re: /\b(?:frozen\s+|green\s+)?peas\b/i, to: 'edamame or sweetcorn', qty: 'same amount', note: 'Edamame is nuttier and higher in protein; sweetcorn is sweeter.' },
+      { re: /\bsweetcorn\b/i, to: 'frozen corn kernels or diced yellow pepper', qty: 'same amount', note: 'Yellow pepper adds sweetness but stays crunchier.' },
+      { re: /\bbeansprouts\b/i, to: 'shredded white cabbage or sliced water chestnuts', qty: 'same amount', note: 'Cabbage keeps the crunch; water chestnuts are sweeter and juicier.' },
+      { re: /\bspring\s+onions?\b/i, to: 'chives or shallots', qty: 'same amount', note: 'Chives are milder; use a little less shallot for the raw crunch.' },
+      { re: /\b(?:white\s+|red\s+)?onions?\b/i, to: 'shallots or leeks', qty: 'same amount', note: 'Shallots are sweeter and milder; leeks are gentler and need longer cooking.' },
+      { re: /\bginger-garlic\s+paste\b/i, to: 'fresh ginger + garlic or ready-made ginger paste', qty: '1 tsp per tbsp', note: 'Grate equal parts fresh ginger and garlic for the closest flavour.' },
+      { re: /\bground\s+ginger\b/i, to: 'fresh ginger or galangal', qty: '¼ tsp ground per 1 tbsp fresh', note: 'Fresh ginger is brighter and juicier.' },
+      { re: /\bginger\b/i, to: 'ground ginger or galangal', qty: '¼ tsp ground per thumb', note: 'Galangal is piney and citrusy; use a little less.' },
+      { re: /\bgarlic\b/i, to: 'garlic powder or shallots', qty: '⅛ tsp powder per clove', note: 'Shallots are milder and sweeter; powder is a quick pantry swap.' },
+      { re: /\bcherry\s+tomatoes\b/i, to: 'grape tomatoes or chopped regular tomatoes', qty: 'same amount', note: 'Chop regular tomatoes into similar-sized pieces so they cook evenly.' },
+      { re: /\bchopped\s+tomatoes\b/i, to: 'passata or crushed tomatoes', qty: 'same amount', note: 'Passata is smoother; crushed tomatoes have more texture.' },
+      { re: /\bripe\s+tomatoes\b/i, to: 'vine tomatoes or tinned plum tomatoes', qty: 'same amount', note: 'Tinned plum tomatoes are softer and juicier; drain if needed.' },
+      { re: /\btomato(?:es)?\b/i, to: 'tinned tomatoes or passata', qty: 'same amount', note: 'Tinned tomatoes are softer and more intense; passata is smooth.' },
+      { re: /\b(?:aubergine|eggplant)s?\b/i, to: 'zucchini or portobello mushrooms', qty: 'same amount', note: 'Zucchini is milder and softer; mushrooms add a savoury bite.' },
+      { re: /\bcucumbers?\b/i, to: 'celery or raw courgette', qty: 'same amount', note: 'Celery is crunchier and more savoury; courgette is milder.' },
+      { re: /\bcarrots?\b/i, to: 'parsnip or sweet potato', qty: 'same amount', note: 'Parsnip is sweeter and earthier; sweet potato is softer.' },
+      { re: /\btenderstem\s+broccoli\b/i, to: 'standard broccoli florets or asparagus', qty: 'same amount', note: 'Cut standard broccoli into slim florets so it cooks quickly.' },
+      { re: /\bbroccoli\b/i, to: 'cauliflower or green beans', qty: 'same amount', note: 'Cauliflower is milder; green beans stay snappy.' },
+      { re: /\b(?:baby\s+)?spinach\b/i, to: 'Swiss chard or kale', qty: 'same amount', note: 'Remove tough stems; both need an extra minute or two to wilt.' },
+      { re: /\bmixed\s+salad\s+leaves\b/i, to: 'rocket or baby spinach', qty: 'same amount', note: 'Rocket is peppery; baby spinach is milder and softer.' },
+      { re: /\bred\s+cabbage\b/i, to: 'white cabbage or shredded Brussels sprouts', qty: 'same amount', note: 'White cabbage is milder; Brussels sprouts add a nutty crunch.' },
+      { re: /\bcabbage\b/i, to: 'savoy cabbage or Brussels sprouts', qty: 'same amount', note: 'Savoy is tender and mild; shred sprouts finely for slaw.' },
+      { re: /\bradish(?:es)?\b/i, to: 'turnip or cucumber', qty: 'same amount', note: 'Turnip is peppery and firmer; cucumber is mild and juicy.' },
+      { re: /\bred\s+peppers?\b/i, to: 'yellow or orange peppers', qty: 'same amount', note: 'Sweeter and a little less smoky; colour is the only real difference.' },
+      { re: /\b(?:bell\s+)?peppers?\b/i, to: 'yellow pepper or courgette', qty: 'same amount', note: 'Courgette is softer and milder; use it where the pepper is cooked.' },
+      { re: /\bmixed\s+berries\b/i, to: 'chopped strawberries + blueberries', qty: 'same amount', note: 'Use whatever ripe berries you have and adjust sweetness to taste.' },
+      { re: /\bfrozen\s+strawberries\b/i, to: 'fresh strawberries or frozen raspberries', qty: 'same amount', note: 'Frozen raspberries are tarter and blend to a smoother texture.' },
+      { re: /\bstrawberr(?:y|ies)\b/i, to: 'raspberries or chopped peaches', qty: 'same amount', note: 'Raspberries are tarter; peaches are softer and sweeter.' },
+      { re: /\bblueberr(?:y|ies)\b/i, to: 'blackberries or raspberries', qty: 'same amount', note: 'Both are darker and tarter; adjust sweetener to taste.' },
+      { re: /\bbananas?\b/i, to: 'mango or unsweetened applesauce', qty: 'same amount', note: 'Mango is closest for smoothies; applesauce works in baking.' },
+      { re: /\bkiwis?\b/i, to: 'green grapes or honeydew melon', qty: 'same amount', note: 'Both are juicy and sweet-tart; melon is softer.' },
+      { re: /\b(?:ripe\s+)?mango(?:es)?\b/i, to: 'ripe peach or pineapple', qty: 'same amount', note: 'Peach is softer and floral; pineapple is brighter and tarter.' },
+      { re: /\b(?:ripe\s+)?avocados?\b/i, to: 'mashed banana or silken tofu', qty: 'same amount', note: 'Best in creamy desserts and dressings; texture will be a little looser.' },
+      { re: /\blemon(?:s|\s+juice)?\b/i, to: 'lime or white wine vinegar', qty: 'same amount; half for vinegar', note: 'Lime is closer in freshness; vinegar is sharper.' },
+      { re: /\blimes?(?:\s+juice)?\b/i, to: 'lemon or rice vinegar', qty: 'same amount; half for vinegar', note: 'Lemon is softer and more floral; vinegar is sharper.' },
+      { re: /\borange\s+juice\b/i, to: 'tangerine juice or pineapple juice with a splash of water', qty: 'same amount', note: 'Both are sweet and acidic; dilute pineapple juice to taste.' },
+      { re: /\bthai\s+basil\b/i, to: 'fresh basil or mint', qty: 'same amount', note: 'Regular basil is sweeter; mint is brighter and more cooling.' },
+      { re: /\bfresh\s+basil\b/i, to: 'Thai basil or mint', qty: 'same amount', note: 'Thai basil is anise-like; mint is fresher and sharper.' },
+      { re: /\bbasil\b/i, to: 'mint or oregano', qty: 'same amount', note: 'Mint is brighter; oregano is earthier and works in cooked dishes.' },
+      { re: /\b(?:fresh\s+)?parsley\b/i, to: 'coriander leaves or celery leaves', qty: 'same amount', note: 'Coriander is more citrusy; celery leaves are milder and savoury.' },
+      { re: /\b(?:fresh\s+coriander|coriander(?:\s+leaves)?)\b/i, to: 'fresh parsley or Thai basil', qty: 'same amount', note: 'Parsley is milder; Thai basil adds an anise note.' },
+      { re: /\b(?:fresh\s+)?mint\b/i, to: 'fresh basil or flat-leaf parsley', qty: 'same amount', note: 'Basil is sweeter; parsley is grassier and less cooling.' },
+      { re: /\b(?:fresh\s+)?dill\b/i, to: 'fennel fronds or fresh parsley', qty: 'same amount', note: 'Fennel fronds are closest; parsley is milder.' },
+      { re: /\b(?:fresh\s+)?thyme\b/i, to: 'oregano or marjoram', qty: 'same amount', note: 'Oregano is stronger; marjoram is sweeter and gentler.' },
+      { re: /\b(?:medjool\s+)?dates?\b/i, to: 'pitted dates or raisins', qty: 'same amount', note: 'Soak drier dates in warm water for a few minutes before blending.' },
+      { re: /\bgranola\b/i, to: 'toasted oats with nuts or muesli', qty: 'same amount', note: 'Muesli is less sweet; toast oats with a little honey for crunch.' },
+      { re: /\brolled\s+oats\b/i, to: 'spelt flakes or quick oats', qty: 'same amount', note: 'Quick oats cook faster and turn creamier.' },
+      { re: /\bsourdough\b/i, to: 'rustic white bread or wholemeal baguette', qty: 'same amount', note: 'Slice thick enough to hold the toppings without going soggy.' },
+      { re: /\bbaguette\b/i, to: 'ciabatta or sourdough', qty: 'same amount', note: 'Ciabatta is softer; sourdough is tangier and sturdier.' },
+      { re: /\bpita\s+bread\b/i, to: 'flatbread or tortilla', qty: 'same amount', note: 'Warm briefly so it folds without cracking.' },
+      { re: /\broti\b/i, to: 'wholewheat tortilla or pita bread', qty: 'same amount', note: 'Warm before serving so it stays flexible.' },
+      { re: /\bcorn\s+tortillas?\b/i, to: 'flour tortillas or lettuce wraps', qty: 'same amount', note: 'Flour tortillas are softer; lettuce wraps keep it light and gluten-free.' },
+      { re: /\btortillas?\b/i, to: 'pita bread or lettuce wraps', qty: 'same amount', note: 'Pita pockets are sturdier; lettuce wraps are fresher and lighter.' },
+      { re: /\bladyfingers?(?:\s+biscuits?)?\b/i, to: 'sponge fingers or sliced madeira cake', qty: 'same amount', note: 'Sponge fingers absorb coffee best; cake is softer and sweeter.' },
+      { re: /\bspaghetti\b/i, to: 'linguine or penne', qty: 'same amount', note: 'Linguine feels closest; penne traps chunky sauces well.' },
+      { re: /\bpasta\b/i, to: 'spaghetti or penne', qty: 'same amount', note: 'Match the shape to the sauce and cook until al dente.' },
+      { re: /\bquinoa\b/i, to: 'millet or buckwheat groats', qty: 'same amount (cooked)', note: 'Both are gluten-free and nutty; adjust cooking time to the grain.' },
+      { re: /\b(?:strong\s+)?espresso\b/i, to: 'strong instant coffee or cold brew concentrate', qty: 'same amount', note: 'Dissolve instant coffee in hot water and cool before using.' }
     ];
+
     function findSubs(ingredients) {
       const out = [];
+      const seen = {};
       (ingredients || []).forEach(function (ing) {
-        const name = String(ing.item || '').toLowerCase();
-        const hit = SUBS.find(function (s) { return name.indexOf(s[0]) >= 0; });
-        if (hit) out.push({ from: ing.item, to: hit[1], qty: hit[2], note: hit[3] });
+        const original = String(ing && (ing.item || ing.name) || '').trim();
+        const key = original.toLowerCase();
+        if (!key) return;
+        const hit = SUBS.find(function (rule) {
+          rule.re.lastIndex = 0;
+          if (!rule.re.test(key)) return false;
+          const target = String(rule.to || '').trim();
+          const targetKey = target.toLowerCase();
+          const primary = targetKey.split(/\s+or\s+/)[0].trim();
+          return targetKey && targetKey !== key && primary !== key;
+        });
+        if (!hit) return;
+        const dedupe = key + '→' + String(hit.to).toLowerCase();
+        if (seen[dedupe]) return;
+        seen[dedupe] = true;
+        out.push({ from: original, to: hit.to, qty: hit.qty, note: hit.note });
       });
-      return out.slice(0, 4);
+      return out.slice(0, 6);
     }
 
     function clearDetailTimers() {
@@ -8154,7 +8346,7 @@ body.cooking-mode-open{overflow:hidden}
       if (!present.length) {
         grid.innerHTML = '<div class="nutrition-unavailable"><b>No nutrition estimate provided</b>' +
           'This recipe did not include nutrition data, and Ruvia never invents values. ' +
-          'Only AI-provided estimates are shown.</div>';
+          'Estimates are shown only when the recipe or AI provides them.</div>';
         if (note) note.textContent = 'Nutrition data is unavailable for this recipe.';
         return;
       }
@@ -8162,7 +8354,12 @@ body.cooking-mode-open{overflow:hidden}
         const value = Math.round(Number(n[spec[0]]) * 10) / 10;
         return '<div class="nutri-box"><b>' + value + spec[2] + '</b><span>' + spec[1] + '</span></div>';
       }).join('');
-      if (note) note.textContent = 'Estimated by AI per serving — not laboratory-tested. Only values provided by the AI are shown.';
+      if (note) {
+        const fromAi = !!(detailRecipe && detailRecipe.source);
+        note.textContent = fromAi
+          ? 'Estimated by AI per serving — not laboratory-tested. Only values provided by the AI are shown.'
+          : 'Typical estimate per serving — not laboratory-tested. Actual values vary with brands, portion sizes and preparation.';
+      }
     }
 
     function renderSubs() {
@@ -8750,6 +8947,9 @@ body.cooking-mode-open{overflow:hidden}
       clearDetailTimers();
       document.getElementById('detailsView').classList.remove('open');
       document.body.classList.remove('viewing-details');
+      if (/^#recipe=/i.test(String(location.hash || ''))) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+      }
       if (scrollToResults !== false) {
         // Wait one frame so the homepage is visible before scrolling back.
         setTimeout(function () {
@@ -8818,6 +9018,56 @@ body.cooking-mode-open{overflow:hidden}
     switchCookbookTab('saved');
     renderCookbook();
     renderProfileStats();
+
+    // Shared recipe links: #recipe=<encoded recipe name>
+    // Resolution order: saved recipes → Explore collection → recent recipes → last generated results.
+    function recipeNameMatches(candidate, needle) {
+      return String((candidate && candidate.name) || '').trim().toLowerCase() === needle;
+    }
+    function resolveSharedRecipe(rawName) {
+      let name = String(rawName || '');
+      try { name = decodeURIComponent(name.replace(/\+/g, ' ')); } catch (err) {}
+      name = name.trim();
+      if (!name) return null;
+      const needle = name.toLowerCase();
+      const saved = getSavedRecipes().find(function (r) { return recipeNameMatches(r, needle); });
+      if (saved) return { recipe: saved, origin: 'cookbook' };
+      const explored = (EXPLORE_RECIPES || []).find(function (r) { return recipeNameMatches(r, needle); });
+      if (explored) return { recipe: explored, origin: 'explore' };
+      const recent = cookbookRecent().find(function (r) { return recipeNameMatches(r, needle); });
+      if (recent) return { recipe: recent, origin: 'cookbook' };
+      const generated = (lastGenerated || []).find(function (r) { return recipeNameMatches(r, needle); });
+      if (generated) return { recipe: generated, origin: 'generated' };
+      return null;
+    }
+    function openSharedRecipeFromHash() {
+      const hash = String(location.hash || '');
+      if (!/^#recipe=/i.test(hash)) return false;
+      let rawName = hash.slice('#recipe='.length);
+      let displayName = rawName;
+      try { displayName = decodeURIComponent(rawName.replace(/\+/g, ' ')); } catch (err) {}
+      displayName = String(displayName || '').trim();
+      if (!displayName) return false;
+      const match = resolveSharedRecipe(rawName);
+      if (!match) {
+        const shortName = displayName.length > 80 ? displayName.slice(0, 77) + '…' : displayName;
+        showNotice('The shared recipe “' + shortName + '” isn’t stored on this device and isn’t in Ruvia’s collection. Ask for the recipe text, or explore the curated recipes below.');
+        return false;
+      }
+      openRecipeDetails(match.recipe, match.origin, null);
+      return true;
+    }
+    function runSharedHashWhenReady() {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { openSharedRecipeFromHash(); }, { once: true });
+      } else {
+        openSharedRecipeFromHash();
+      }
+    }
+    window.addEventListener('hashchange', function () {
+      if (/^#recipe=/i.test(String(location.hash || ''))) runSharedHashWhenReady();
+    });
+    runSharedHashWhenReady();
 
     // ------------------------------------------------------------------
     // PREMIUM MOTION — scroll reveal, navbar elevation, gentle entrance
