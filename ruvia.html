@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF8F2" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light" />
-  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-sM+RV4VI0ecb4VtgGcu7JCvCUmEzbhvWYpLT79ragM0=' 'sha256-UHCTrb4LRhDEEKX5Edskxena323ZPs39dKRV8cPqGTU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-sQlqfcCUHIUWi25rgNkvHyT9dR0O7I/pHeHajZxgDTw=' 'sha256-UHCTrb4LRhDEEKX5Edskxena323ZPs39dKRV8cPqGTU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183D32'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23FAF8F2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://burst.shopifycdn.com" crossorigin />
@@ -750,6 +750,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
   font-family:'Fraunces',Georgia,serif;font-size:1.22rem;line-height:1.2;
   letter-spacing:-.02em;color:var(--forest);overflow-wrap:anywhere;
 }
+.explore-body h4 mark{background:rgba(217,130,91,.26);color:inherit;border-radius:4px;padding:0 2px}
 .explore-body p{font-size:.83rem;line-height:1.6;color:var(--muted);flex:1;overflow-wrap:anywhere}
 .explore-card-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;font-weight:700;color:#77807A}
 .explore-card-meta span{display:inline-flex;align-items:center;gap:4px}
@@ -1917,6 +1918,8 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     .explore-chip.cuisine[aria-pressed="true"],.explore-chip.meal[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--white)}
     .explore-chip.all[aria-pressed="true"]{background:var(--sage-soft);border-color:var(--sage);color:var(--forest)}
     .explore-chip.time[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#2A1309}
+    .explore-chip small{font-size:.62rem;font-weight:700;opacity:.62;margin-left:2px;font-variant-numeric:tabular-nums}
+    .explore-chip[aria-pressed="true"] small{opacity:.82}
 
     .explore-toolbar-meta{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);align-items:center;gap:10px}
     .explore-count{font-size:.8rem}
@@ -2112,6 +2115,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     [data-theme="dark"] .explore-empty{background:linear-gradient(180deg,#1B211D,#191F1B)}
     [data-theme="dark"] .explore-tag.gf{background:#332B17;color:#E8C77A}
     [data-theme="dark"] .explore-tag.df{background:#1C2A33;color:#9CC6DC}
+    [data-theme="dark"] .explore-body h4 mark{background:rgba(224,138,99,.3);color:inherit}
     [data-theme="dark"] .explore-filter-foot-clear{background:var(--white);border-color:var(--line)}
 
 
@@ -6504,6 +6508,30 @@ main#mainContent{display:block;min-width:0}
       return cat ? cat.label : '';
     }
 
+    // Every cuisine present in the hydrated catalog: curated tile order first,
+    // then any extra catalog cuisines (for example "International").
+    function exploreCuisineNames() {
+      const names = EXPLORE_CUISINES.map(function (c) { return c.name; });
+      (exploreCatalog || []).forEach(function (recipe) {
+        const name = recipe && recipe.cuisine;
+        if (name && names.indexOf(name) < 0) names.push(name);
+      });
+      return names;
+    }
+
+    function exploreCuisineCount(name) {
+      return (exploreCatalog || []).filter(function (r) { return r.cuisine === name; }).length;
+    }
+
+    // YYYYMMDD integer -> whole days since the epoch, so date windows such as
+    // "added in the last 7 days" still work across month and year boundaries.
+    function exploreAddedDay(value) {
+      const n = Number(value);
+      if (!isFinite(n) || n <= 0) return NaN;
+      const y = Math.floor(n / 10000), m = Math.floor(n / 100) % 100, d = n % 100;
+      return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    }
+
     function exploreIngredientNames(recipe) {
       return (recipe.ingredients || []).map(function (ing) {
         return typeof ing === 'string' ? ing : ((ing && (ing.item || ing.name)) || '');
@@ -6754,11 +6782,15 @@ main#mainContent{display:block;min-width:0}
 
     function exploreTrendingList() {
       if (!exploreCatalog.length) return [];
-      let newest = 0;
-      exploreCatalog.forEach(function (recipe) { if (typeof recipe.added === 'number' && recipe.added > newest) newest = recipe.added; });
-      const recent = exploreCatalog.filter(function (recipe) {
-        return typeof recipe.added === 'number' && recipe.added >= newest - 7;
+      let newestDay = NaN;
+      exploreCatalog.forEach(function (recipe) {
+        const day = exploreAddedDay(recipe.added);
+        if (isFinite(day) && (!isFinite(newestDay) || day > newestDay)) newestDay = day;
       });
+      const recent = isFinite(newestDay) ? exploreCatalog.filter(function (recipe) {
+        const day = exploreAddedDay(recipe.added);
+        return isFinite(day) && day >= newestDay - 7;
+      }) : [];
       const pool = recent.length >= 3 ? recent : exploreCatalog;
       return pool.slice().sort(function (a, b) {
         return (b.popularity - a.popularity) || (b.added - a.added);
@@ -6778,6 +6810,13 @@ main#mainContent{display:block;min-width:0}
       return !!(exploreState.query.trim() || exploreState.category || exploreState.cuisine ||
         exploreState.difficulty !== 'Any' || exploreState.sort !== 'popular' || exploreState.showAll ||
         Object.keys(f).some(function (key) { return f[key]; }));
+    }
+
+    // Only a hydrated catalog can become "ready". While hydrating it stays
+    // "loading", and after a hydration failure it keeps its "error" state so
+    // interactions never replace the retry panel with endless skeletons.
+    function exploreMarkReady() {
+      if (exploreHydrated) exploreState.status = 'ready';
     }
 
     function exploreFilterPanelCount() {
@@ -6811,7 +6850,7 @@ main#mainContent{display:block;min-width:0}
     // ------------------------------------------------------------------
     // Card & curated section markup
     // ------------------------------------------------------------------
-    function exploreCardHtml(recipe, compact) {
+    function exploreCardHtml(recipe, compact, highlightQuery) {
       const tags = [];
       if (recipe.vegan) tags.push({ label: 'Vegan', cls: 'vegan' });
       else if (recipe.vegetarian) tags.push({ label: 'Vegetarian', cls: '' });
@@ -6844,7 +6883,7 @@ main#mainContent{display:block;min-width:0}
         '</div>' +
         '<div class="explore-body">' +
           '<div class="explore-tags">' + tagHtml + '</div>' +
-          '<h4>' + escapeHtml(recipe.name) + '</h4>' +
+          '<h4>' + (highlightQuery ? exploreHighlightHtml(recipe.name, highlightQuery) : escapeHtml(recipe.name)) + '</h4>' +
           '<p>' + escapeHtml(recipe.description) + '</p>' +
           '<div class="explore-card-meta">' +
             '<span title="Preparation time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + prep + ' min prep</span>' +
@@ -6917,7 +6956,7 @@ main#mainContent{display:block;min-width:0}
       const wrap = document.getElementById('exploreCuisines');
       if (!wrap) return;
       wrap.innerHTML = EXPLORE_CUISINES.map(function (cuisine) {
-        const count = exploreCatalog.filter(function (r) { return r.cuisine === cuisine.name; }).length;
+        const count = exploreCuisineCount(cuisine.name);
         return '<button type="button" class="cuisine-tile" data-explore-cuisine="' + escapeHtml(cuisine.name) + '" aria-pressed="false" aria-label="Browse ' + escapeHtml(cuisine.name) + ' recipes (' + count + ')">' +
           '<img ' + responsiveImageAttrs(cuisine.image, {
             widths: [160, 320, 480], fallback: 320,
@@ -6946,10 +6985,13 @@ main#mainContent{display:block;min-width:0}
       }
       const cuisineWrap = document.getElementById('exploreCuisineChips');
       if (cuisineWrap) {
-        const names = EXPLORE_CUISINES.map(function (c) { return c.name; });
         cuisineWrap.innerHTML = '<button type="button" class="explore-chip all" data-explore-cuisine-all aria-pressed="true">All</button>' +
-          names.map(function (name) {
-            return '<button type="button" class="explore-chip cuisine" data-explore-cuisine="' + escapeHtml(name) + '" aria-pressed="false">' + escapeHtml(name) + '</button>';
+          exploreCuisineNames().map(function (name) {
+            const count = exploreCuisineCount(name);
+            const unit = count === 1 ? ' recipe' : ' recipes';
+            return '<button type="button" class="explore-chip cuisine" data-explore-cuisine="' + escapeHtml(name) +
+              '" aria-pressed="false" aria-label="' + escapeHtml(name + ' — ' + count + unit) + '">' +
+              escapeHtml(name) + ' <small aria-hidden="true">' + count + '</small></button>';
           }).join('');
       }
       const mealWrap = document.getElementById('exploreMealChips');
@@ -7168,7 +7210,7 @@ main#mainContent{display:block;min-width:0}
         }
 
         exploreResults.setAttribute('aria-busy', 'false');
-        exploreResults.innerHTML = visibleResults.map(function (r) { return exploreCardHtml(r, false); }).join('');
+        exploreResults.innerHTML = visibleResults.map(function (r) { return exploreCardHtml(r, false, exploreState.query); }).join('');
         enhanceExploreImages(exploreResults);
 
         if (exploreLoadMore) {
@@ -7200,13 +7242,36 @@ main#mainContent{display:block;min-width:0}
     // ------------------------------------------------------------------
     // Search suggestions (live, built only from the real catalog)
     // ------------------------------------------------------------------
+    // Highlights every search token inside a label (not just the full phrase),
+    // merging overlaps so multi-word queries highlight each matched word.
     function exploreHighlightHtml(text, query) {
       const raw = String(text || '');
-      const q = String(query || '').trim();
-      if (!q) return escapeHtml(raw);
-      const idx = raw.toLowerCase().indexOf(q.toLowerCase());
-      if (idx < 0) return escapeHtml(raw);
-      return escapeHtml(raw.slice(0, idx)) + '<mark>' + escapeHtml(raw.slice(idx, idx + q.length)) + '</mark>' + escapeHtml(raw.slice(idx + q.length));
+      const tokens = exploreNormalize(query).split(' ').filter(Boolean);
+      if (!tokens.length) return escapeHtml(raw);
+      const lower = raw.toLowerCase();
+      const marks = [];
+      tokens.forEach(function (token) {
+        let from = 0, idx;
+        while ((idx = lower.indexOf(token, from)) >= 0) {
+          marks.push([idx, idx + token.length]);
+          from = idx + token.length;
+        }
+      });
+      if (!marks.length) return escapeHtml(raw);
+      marks.sort(function (a, b) { return (a[0] - b[0]) || (b[1] - a[1]); });
+      const merged = [];
+      marks.forEach(function (m) {
+        const last = merged[merged.length - 1];
+        if (last && m[0] <= last[1]) last[1] = Math.max(last[1], m[1]);
+        else merged.push([m[0], m[1]]);
+      });
+      let html = '';
+      let cursor = 0;
+      merged.forEach(function (m) {
+        html += escapeHtml(raw.slice(cursor, m[0])) + '<mark>' + escapeHtml(raw.slice(m[0], m[1])) + '</mark>';
+        cursor = m[1];
+      });
+      return html + escapeHtml(raw.slice(cursor));
     }
 
     function getExploreSuggestions(query) {
@@ -7231,10 +7296,10 @@ main#mainContent{display:block;min-width:0}
       EXPLORE_CATEGORIES.forEach(function (cat) {
         if (exploreNormalize(cat.label).indexOf(q) >= 0) add('category', cat.label, 'Browse category', 'category', cat.id, '🍳');
       });
-      EXPLORE_CUISINES.forEach(function (cuisine) {
-        if (exploreNormalize(cuisine.name).indexOf(q) >= 0) {
-          const count = exploreCatalog.filter(function (r) { return r.cuisine === cuisine.name; }).length;
-          add('cuisine', cuisine.name, 'Cuisine · ' + count + ' recipe' + (count === 1 ? '' : 's'), 'cuisine', cuisine.name, '🌍');
+      exploreCuisineNames().forEach(function (name) {
+        if (exploreNormalize(name).indexOf(q) >= 0) {
+          const count = exploreCuisineCount(name);
+          add('cuisine', name, 'Cuisine · ' + count + ' recipe' + (count === 1 ? '' : 's'), 'cuisine', name, '🌍');
         }
       });
       const ingredientCounts = {};
@@ -7316,7 +7381,7 @@ main#mainContent{display:block;min-width:0}
         if (exploreSearchInput) exploreSearchInput.value = exploreState.query;
         if (exploreToolSearch) exploreToolSearch.value = exploreState.query;
       } else if (item.action === 'cuisine') {
-        const cuisine = pickAllowed(item.value, EXPLORE_CUISINES.map(function (c) { return c.name; }), '');
+        const cuisine = pickAllowed(item.value, exploreCuisineNames(), '');
         if (!cuisine) return;
         exploreState.query = '';
         exploreState.cuisine = cuisine;
@@ -7341,7 +7406,7 @@ main#mainContent{display:block;min-width:0}
       }
       exploreState.showAll = true;
       exploreState.limit = EXPLORE_PAGE_SIZE;
-      exploreState.status = 'ready';
+      exploreMarkReady();
       hideExploreSuggestions();
       renderExplore();
       scrollToExploreResults();
@@ -7392,7 +7457,7 @@ main#mainContent{display:block;min-width:0}
       clearTimeout(exploreSearchTimer);
       exploreSearchTimer = null;
       if (resetLimit !== false) exploreState.limit = EXPLORE_PAGE_SIZE;
-      exploreState.status = 'ready';
+      exploreMarkReady();
       renderExplore();
     }
 
@@ -7401,7 +7466,7 @@ main#mainContent{display:block;min-width:0}
       exploreSearchTimer = null;
       exploreState.query = sanitizeDraft(value, RUviaLimits.query);
       exploreState.limit = EXPLORE_PAGE_SIZE;
-      exploreState.status = 'ready';
+      exploreMarkReady();
       if (exploreSearchInput) exploreSearchInput.value = exploreState.query;
       if (exploreToolSearch) exploreToolSearch.value = exploreState.query;
       hideExploreSuggestions();
@@ -7411,20 +7476,22 @@ main#mainContent{display:block;min-width:0}
     function queueExploreSearch(value) {
       const next = sanitizeDraft(value, RUviaLimits.query);
       clearTimeout(exploreSearchTimer);
+      exploreSearchTimer = null;
       exploreState.query = next;
       exploreState.limit = EXPLORE_PAGE_SIZE;
       if (exploreSearchInput && exploreSearchInput.value !== next) exploreSearchInput.value = next;
       if (exploreToolSearch && exploreToolSearch.value !== next) exploreToolSearch.value = next;
+      // Before hydration finishes (or after it failed) keep the query only:
+      // loadExplore() renders it on success, and a failure keeps its retry
+      // panel instead of switching to a loading state that never resolves.
+      if (!exploreHydrated) return;
       if (!next.trim()) {
-        exploreSearchTimer = null;
         exploreState.status = 'ready';
         renderExplore();
         return;
       }
       exploreState.status = 'loading';
-      if (exploreHydrated) {
-        renderExploreSearching('Searching recipes…');
-      }
+      renderExploreSearching('Searching recipes…');
       exploreSearchTimer = setTimeout(function () {
         exploreSearchTimer = null;
         exploreState.status = 'ready';
@@ -7449,7 +7516,7 @@ main#mainContent{display:block;min-width:0}
       exploreState.sort = 'popular';
       exploreState.showAll = false;
       exploreState.limit = EXPLORE_PAGE_SIZE;
-      exploreState.status = 'ready';
+      exploreMarkReady();
       exploreState.filters = defaultExploreFilters();
       if (exploreSearchInput) exploreSearchInput.value = '';
       if (exploreToolSearch) exploreToolSearch.value = '';
@@ -7528,9 +7595,15 @@ main#mainContent{display:block;min-width:0}
       const retry = e.target.closest('[data-explore-retry]');
       if (retry) { retryExplore(retry.dataset.exploreRetry); return; }
       if (e.target.closest('[data-explore-loadmore]')) {
+        const previouslyShown = exploreState.limit;
         exploreState.limit += EXPLORE_PAGE_SIZE;
-        exploreState.status = 'ready';
+        exploreMarkReady();
         renderExplore();
+        // Keep keyboard focus after the Load More button is replaced: move it to
+        // the first newly revealed recipe card.
+        const cards = exploreResults ? exploreResults.querySelectorAll('.explore-card') : [];
+        const nextCard = cards[Math.min(previouslyShown, cards.length - 1)];
+        if (nextCard && typeof nextCard.focus === 'function') nextCard.focus({ preventScroll: true });
         return;
       }
       if (e.target.closest('[data-explore-cuisine-all]')) { exploreState.cuisine = null; commitExploreChange(); return; }
@@ -7559,7 +7632,7 @@ main#mainContent{display:block;min-width:0}
       }
       const cuisine = e.target.closest('[data-explore-cuisine]');
       if (cuisine) {
-        const name = pickAllowed(cuisine.dataset.exploreCuisine, EXPLORE_CUISINES.map(function (c) { return c.name; }), '');
+        const name = pickAllowed(cuisine.dataset.exploreCuisine, exploreCuisineNames(), '');
         if (!name) return;
         exploreState.cuisine = exploreState.cuisine === name ? null : name;
         commitExploreChange();
