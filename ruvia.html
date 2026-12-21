@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF8F2" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light" />
-  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-q9GyXhIrrAmemSBWNl6/UiQk66kaZgOnn6t9ULr4Zp0=' 'sha256-1qa/ghvtk1IAGhLd2+47J/swUUUP5+ZkUVcJOyZtOdI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-OimdMaHpx+FR7HEfdecGC2gebaadFqy1nzXYJIADkEo=' 'sha256-1qa/ghvtk1IAGhLd2+47J/swUUUP5+ZkUVcJOyZtOdI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183D32'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23FAF8F2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <title>Ruvia — Fridge to Recipe</title>
@@ -2912,7 +2912,11 @@ main#mainContent{display:block;min-width:0}
           </div>
           <div class="explore-filter-row">
             <span class="explore-filter-label">Dietary</span>
-            <div class="explore-chips" id="exploreFilters" role="group" aria-label="Dietary, time and budget filters"></div>
+            <div class="explore-chips" id="exploreFilters" role="group" aria-label="Dietary and budget filters"></div>
+          </div>
+          <div class="explore-filter-row">
+            <span class="explore-filter-label">Cooking time</span>
+            <div class="explore-chips" id="exploreTimeChips" role="group" aria-label="Filter by cooking time"></div>
           </div>
           <div class="explore-filter-foot">
             <button type="button" class="explore-filter-foot-clear" id="exploreFilterClear">Clear all</button>
@@ -2935,7 +2939,7 @@ main#mainContent{display:block;min-width:0}
       </div>
       <div class="explore-grid" id="exploreResults" aria-live="polite" aria-busy="false" tabindex="-1"></div>
       <div class="explore-loadmore" id="exploreLoadMore" hidden></div>
-      <noscript><p class="explore-nojs">Recipe search, filters and the curated collection need JavaScript. Please enable JavaScript in your browser to explore Ruvia’s recipes.</p></noscript>
+      <noscript id="exploreNojsFallback"><p class="explore-nojs">Recipe search, filters and the curated collection need JavaScript. Please enable JavaScript in your browser to explore Ruvia’s recipes.</p></noscript>
 
       <div class="explore-state-slot" id="exploreHydrateError" role="alert" hidden></div>
 
@@ -6426,6 +6430,14 @@ main#mainContent{display:block;min-width:0}
       return words.join(' ');
     }
 
+    function exploreSearchCategoryText(recipe) {
+      return EXPLORE_CATEGORIES.filter(function (cat) {
+        return exploreCategoryMatch(recipe, cat.id);
+      }).map(function (cat) {
+        return [cat.id, cat.label, cat.note].join(' ');
+      }).join(' ');
+    }
+
     function exploreSearchText(recipe) {
       const mealsText = (recipe.meals || []).map(function (meal) {
         if (meal === 'snack') return 'snack snacks';
@@ -6433,8 +6445,9 @@ main#mainContent{display:block;min-width:0}
         return meal;
       }).join(' ');
       return exploreNormalize([
-        recipe.name, recipe.description, recipe.cuisine, recipe.style,
+        recipe.name, recipe.description, recipe.cuisine, recipe.style, recipe.difficulty,
         mealsText,
+        exploreSearchCategoryText(recipe),
         exploreIngredientNames(recipe).join(' '),
         exploreFlagWords(recipe)
       ].join(' '));
@@ -6494,6 +6507,14 @@ main#mainContent{display:block;min-width:0}
       });
     }
 
+    // The <noscript> fallback is real markup for JavaScript-disabled browsers.
+    // It is only removed from the live DOM after the catalog hydrates and the
+    // Explore UI renders successfully — never as a way to hide a failure.
+    function removeExploreFallback() {
+      const fallback = document.getElementById('exploreNojsFallback');
+      if (fallback && fallback.parentNode) fallback.parentNode.removeChild(fallback);
+    }
+
     function loadExplore() {
       hideExploreSuggestions();
       hydrateExploreCatalog().then(function (ok) {
@@ -6504,6 +6525,7 @@ main#mainContent{display:block;min-width:0}
         renderExploreFilters();
         renderExploreCurated();
         renderExplore();
+        removeExploreFallback();
       });
     }
 
@@ -6813,12 +6835,20 @@ main#mainContent{display:block;min-width:0}
       }).join('');
     }
 
+    function exploreFilterChipHtml(filter) {
+      return '<button type="button" class="explore-chip' + (filter.time ? ' time' : '') + '" data-explore-filter="' + filter.key + '" aria-pressed="false">' + escapeHtml(filter.label) + '</button>';
+    }
+
     function renderExploreFilters() {
       const wrap = document.getElementById('exploreFilters');
       if (wrap) {
-        wrap.innerHTML = EXPLORE_FILTERS.map(function (filter) {
-          return '<button type="button" class="explore-chip' + (filter.time ? ' time' : '') + '" data-explore-filter="' + filter.key + '" aria-pressed="false">' + escapeHtml(filter.label) + '</button>';
-        }).join('');
+        wrap.innerHTML = EXPLORE_FILTERS.filter(function (filter) { return !filter.time; })
+          .map(exploreFilterChipHtml).join('');
+      }
+      const timeWrap = document.getElementById('exploreTimeChips');
+      if (timeWrap) {
+        timeWrap.innerHTML = EXPLORE_FILTERS.filter(function (filter) { return !!filter.time; })
+          .map(exploreFilterChipHtml).join('');
       }
       const cuisineWrap = document.getElementById('exploreCuisineChips');
       if (cuisineWrap) {
