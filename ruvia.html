@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#FAF8F2" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light" />
-  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-OimdMaHpx+FR7HEfdecGC2gebaadFqy1nzXYJIADkEo=' 'sha256-1qa/ghvtk1IAGhLd2+47J/swUUUP5+ZkUVcJOyZtOdI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-sM+RV4VI0ecb4VtgGcu7JCvCUmEzbhvWYpLT79ragM0=' 'sha256-UHCTrb4LRhDEEKX5Edskxena323ZPs39dKRV8cPqGTU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183D32'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23FAF8F2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preconnect" href="https://burst.shopifycdn.com" crossorigin />
   <title>Ruvia — Fridge to Recipe</title>
   <meta name="description" content="Ruvia — a premium cooking experience. Tell us what you have in your fridge, get beautiful recipes in seconds. Free AI, no key needed." />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" imagesrcset="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1100&amp;q=80 1100w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" imagesizes="(max-width: 600px) calc(100vw - 40px), 560px" fetchpriority="high" />
+  <link rel="preload" as="image" href="https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1100&amp;format=pjpg&amp;exif=0&amp;iptc=0" imagesrcset="https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=640&amp;format=pjpg&amp;exif=0&amp;iptc=0 640w, https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1100&amp;format=pjpg&amp;exif=0&amp;iptc=0 1100w, https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1600&amp;format=pjpg&amp;exif=0&amp;iptc=0 1600w" imagesizes="(max-width: 600px) calc(100vw - 40px), 560px" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -477,7 +478,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
   animation:fadeUp .55s ease both;
 }
 .dish-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
-.dish-img-wrap{position:relative;overflow:hidden}
+.dish-img-wrap{position:relative;overflow:hidden;background:#EAE4D7}
 .dish-img{width:100%;height:225px;object-fit:cover;transition:transform .7s ease}
 .dish-card:hover .dish-img{transform:scale(1.06)}
 .fav-btn{
@@ -1535,7 +1536,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
     .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
     .profile-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 12px 34px rgba(24,61,50,.07);overflow:hidden;display:flex;flex-direction:column}
     .profile-card .dish-img-wrap{aspect-ratio:16/8}
-    .profile-card .dish-img{height:170px}
+    .profile-card .dish-img{height:100%;min-height:170px}
     .profile-form{display:grid;gap:13px;margin-top:16px}
     .profile-row{display:grid;gap:6px}
     .profile-row label,.profile-label-text{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -2622,7 +2623,7 @@ main#mainContent{display:block;min-width:0}
       <div class="hero-visual">
         <span class="hero-stamp">From fridge to table</span>
         <div class="hero-frame">
-          <img class="hero-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=80" srcset="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=640&amp;q=80 640w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1100&amp;q=80 1100w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 600px) calc(100vw - 40px), 560px" width="1100" height="733" alt="A warm, beautifully plated dish made from everyday ingredients" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="hero-img" src="https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1100&amp;format=pjpg&amp;exif=0&amp;iptc=0" srcset="https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=640&amp;format=pjpg&amp;exif=0&amp;iptc=0 640w, https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1100&amp;format=pjpg&amp;exif=0&amp;iptc=0 1100w, https://burst.shopifycdn.com/photos/seafood-feast-at-restaurant.jpg?width=1600&amp;format=pjpg&amp;exif=0&amp;iptc=0 1600w" sizes="(max-width: 600px) calc(100vw - 40px), 560px" width="1100" height="880" alt="A vibrant seafood feast with grilled fish, prawns and colourful sides, styled like a magazine cover" loading="eager" fetchpriority="high" decoding="async" />
         </div>
         <div class="hero-note">
           <span class="note-ico" aria-hidden="true">🥕</span>
@@ -3171,7 +3172,7 @@ main#mainContent{display:block;min-width:0}
     <div class="profile-grid">
       <article class="cookbook-card profile-card" id="profileEditorCard">
         <div class="dish-img-wrap">
-          <img class="dish-img" id="profileAvatarImg" src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w, https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&amp;fit=crop&amp;w=1400&amp;q=80 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="900" height="675" alt="Your cooking avatar — a warm home-cooked dish" loading="lazy" decoding="async" />
+          <img class="dish-img" id="profileAvatarImg" src="https://burst.shopifycdn.com/photos/rib-eye-steak-in-chefs-hands.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0" srcset="https://burst.shopifycdn.com/photos/rib-eye-steak-in-chefs-hands.jpg?width=480&amp;format=pjpg&amp;exif=0&amp;iptc=0 480w, https://burst.shopifycdn.com/photos/rib-eye-steak-in-chefs-hands.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0 800w, https://burst.shopifycdn.com/photos/rib-eye-steak-in-chefs-hands.jpg?width=1200&amp;format=pjpg&amp;exif=0&amp;iptc=0 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="800" height="533" alt="A chef carrying a board of sliced rib-eye steak — your cooking avatar" loading="lazy" decoding="async" />
           <span class="cat-badge">Chef</span>
         </div>
         <div class="dish-body">
@@ -3248,7 +3249,7 @@ main#mainContent{display:block;min-width:0}
 
       <article class="cookbook-card profile-card" id="profilePrefsCard">
         <div class="dish-img-wrap">
-          <img class="dish-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w, https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1400&amp;q=80 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="900" height="675" alt="Personalised cooking preferences — a colourful Buddha bowl" loading="lazy" decoding="async" />
+          <img class="dish-img" src="https://burst.shopifycdn.com/photos/flatlay-with-knife-and-vegatables.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0" srcset="https://burst.shopifycdn.com/photos/flatlay-with-knife-and-vegatables.jpg?width=480&amp;format=pjpg&amp;exif=0&amp;iptc=0 480w, https://burst.shopifycdn.com/photos/flatlay-with-knife-and-vegatables.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0 800w, https://burst.shopifycdn.com/photos/flatlay-with-knife-and-vegatables.jpg?width=1200&amp;format=pjpg&amp;exif=0&amp;iptc=0 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="800" height="533" alt="Fresh vegetables, herbs and a chef's knife on a marble board — personalised cooking preferences" loading="lazy" decoding="async" />
           <span class="cat-badge">Tune</span>
         </div>
         <div class="dish-body">
@@ -3318,7 +3319,7 @@ main#mainContent{display:block;min-width:0}
 
       <article class="cookbook-card profile-card" id="profileStatsCard">
         <div class="dish-img-wrap">
-          <img class="dish-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w, https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1400&amp;q=80 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="900" height="675" alt="Your personal cooking stats — a beautifully plated dinner" loading="lazy" decoding="async" />
+          <img class="dish-img" src="https://burst.shopifycdn.com/photos/wild-salmon-dinner.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0" srcset="https://burst.shopifycdn.com/photos/wild-salmon-dinner.jpg?width=480&amp;format=pjpg&amp;exif=0&amp;iptc=0 480w, https://burst.shopifycdn.com/photos/wild-salmon-dinner.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0 800w, https://burst.shopifycdn.com/photos/wild-salmon-dinner.jpg?width=1200&amp;format=pjpg&amp;exif=0&amp;iptc=0 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="800" height="533" alt="A plated wild salmon dinner with colourful sides — your personal cooking stats" loading="lazy" decoding="async" />
           <span class="cat-badge">Stats</span>
         </div>
         <div class="dish-body">
@@ -3336,7 +3337,7 @@ main#mainContent{display:block;min-width:0}
 
       <article class="cookbook-card profile-card" id="profileSettingsCard">
         <div class="dish-img-wrap">
-          <img class="dish-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" srcset="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80 900w, https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1400&amp;q=80 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="900" height="675" alt="Ruvia personal settings — a generous table of shared dishes" loading="lazy" decoding="async" />
+          <img class="dish-img" src="https://burst.shopifycdn.com/photos/breakfast-never-looked-so-tasty.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0" srcset="https://burst.shopifycdn.com/photos/breakfast-never-looked-so-tasty.jpg?width=480&amp;format=pjpg&amp;exif=0&amp;iptc=0 480w, https://burst.shopifycdn.com/photos/breakfast-never-looked-so-tasty.jpg?width=800&amp;format=pjpg&amp;exif=0&amp;iptc=0 800w, https://burst.shopifycdn.com/photos/breakfast-never-looked-so-tasty.jpg?width=1200&amp;format=pjpg&amp;exif=0&amp;iptc=0 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 420px" width="800" height="533" alt="A stack of golden pancakes topped with strawberries and syrup — Ruvia personal settings" loading="lazy" decoding="async" />
           <span class="cat-badge">Settings</span>
         </div>
         <div class="dish-body">
@@ -3745,6 +3746,20 @@ main#mainContent{display:block;min-width:0}
       } catch (e) { /* invalid URL */ }
       return '';
     }
+    // Only load recipe photos from hosts Ruvia has verified for food imagery.
+    function safeDishImageUrl(value) {
+      const safe = safeHttpUrl(value);
+      if (!safe) return '';
+      try {
+        const host = new URL(safe).hostname;
+        if (host === 'images.unsplash.com' || host === 'images.pexels.com' ||
+            host === 'burst.shopifycdn.com' || host === 'images.rawpixel.com' ||
+            host === 'thumb.wikimedia.org') {
+          return safe;
+        }
+      } catch (e) { /* invalid URL */ }
+      return '';
+    }
     function isValidGeminiKey(value) {
       const key = String(value === null || value === undefined ? '' : value).trim();
       if (!key || key === 'PASTE_YOUR_API_KEY_HERE') return false;
@@ -3807,43 +3822,121 @@ main#mainContent{display:block;min-width:0}
       const widths = (Array.isArray(opts.widths) && opts.widths.length ? opts.widths : [480, 800, 1200])
         .map(function (w) { return Math.round(Number(w)); })
         .filter(function (w) { return isFinite(w) && w > 0; });
+      const list = widths.length ? widths : [480, 800, 1200];
       const fallback = (isFinite(Number(opts.fallback)) && Number(opts.fallback) > 0) ? Math.round(Number(opts.fallback)) : 800;
+      const sizes = (typeof opts.sizes === 'string' && opts.sizes) ? opts.sizes : '100vw';
       const safe = safeHttpUrl(url);
       if (!safe) return { src: '', srcset: '', sizes: '', responsive: false };
       let parsed;
       try { parsed = new URL(safe); } catch (e) { return { src: safe, srcset: '', sizes: '', responsive: false }; }
-      if (parsed.hostname !== 'images.unsplash.com') {
-        return { src: safe, srcset: '', sizes: '', responsive: false };
+      const host = parsed.hostname;
+      function nearest(width) {
+        return list.indexOf(width) >= 0 ? width : list.reduce(function (best, w) {
+          return Math.abs(w - width) < Math.abs(best - width) ? w : best;
+        }, list[0]);
       }
-      const list = widths.length ? widths : [480, 800, 1200];
-      function make(w) {
-        const u = new URL(parsed.href);
-        u.searchParams.set('auto', 'format');
-        u.searchParams.set('fit', 'crop');
-        u.searchParams.set('w', String(w));
-        if (!u.searchParams.get('q')) u.searchParams.set('q', '80');
-        return u.href;
+      function single() { return { src: safe, srcset: '', sizes: '', responsive: false }; }
+
+      // Unsplash and Pexels negotiate AVIF/WebP/JPEG from Accept and accept arbitrary widths.
+      if (host === 'images.unsplash.com' || host === 'images.pexels.com') {
+        const isUnsplash = host === 'images.unsplash.com';
+        function make(w) {
+          const u = new URL(parsed.href);
+          if (isUnsplash) {
+            u.searchParams.set('auto', 'format');
+            u.searchParams.set('fit', 'crop');
+            u.searchParams.set('w', String(w));
+            if (!u.searchParams.get('q')) u.searchParams.set('q', '80');
+          } else {
+            u.searchParams.set('auto', 'compress');
+            u.searchParams.set('w', String(w));
+          }
+          return u.href;
+        }
+        return {
+          src: make(nearest(fallback)),
+          srcset: list.map(function (w) { return make(w) + ' ' + w + 'w'; }).join(', '),
+          sizes: sizes,
+          responsive: true
+        };
       }
-      const srcWidth = list.indexOf(fallback) >= 0 ? fallback : list.reduce(function (best, w) {
-        return Math.abs(w - fallback) < Math.abs(best - fallback) ? w : best;
-      }, list[0]);
-      return {
-        src: make(srcWidth),
-        srcset: list.map(function (w) { return make(w) + ' ' + w + 'w'; }).join(', '),
-        sizes: (typeof opts.sizes === 'string' && opts.sizes) ? opts.sizes : '100vw',
-        responsive: true
-      };
+
+      // Burst serves JPEG at arbitrary widths.
+      if (host === 'burst.shopifycdn.com') {
+        function make(w) {
+          const q = new URLSearchParams();
+          q.set('width', String(w));
+          q.set('format', 'pjpg');
+          q.set('exif', '0');
+          q.set('iptc', '0');
+          return parsed.origin + parsed.pathname + '?' + q.toString();
+        }
+        return {
+          src: make(nearest(fallback)),
+          srcset: list.map(function (w) { return make(w) + ' ' + w + 'w'; }).join(', '),
+          sizes: sizes,
+          responsive: true
+        };
+      }
+
+      // Rawpixel variants are fixed long-edge renders; descriptors use their real widths.
+      if (host === 'images.rawpixel.com') {
+        const m = parsed.pathname.match(/^\/(?:editor_1024|image_\d+)\/(.+)$/);
+        if (!m) return single();
+        const rest = m[1];
+        const variants = [
+          { folder: 'image_1000', w: 782 },
+          { folder: 'image_800', w: 800 },
+          { folder: 'image_1300', w: 1017 }
+        ];
+        function make(folder) { return parsed.origin + '/' + folder + '/' + rest; }
+        return {
+          src: make('image_1000'),
+          srcset: variants.map(function (v) { return make(v.folder) + ' ' + v.w + 'w'; }).join(', '),
+          sizes: sizes,
+          responsive: true
+        };
+      }
+
+      // Wikimedia thumbnails only exist at standard width buckets.
+      if (host === 'thumb.wikimedia.org') {
+        if (!/\/\d+px-[^/]+$/.test(parsed.pathname)) return single();
+        const buckets = [250, 330, 500, 960, 1280, 1920];
+        function bucketFor(width) {
+          for (let i = 0; i < buckets.length; i++) if (buckets[i] >= width) return buckets[i];
+          return buckets[buckets.length - 1];
+        }
+        function make(bucket) {
+          const u = new URL(parsed.href);
+          u.pathname = parsed.pathname.replace(/\/\d+px-/, '/' + bucket + 'px-');
+          return u.href;
+        }
+        const chosen = [];
+        list.forEach(function (w) {
+          const b = bucketFor(w);
+          if (chosen.indexOf(b) < 0) chosen.push(b);
+        });
+        return {
+          src: make(bucketFor(fallback)),
+          srcset: chosen.slice().sort(function (a, b) { return a - b; }).map(function (b) { return make(b) + ' ' + b + 'w'; }).join(', '),
+          sizes: sizes,
+          responsive: true
+        };
+      }
+
+      return single();
     }
     function responsiveImageAttrs(url, opts) {
       opts = opts || {};
       const data = responsiveImageData(url, opts);
       const width = (isFinite(Number(opts.width)) && Number(opts.width) > 0) ? Math.round(Number(opts.width)) : 800;
       const height = (isFinite(Number(opts.height)) && Number(opts.height) > 0) ? Math.round(Number(opts.height)) : 600;
+      const loading = opts.loading === 'eager' ? 'eager' : 'lazy';
       let attrs = 'src="' + escapeHtml(data.src) + '"';
       if (data.responsive && data.srcset) {
         attrs += ' srcset="' + escapeHtml(data.srcset) + '" sizes="' + escapeHtml(data.sizes) + '"';
       }
-      attrs += ' width="' + width + '" height="' + height + '" loading="lazy" decoding="async"';
+      attrs += ' width="' + width + '" height="' + height + '" loading="' + loading + '" decoding="async"';
       return attrs;
     }
     function sanitizeNutritionSnapshot(raw) {
@@ -5189,6 +5282,7 @@ main#mainContent{display:block;min-width:0}
         return;
       }
 
+      const usedDishImages = new Set();
       recipes.forEach((recipe, index) => {
         const card = document.createElement('div');
         card.className = 'card';
@@ -5222,7 +5316,7 @@ main#mainContent{display:block;min-width:0}
         const ingNames = (recipe.ingredients || []).map(function (i) { return i.item; }).filter(Boolean);
         const desc = recipe.description || ('A ' + (recipe.style || 'home-style') + ' dish with ' +
           ingNames.slice(0, 3).join(', ') + (ingNames.length > 3 ? ' and more' : '') + '.');
-        const imgSrc = dishImage(recipe.name, index);
+        const imgSrc = dishImage(recipe.name, index, usedDishImages);
         const imgAttrs = responsiveImageAttrs(imgSrc, {
           widths: [480, 800, 1200], fallback: 800,
           sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px',
@@ -5250,7 +5344,7 @@ main#mainContent{display:block;min-width:0}
 
         card.innerHTML = `
           <div class="recipe-media">
-            <img class="recipe-img" ${imgAttrs} alt="${escapeHtml(recipe.name)} — a beautifully plated dish" />
+            <img class="recipe-img" ${imgAttrs} alt="${escapeHtml(recipe.name)} — a plated serving of this homemade recipe" />
             <span class="recipe-cuisine">${escapeHtml(cuisine)}</span>
             <span class="recipe-time">⏱ ${escapeHtml(recipe.time || 'Time varies')}</span>
           </div>
@@ -5479,8 +5573,8 @@ main#mainContent{display:block;min-width:0}
     const EXPLORE_RECIPES = [
       {
         id: 'creamy-tomato-pasta', name: 'Creamy Tomato Pasta',
-        description: 'Silky tomato sauce, garlic and a whisper of basil — comfort in a bowl.',
-        image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80',
+        description: 'Silky tomato sauce, garlic and a whisper of basil - comfort in a bowl.',
+        image: 'https://burst.shopifycdn.com/photos/a-person-gets-ready-to-eat-a-beautiful-bowl-of-pasta.jpg',
         cuisine: 'Italian', meals: ['lunch', 'dinner'], style: 'Pasta', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 15, totalTime: 25, popularity: 98, added: 20260628,
         vegetarian: true, vegan: false, highProtein: false, healthy: false, budget: true, glutenFree: false, dairyFree: false,
@@ -6253,7 +6347,7 @@ main#mainContent{display:block;min-width:0}
       {
         id: 'strawberry-chia-smoothie-bowl', name: 'Strawberry Chia Smoothie Bowl',
         description: 'A thick, creamy berry smoothie bowl topped with chia, banana and toasted seeds.',
-        image: 'https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmYzODk5LWltYWdlLWt3dngyNWw0LmpwZw.jpg',
         cuisine: 'International', meals: ['breakfast', 'snack'], style: 'Blended', difficulty: 'Easy', servings: 2,
         prepTime: 10, cookTime: 0, totalTime: 10, popularity: 83, added: 20260602,
         vegetarian: true, vegan: true, highProtein: false, healthy: true, budget: true, glutenFree: true, dairyFree: true,
@@ -6298,25 +6392,25 @@ main#mainContent{display:block;min-width:0}
     ];
 
     const EXPLORE_CATEGORIES = [
-      { id: 'breakfast', label: 'Breakfast', note: 'Slow mornings', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=500&q=70' },
-      { id: 'lunch', label: 'Lunch', note: 'Midday plates', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=70' },
-      { id: 'dinner', label: 'Dinner', note: 'Evening table', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=70' },
-      { id: 'dessert', label: 'Desserts', note: 'Sweet finish', image: 'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=500&q=70' },
-      { id: 'snack', label: 'Snacks', note: 'Small bites', image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=500&q=70' },
-      { id: 'healthy', label: 'Healthy meals', note: 'Feel good', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=70' },
-      { id: 'vegetarian', label: 'Vegetarian', note: 'Plant forward', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=70' },
-      { id: 'international', label: 'International cuisine', note: 'World kitchen', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=70' }
+      { id: 'breakfast', label: 'Breakfast', note: 'Slow mornings', image: 'https://burst.shopifycdn.com/photos/restaurant-breakfast.jpg' },
+      { id: 'lunch', label: 'Lunch', note: 'Midday plates', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c' },
+      { id: 'dinner', label: 'Dinner', note: 'Evening table', image: 'https://images.unsplash.com/photo-1544025162-d76694265947' },
+      { id: 'dessert', label: 'Desserts', note: 'Sweet finish', image: 'https://burst.shopifycdn.com/photos/mini-cheesecake-with-berries.jpg' },
+      { id: 'snack', label: 'Snacks', note: 'Small bites', image: 'https://burst.shopifycdn.com/photos/hand-holds-a-crostini-appetizer.jpg' },
+      { id: 'healthy', label: 'Healthy meals', note: 'Feel good', image: 'https://burst.shopifycdn.com/photos/fresh-garden-salad.jpg' },
+      { id: 'vegetarian', label: 'Vegetarian', note: 'Plant forward', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061' },
+      { id: 'international', label: 'International cuisine', note: 'World kitchen', image: 'https://burst.shopifycdn.com/photos/flatlay-iron-skillet-with-meat-and-other-food.jpg' }
     ];
 
     const EXPLORE_CUISINES = [
-      { name: 'Indian', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Italian', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Japanese', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Mexican', image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Chinese', image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Mediterranean', image: 'https://images.unsplash.com/photo-1547058881-aa0edd92aab3?auto=format&fit=crop&w=600&q=75' },
-      { name: 'Thai', image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=600&q=75' },
-      { name: 'French', image: 'https://images.pexels.com/photos/34583386/pexels-photo-34583386/free-photo-of-delicious-homemade-french-onion-soup-in-black-bowls.jpeg?auto=compress&w=600' }
+      { name: 'Indian', image: 'https://burst.shopifycdn.com/photos/indian-food-on-restaurant-table.jpg' },
+      { name: 'Italian', image: 'https://burst.shopifycdn.com/photos/pizza-and-toppings-on-cloth.jpg' },
+      { name: 'Japanese', image: 'https://burst.shopifycdn.com/photos/sushi.jpg' },
+      { name: 'Mexican', image: 'https://burst.shopifycdn.com/photos/bar-tacos.jpg' },
+      { name: 'Chinese', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Yellow_dim_sum_in_steamer_basket.jpg/1280px-Yellow_dim_sum_in_steamer_basket.jpg' },
+      { name: 'Mediterranean', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/1280px-Paella_de_fruit_de_mer.jpg' },
+      { name: 'Thai', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tom_Yum_Goong_Noodle_Soup_-_Nok_Nok_Kitchen_at_The_Cow_2024-03-28.jpg/1280px-Tom_Yum_Goong_Noodle_Soup_-_Nok_Nok_Kitchen_at_The_Cow_2024-03-28.jpg' },
+      { name: 'French', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Croissants_au_beurre_%2818953292873%29.jpg/1280px-Croissants_au_beurre_%2818953292873%29.jpg' }
     ];
 
     const EXPLORE_FILTERS = [
@@ -6742,7 +6836,7 @@ main#mainContent{display:block;min-width:0}
             widths: [480, 720, 960, 1200], fallback: 720,
             sizes: '(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 380px',
             width: 720, height: 540
-          }) + ' alt="' + escapeHtml(recipe.name) + '" />' +
+          }) + ' alt="' + escapeHtml(recipe.name + ' — ' + (recipe.cuisine || 'homemade') + ' dish, ready to serve') + '" />' +
           '<span class="explore-cuisine">' + escapeHtml(recipe.cuisine) + '</span>' +
           '<span class="explore-quick">' + recipe.totalTime + ' min</span>' +
           ratingHtml +
@@ -6813,7 +6907,7 @@ main#mainContent{display:block;min-width:0}
           '<img ' + responsiveImageAttrs(cat.image, {
             widths: [160, 320, 480], fallback: 320,
             sizes: '(max-width: 640px) 132px, 160px', width: 320, height: 320
-          }) + ' alt="" />' +
+          }) + ' alt="' + escapeHtml(cat.label + ' — ' + cat.note) + '" />' +
           '<span class="explore-cat-label">' + escapeHtml(cat.label) + '<small>' + escapeHtml(cat.note) + '</small></span>' +
         '</button>';
       }).join('');
@@ -6828,7 +6922,7 @@ main#mainContent{display:block;min-width:0}
           '<img ' + responsiveImageAttrs(cuisine.image, {
             widths: [160, 320, 480], fallback: 320,
             sizes: '(max-width: 640px) 132px, 160px', width: 320, height: 320
-          }) + ' alt="" />' +
+          }) + ' alt="' + escapeHtml(cuisine.name + ' cuisine dishes') + '" />' +
           '<small>' + count + ' recipe' + (count === 1 ? '' : 's') + '</small>' +
           '<b>' + escapeHtml(cuisine.name) + '</b>' +
         '</button>';
@@ -7734,7 +7828,7 @@ main#mainContent{display:block;min-width:0}
       const name = String(recipe.name || '');
       const fav = getFavs().includes(name);
       const saved = isRecipeSaved(recipe);
-      const img = safeHttpUrl(recipe.image) || dishImage(name);
+      const img = safeDishImageUrl(recipe.image) || dishImage(name);
       const imgAttrs = responsiveImageAttrs(img, {
         widths: [480, 800, 1200], fallback: 800,
         sizes: '(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 360px',
@@ -7761,7 +7855,7 @@ main#mainContent{display:block;min-width:0}
       return `
         <article class="dish-card cookbook-card" data-cookbook-card="" data-cookbook-name="${escapeHtml(name)}">
           <div class="dish-img-wrap">
-            <img class="dish-img" ${imgAttrs} alt="${escapeHtml(name)}" />
+            <img class="dish-img" ${imgAttrs} alt="${escapeHtml(name)} — finished dish photo" />
             <span class="cat-badge">${escapeHtml(cuisineLabel)}</span>
             ${favButton(name)}
           </div>
@@ -8517,20 +8611,69 @@ main#mainContent{display:block;min-width:0}
     let detailPersonalRating = 0;
     let noteSaveTimer = null;
 
-    // Food photos by name (relevant-ish rotation, same pool as cards).
-    // Passing an index guarantees different photos for cards generated together.
-    function dishImage(name, index) {
-      const imgs = [
-        'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=80',
-        'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1400&q=80',
-        'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80',
-        'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80',
-        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1400&q=80',
-        'https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1400&q=80'
-      ];
-      if (typeof index === 'number') return imgs[index % imgs.length];
-      let h = 0; for (let i = 0; i < String(name).length; i++) h = (h * 31 + String(name).charCodeAt(i)) % 997;
-      return imgs[h % imgs.length];
+    // Food photos by name (keyword-aware rotation from a verified, licensed pool).
+    // Passing a Set guarantees distinct photos for cards generated together.
+    const DISH_IMAGE_POOL = Object.freeze([
+      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38',              // pizza
+      'https://burst.shopifycdn.com/photos/quick-pasta-dinner.jpg',               // pasta
+      'https://burst.shopifycdn.com/photos/nested-fresh-pasta-dinner.jpg',        // pasta
+      'https://burst.shopifycdn.com/photos/curry-bowl-garnished-with-greens.jpg', // curry bowl
+      'https://burst.shopifycdn.com/photos/close-up-of-hot-noodle-soup.jpg',      // noodle soup
+      'https://images.unsplash.com/photo-1547592180-85f173990554',                // soup bowl
+      'https://burst.shopifycdn.com/photos/plated-tacos.jpg',                     // tacos
+      'https://burst.shopifycdn.com/photos/spicy-sushi-rolls.jpg',                // sushi
+      'https://burst.shopifycdn.com/photos/spinach-egg-salad.jpg',                // salad
+      'https://burst.shopifycdn.com/photos/avocado-toast.jpg',                    // toast
+      'https://burst.shopifycdn.com/photos/piece-of-grilled-salmon.jpg',          // salmon
+      'https://burst.shopifycdn.com/photos/plated-smoked-salmon.jpg',             // salmon
+      'https://burst.shopifycdn.com/photos/fruit-bowl-with-linnens.jpg',          // fruit
+      'https://burst.shopifycdn.com/photos/crepes-filled-with-fresh-fruit.jpg',   // crepes
+      'https://burst.shopifycdn.com/photos/a-red-and-white-dessert-and-cookie-on-white-plate.jpg', // dessert
+      'https://burst.shopifycdn.com/photos/greek-dinner-in-restaurant.jpg',       // greek
+      'https://burst.shopifycdn.com/photos/fresh-appetizers-cocktails.jpg',       // appetizers
+      'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327'              // meat
+    ]);
+    const DISH_IMAGE_KEYWORDS = Object.freeze([
+      { re: /pizza|flatbread|calzone|focaccia/i, pool: [0] },
+      { re: /pasta|spaghetti|penne|macaroni|lasagn|fettuccine|linguine|carbonara|bolognese|pesto|gnocchi|ravioli/i, pool: [1, 2] },
+      { re: /noodle|ramen|udon|soba|pho\b|soup|broth|bisque|chowder/i, pool: [4, 5] },
+      { re: /curry|masala|tikka|korma|vindaloo|dhal|\bdal\b|paneer/i, pool: [3] },
+      { re: /taco|burrito|quesadilla|fajita|enchilada|nachos|guacamole/i, pool: [6] },
+      { re: /sushi|sashimi|maki|nigiri|poke|teriyaki|tempura|katsu|japanese/i, pool: [7] },
+      { re: /salad|slaw|buddha/i, pool: [8] },
+      { re: /toast|bruschetta|crostini|sandwich|omelette|omelet|shakshuka|breakfast/i, pool: [9, 8] },
+      { re: /crepe|pancake|waffle/i, pool: [13] },
+      { re: /smoothie|yogurt|yoghurt|parfait|fruit|berry|berries|muesli|granola|oatmeal|porridge|\boats\b/i, pool: [12] },
+      { re: /dessert|cake|cookie|brownie|tart\b|pie\b|pudding|mousse|tiramisu|cheesecake|chocolate|sweet/i, pool: [14] },
+      { re: /salmon|fish|seafood|prawn|shrimp|tuna|cod|trout/i, pool: [10, 11] },
+      { re: /greek|mediterranean|falafel|hummus|mezze|feta|paella|couscous/i, pool: [15] },
+      { re: /appetizer|appetiser|starter|snack|chips|fries|wings|dip|platter/i, pool: [16] },
+      { re: /steak|beef|lamb|pork|chicken|meat|grill|roast|bbq|barbecue/i, pool: [17, 10] }
+    ]);
+    function dishImage(name, index, used) {
+      const label = String(name || '');
+      const key = (typeof index === 'number' && isFinite(index)) ? Math.abs(Math.floor(index)) : (function () {
+        let h = 0; for (let i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 997;
+        return h;
+      })();
+      let pool = null;
+      for (let i = 0; i < DISH_IMAGE_KEYWORDS.length; i++) {
+        if (DISH_IMAGE_KEYWORDS[i].re.test(label)) { pool = DISH_IMAGE_KEYWORDS[i].pool; break; }
+      }
+      if (used && typeof used.has === 'function' && typeof used.add === 'function') {
+        const order = [];
+        if (pool) pool.forEach(function (i) { if (order.indexOf(i) < 0) order.push(i); });
+        DISH_IMAGE_POOL.forEach(function (_, i) { if (order.indexOf(i) < 0) order.push(i); });
+        const preferred = pool || DISH_IMAGE_POOL.map(function (_, i) { return i; });
+        const first = preferred[key % preferred.length];
+        const start = order.indexOf(first);
+        for (let step = 0; step < order.length; step++) {
+          const candidate = DISH_IMAGE_POOL[order[(start + step) % order.length]];
+          if (!used.has(candidate)) { used.add(candidate); return candidate; }
+        }
+      }
+      if (pool) return DISH_IMAGE_POOL[pool[key % pool.length]];
+      return DISH_IMAGE_POOL[key % DISH_IMAGE_POOL.length];
     }
 
     // Recalculate a quantity like "200 g (2 medium)" / "1 cup" / "2" for new servings
@@ -8811,12 +8954,25 @@ main#mainContent{display:block;min-width:0}
 
       const img = document.getElementById('detailImg');
       if (img) {
-        img.removeAttribute('srcset');
-        img.removeAttribute('sizes');
+        const heroSrc = safeDishImageUrl(detailRecipe.image) || dishImage(detailRecipe.name);
+        const heroData = responsiveImageData(heroSrc, {
+          widths: [480, 800, 1200, 1600], fallback: 1200,
+          sizes: '(max-width: 720px) 100vw, 1100px'
+        });
         img.dataset.ruviaFallback = '';
         img.classList.remove('img-fallback');
-        img.src = safeHttpUrl(detailRecipe.image) || dishImage(detailRecipe.name);
-        img.alt = detailRecipe.name + ' — the finished dish';
+        img.src = heroData.src;
+        if (heroData.responsive && heroData.srcset) {
+          img.setAttribute('srcset', heroData.srcset);
+          img.setAttribute('sizes', heroData.sizes);
+        } else {
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+        }
+        img.loading = 'eager';
+        img.setAttribute('fetchpriority', 'high');
+        img.decoding = 'async';
+        img.alt = detailRecipe.name + ' — the finished dish, plated and ready to serve';
       }
       document.getElementById('detailName').textContent = detailRecipe.name;
       document.getElementById('detailDesc').textContent = detailRecipe.description ||
@@ -10160,7 +10316,7 @@ main#mainContent{display:block;min-width:0}
         return { from: clean(s.from, 80), to: clean(s.to, 80), note: clean(s.note, 240), qty: clean(s.qty, 60) };
       }).filter(function (s) { return s.from && s.to; });
 
-      const image = (typeof r.image === 'string' && /^https?:\/\//i.test(r.image.trim())) ? r.image.trim().slice(0, 500) : '';
+      const image = safeDishImageUrl(r.image);
 
       return {
         name: name,
