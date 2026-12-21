@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF8F2" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light" />
-  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-sQlqfcCUHIUWi25rgNkvHyT9dR0O7I/pHeHajZxgDTw=' 'sha256-UHCTrb4LRhDEEKX5Edskxena323ZPs39dKRV8cPqGTU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-qowVZqHhO50FjYfIZC5Aia+GvS29gdgW4nSEKIIKaAk=' 'sha256-McgKR72lQ5M85m6pEB4zxq39EALElLHWqvgHTn0ulIg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183D32'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23FAF8F2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://burst.shopifycdn.com" crossorigin />
@@ -2185,6 +2185,7 @@ select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(24,61,50,.10)}
 .card-nutrition b{font-weight:800}
 .card-nutrition span{font-size:.67rem;font-weight:600;color:var(--muted)}
 .badge-local{background:#FBEFE6;color:var(--terra-dark);border-color:#F0CDBA}
+.badge-first{background:#EAF4E4;color:var(--forest);border-color:#C9E0BD}
 .recipe-card-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:16px}
 .recipe-card-actions .view-recipe-btn{margin-top:0;flex:1 1 190px;width:auto}
 .regen-recipe-btn{
@@ -2382,6 +2383,7 @@ body.cooking-mode-open{overflow:hidden}
 [data-theme="dark"] .card-match{border-color:var(--line)}
 [data-theme="dark"] .shopping-row.done{border-color:var(--line)}
 [data-theme="dark"] .badge-local{background:#2B211B;color:#F0B89E;border-color:#5B3D2E}
+[data-theme="dark"] .badge-first{background:#1E2C25;color:#B7D9A8;border-color:#3A5748}
 [data-theme="dark"] .rating-stars [data-rating]{color:#3A453E}
 [data-theme="dark"] .rating-stars [data-rating].active{color:#E8AE55}
 [data-theme="dark"] .timer-display.timer-done{color:#F0B89E}
@@ -4261,6 +4263,9 @@ main#mainContent{display:block;min-width:0}
 
     // Models to try in order. If one returns 404/429/503, try the next one.
     const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"];
+    // A stalled Gemini request must never freeze the generator: abort it and
+    // try the next model (then the free AI / on-device ideas).
+    const GEMINI_TIMEOUT_MS = 30000;
 
     // The main button label depends on whether a key is available.
     function defaultGetRecipesLabel() {
@@ -4518,7 +4523,7 @@ main#mainContent{display:block;min-width:0}
       if (c.difficulty !== 'Any') lines.push('- Difficulty: exactly ' + c.difficulty + ' (set the "difficulty" field to "' + c.difficulty + '")');
       if (c.budget) lines.push('- Budget-friendly goal: use economical everyday ingredients; avoid expensive luxury items (saffron, truffle, caviar, lobster, crab, pine nuts, macadamia, wagyu) and minimise extra shopping');
       if (c.highProteinVeg) lines.push('- High-protein vegetarian goal: every recipe must be vegetarian and genuinely protein-rich (about 15 g or more protein per serving); never estimate protein unless it follows from the listed quantities');
-      if (c.useFirst && c.useFirst.length) lines.push('- Use these ingredients FIRST so they get used soon: ' + c.useFirst.join(', ') + '. Include as many of them as possible in every recipe.');
+      if (c.useFirst && c.useFirst.length) lines.push('- Use these ingredients FIRST so they get used soon: ' + c.useFirst.join(', ') + '. Every recipe MUST include at least one of these ingredients — use as many of them as possible.');
       if (c.avoid && c.avoid.length) lines.push('- STRICT avoid list (allergies / dietary restrictions): NEVER use, suggest or include these, including sauces, pastes, stocks or derivatives made from them: ' + c.avoid.join(', ') + '.');
       lines.push('- Base the recipes on these ingredients the user already has: ' + c.ingredients.join(', ') + '. Most ingredients in each recipe should come from this list; you may add a few affordable extras.');
       return lines;
@@ -4560,11 +4565,13 @@ main#mainContent{display:block;min-width:0}
       prompt += '    }\n  ]\n}\n\n';
       prompt += 'Rules:\n';
       prompt += '- Include EVERY ingredient the cook needs — salt, oil, water and every spice (turmeric, cumin, chilli powder, garam masala, etc.) — each with an exact quantity. Use up to 9 ingredients per recipe, most from the user\'s list; the basics you list can come from the pantry.\n';
+      prompt += '- Every ingredient must have a non-empty quantity (e.g. "200 g", "1 cup", "to taste"); never list an ingredient without one.\n';
       prompt += '- Write exactly 5 clear steps, in the order you would actually cook them. Each step is an object: "text" is one action of 18 words or fewer, "minutes" is a realistic whole number for that step (use 0 when it is instant), and "cue" is a short visual, sound or smell signal (8 words or fewer) that tells the cook the step is done.\n';
       prompt += '- Give realistic time estimates: "prepTime" + "cookTime" must equal "totalTime"; "time" equals "totalTime". Use strings like "15 min".\n';
       prompt += '- "servings" must be the number requested. Give 1–2 genuinely useful cooking tips per recipe in the "tips" array.\n';
       prompt += '- "nutrition" must be a per-serving ESTIMATE in {calories: kcal, protein: g, carbs: g, fat: g, fibre: g} based on the listed quantities. These are approximate estimates only, never medical or laboratory claims. If you cannot estimate it confidently, omit the "nutrition" object entirely — never invent numbers.\n';
-      prompt += '- Add up to 2 "substitutions" only when a real, useful swap exists; otherwise use an empty array. Each one needs "from", "to" and a short "note" explaining the change.\n';
+      prompt += '- Add up to 2 "substitutions" only when a real, useful swap exists; otherwise use an empty array. Each one needs "from", "to" and a short "note" explaining the change. A substitution must be a genuinely different ingredient and must also respect the diet, avoid list and budget goal.\n';
+      prompt += '- Make every recipe genuinely different from the others (and when replacing one recipe, give it a different name and a new dish).\n';
       prompt += '- For quantities, use grams for solids and ml for liquids, plus a household measure in brackets where helpful (e.g. "200 g (2 medium)", "15 ml (1 tbsp)").\n';
       prompt += '- Do not use or mention anything on the avoid list. Do not add hidden diet-forbidden ingredients. Do not claim the recipe cures or treats illness.\n';
       return prompt;
@@ -4583,6 +4590,7 @@ main#mainContent{display:block;min-width:0}
       p += 'nutrition (OPTIONAL per-serving estimate {calories, protein, carbs, fat, fibre} only when you can estimate it confidently from the listed quantities; otherwise omit it completely and never invent numbers — it is labelled as an AI estimate), ';
       p += 'substitutions (up to 2 {from, to, note} only real useful swaps, else []), tips (1-2 short useful cooking tips). ';
       p += FOOD_SAFETY_PROMPT + ' ';
+      p += 'Every ingredient needs a non-empty quantity (salt, oil, water and spices too); make every recipe genuinely different and, when replacing one, use a new name; every substitution must be a different ingredient that also respects the diet, avoid list and budget goal. ';
       p += 'Follow the diet, avoid list, use-first ingredients and budget/high-protein goals strictly. No other text.';
       return p;
     }
@@ -4747,6 +4755,51 @@ main#mainContent{display:block;min-width:0}
       return recipe;
     }
 
+    // Compare recipe names loosely so "Paneer Skillet!" and "paneer skillet"
+    // count as the same dish for duplicate / regenerate checks.
+    function normalizeRecipeName(name) {
+      return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    // AI substitutions must obey the same diet, avoid-list and budget rules as
+    // the recipe itself. Any swap that would introduce an allergen, a
+    // forbidden ingredient, an over-budget luxury item, the ingredient itself
+    // or a duplicate is dropped before it can be displayed.
+    function filterRecipeSubstitutions(subs, constraints) {
+      const c = constraints || {};
+      const eff = effectiveDietForValidation(c);
+      const list = Array.isArray(subs) ? subs : [];
+      const DAIRY_AVOID_RE = /^(dairy|milk|butter|cream|cheese|ghee|paneer|curd|yogurt|yoghurt|lactose)$/i;
+      const out = [];
+      const seen = Object.create(null);
+      list.forEach(function (s) {
+        if (!s || typeof s !== 'object' || !s.from || !s.to) return;
+        const fromKey = normalizeRecipeName(s.from);
+        const toKey = normalizeRecipeName(s.to);
+        if (!fromKey || !toKey || fromKey === toKey) return;
+        const toRaw = String(s.to).toLowerCase();
+        const toDiet = sanitizePlantSubs(toRaw);
+        if ((eff === 'Vegan' || eff === 'Veg' || eff === 'Egg') && textHasAnyTerm(toDiet, MEAT_FISH_WORDS)) return;
+        if ((eff === 'Vegan' || eff === 'Veg') && textHasAnyTerm(toDiet, EGG_WORDS)) return;
+        if (eff === 'Vegan' && (textHasAnyTerm(toDiet, DAIRY_WORDS) || textHasAnyTerm(toDiet, HONEY_WORDS))) return;
+        let blocked = false;
+        (c.avoid || []).forEach(function (term) {
+          if (blocked) return;
+          const key = String(term).toLowerCase();
+          const checks = [key].concat(AVOID_ALIASES[key] || []);
+          const hay = DAIRY_AVOID_RE.test(key) ? toDiet : toRaw;
+          if (checks.some(function (word) { return textHasTerm(hay, word); })) blocked = true;
+        });
+        if (blocked) return;
+        if (c.budget && textHasAnyTerm(toRaw, BUDGET_EXPENSIVE_WORDS)) return;
+        const key = fromKey + '>' + toKey;
+        if (seen[key]) return;
+        seen[key] = 1;
+        out.push(s);
+      });
+      return out.slice(0, 4);
+    }
+
     // Validate EVERY AI recipe before it reaches the page. Returns accepted
     // and rejected lists with human-readable reasons. Local fallback recipes
     // are checked for diet, avoid list and safety; time/difficulty are relaxed
@@ -4761,6 +4814,7 @@ main#mainContent{display:block;min-width:0}
       const limit = c.mode === 'single' ? 1 : 3;
       const eff = effectiveDietForValidation(c);
       const input = Array.isArray(list) ? list : [];
+      const seenNames = Object.create(null);
 
       input.forEach(function (recipe, idx) {
         if (accepted.length >= limit) return;
@@ -4778,6 +4832,18 @@ main#mainContent{display:block;min-width:0}
 
         if (!ingredients.length) issues.push('no ingredients listed');
         if (!steps.length) issues.push('no cooking steps listed');
+        // Live AI recipes must give a real quantity for every ingredient, so
+        // cards and the shopping list never show "—" for an AI omission.
+        if (!relaxed && ingredients.length) {
+          const missingQty = ingredients.filter(function (i) {
+            return !String((i && typeof i === 'object' ? i.quantity : '') || '').trim();
+          });
+          if (missingQty.length) {
+            issues.push('missing a quantity for: ' + missingQty.slice(0, 3).map(function (i) {
+              return (i && typeof i === 'object' && i.item) || 'ingredient';
+            }).join(', '));
+          }
+        }
         if (steps.length && steps.length < 2) {
           // A single step is allowed only for very simple recipes; require it to be meaningful.
           if (String(steps[0].text || '').length < 20) issues.push('instructions are too brief to be safe');
@@ -4867,11 +4933,28 @@ main#mainContent{display:block;min-width:0}
           else if (protein === null && !hasProteinFood) issues.push('no protein-rich vegetarian ingredient for your high-protein goal');
         }
 
+        // Use-first priority: when the cook marked ingredients that need using
+        // soon, a live AI recipe must actually include at least one of them.
+        if (!relaxed && c.useFirst && c.useFirst.length) {
+          const firstUsed = c.useFirst.filter(function (item) { return recipeUsesItem(recipe, item); });
+          if (!firstUsed.length) issues.push('does not use any ingredient you marked "use first" (' + c.useFirst.join(', ') + ')');
+        }
+
+        // Uniqueness: never show two cards for the same dish, and a regenerated
+        // recipe must actually differ from the one it replaces.
+        const nameKey = normalizeRecipeName(recipe.name);
+        if (nameKey && seenNames[nameKey]) issues.push('is a duplicate of another recipe in this set');
+        if (nameKey && c.mode === 'single' && c.excludeName && nameKey === normalizeRecipeName(c.excludeName)) {
+          issues.push('is the same dish as the recipe it should replace');
+        }
+
         if (issues.length) {
           rejected.push({ name: recipe.name, issues: issues });
           reasons.push(label + ': ' + issues.join('; '));
           return;
         }
+        if (nameKey) seenNames[nameKey] = 1;
+        recipe.substitutions = filterRecipeSubstitutions(recipe.substitutions, c);
         if (recipe.source === undefined || recipe.source === null || recipe.source === '') recipe.source = options.source || 'ai';
         accepted.push(decorateRecipeMatch(recipe, c));
       });
@@ -4996,19 +5079,37 @@ main#mainContent{display:block;min-width:0}
             await sleep(4000);
           }
 
+          let anyResponse = false;
           for (const model of MODELS) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-            const response = await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': GEMINI_API_KEY
-              },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: 'application/json' }
-              })
-            });
+            const controller = (typeof AbortController === 'function') ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(function () { controller.abort(); }, GEMINI_TIMEOUT_MS) : null;
+            let response;
+            try {
+              response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-goog-api-key': GEMINI_API_KEY
+                },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { responseMimeType: 'application/json' }
+                }),
+                signal: controller ? controller.signal : undefined
+              });
+            } catch (netErr) {
+              if (timeoutId) clearTimeout(timeoutId);
+              // A stalled model is aborted by our own timer: move on to the next
+              // model instead of leaving the loader spinning forever.
+              if (netErr && netErr.name === 'AbortError') {
+                allErrors += `Model ${model} timed out after ${Math.round(GEMINI_TIMEOUT_MS / 1000)}s\n`;
+                continue;
+              }
+              throw netErr;
+            }
+            if (timeoutId) clearTimeout(timeoutId);
+            anyResponse = true;
 
             if (response.ok) {
               try {
@@ -5050,9 +5151,16 @@ main#mainContent{display:block;min-width:0}
             // On 404, 429 or 503, move on to the next model.
             // For any other error, stop immediately and fall back.
             if (![404, 429, 503].includes(response.status)) {
-              throw new Error(allErrors || 'API error');
+              const httpErr = new Error(allErrors || 'API error');
+              httpErr.status = response.status;
+              httpErr.keyProblem = response.status === 400 || response.status === 401 || response.status === 403;
+              throw httpErr;
             }
           }
+          // No model answered at all in this round (all timed out): waiting
+          // 4 seconds to ask again would only keep the cook waiting. Fall
+          // back to the free AI / on-device ideas right away.
+          if (!anyResponse) break;
         }
 
         if (!accepted) throw new Error(allErrors || 'No response from API');
@@ -5062,7 +5170,11 @@ main#mainContent{display:block;min-width:0}
         console.error(err);
         // A bad/expired/rate-limited key should never leave the user empty-handed:
         // hand over to the free AI (which also validates and has a local fallback).
-        window.__ruviaKeyError = true;
+        // Only blame the key when Google actually rejected it; timeouts and
+        // outages get their own honest notice from the free-AI flow.
+        const keyProblem = !!(err && err.keyProblem);
+        window.__ruviaKeyError = keyProblem;
+        window.__ruviaGeminiFallback = !keyProblem;
         if (typeof getFreeRecipes === 'function') {
           handedOff = true;
           request.inFlight = false;
@@ -5345,6 +5457,10 @@ main#mainContent{display:block;min-width:0}
           ? '<div class="card-nutrition"><b>' + escapeHtml(nutBits.join(' · ')) + '</b><span>per serving · AI estimate, not lab-tested</span></div>'
           : '';
         const localBadge = recipe.source === 'local' ? '<span class="badge badge-local">⚡ On-device idea</span>' : '';
+        const firstUsed = Array.isArray(recipe.usesFirstIngredients) ? recipe.usesFirstIngredients : [];
+        const firstBadge = firstUsed.length
+          ? '<span class="badge badge-first">⏳ Uses soon: ' + escapeHtml(firstUsed.join(', ')) + '</span>'
+          : '';
 
         card.innerHTML = `
           <div class="recipe-media">
@@ -5360,6 +5476,7 @@ main#mainContent{display:block;min-width:0}
               <span class="badge">🍳 ${escapeHtml(recipe.style || 'Any style')}</span>
               <span class="badge">🍽 Serves ${escapeHtml(String(serves))}</span>
               <span class="badge">📊 ${escapeHtml(difficulty)}</span>
+              ${firstBadge}
               ${localBadge}
             </div>
             ${nutritionHtml}
@@ -8749,12 +8866,25 @@ main#mainContent{display:block;min-width:0}
       return DISH_IMAGE_POOL[key % DISH_IMAGE_POOL.length];
     }
 
-    // Recalculate a quantity like "200 g (2 medium)" / "1 cup" / "2" for new servings
+    // Recalculate a quantity like "200 g (2 medium)" / "1 cup" / "1 1/2 cups"
+    // / "1/2 tsp" / "2" for new servings. Mixed numbers and simple fractions
+    // scale as one value (not digit by digit), and ratio 1 keeps the original
+    // text exactly as the recipe wrote it.
     function scaleQty(qty, ratio) {
       if (!qty) return '—';
-      return String(qty).replace(/(\d+(?:\.\d+)?)/g, function (m) {
-        const n = parseFloat(m) * ratio;
-        return (Math.round(n * 10) / 10).toString();
+      const r = (isFinite(ratio) && ratio > 0) ? ratio : 1;
+      if (r === 1) return String(qty);
+      const fmt = function (n) {
+        const rounded = Math.round(n * 100) / 100;
+        if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
+        return rounded.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+      };
+      return String(qty).replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/g, function (m, w, n, d, n2, d2, dec) {
+        let value;
+        if (w !== undefined && d !== undefined && parseInt(d, 10) > 0) value = parseInt(w, 10) + parseInt(n, 10) / parseInt(d, 10);
+        else if (n2 !== undefined && d2 !== undefined && parseInt(d2, 10) > 0) value = parseInt(n2, 10) / parseInt(d2, 10);
+        else value = parseFloat(dec);
+        return fmt(value * r);
       });
     }
 
@@ -10280,6 +10410,15 @@ main#mainContent{display:block;min-width:0}
         const max = limits[key];
         if (max !== undefined && (out[key] < 0 || out[key] > max)) delete out[key];
       });
+      // Energy consistency: protein, carbs and fat alone cannot supply far more
+      // calories than the stated total. Drop an internally impossible estimate
+      // rather than display invented numbers.
+      if (out.calories !== undefined) {
+        const macroKcal = (out.protein !== undefined ? out.protein * 4 : 0) +
+          (out.carbs !== undefined ? out.carbs * 4 : 0) +
+          (out.fat !== undefined ? out.fat * 9 : 0);
+        if (macroKcal > out.calories * 1.6 + 80) return null;
+      }
       return Object.keys(out).length ? out : null;
     }
 
@@ -10751,7 +10890,7 @@ main#mainContent{display:block;min-width:0}
           body: JSON.stringify({
             model: 'openai',
             temperature: 0.2,
-            max_tokens: 1500,
+            max_tokens: 2400,
             reasoning_effort: 'low',
             messages: [
               { role: 'system', content: 'You output only valid JSON.' },
@@ -10890,7 +11029,11 @@ main#mainContent{display:block;min-width:0}
         startFreeAiCooldown(FREE_AI_COOLDOWN_SECONDS);
         if (window.__ruviaKeyError) {
           window.__ruviaKeyError = false;
+          window.__ruviaGeminiFallback = false;
           showNotice('Your saved AI key did not work, so these recipes used the free AI. Open ⚙️ Use your own AI key to replace or remove it.');
+        } else if (window.__ruviaGeminiFallback) {
+          window.__ruviaGeminiFallback = false;
+          showNotice('Your saved-key AI was unavailable just now, so these recipes used the free AI.');
         }
       } catch (err) {
         clearTimeout(timer);
@@ -10909,6 +11052,7 @@ main#mainContent{display:block;min-width:0}
         // rules (time/difficulty preferences are relaxed for these quick ideas).
         const local = prepareGeneratedRecipes(buildLocalRecipes(uniqueItems), constraints, 'local', { relaxed: true }).accepted;
         window.__ruviaKeyError = false;
+        window.__ruviaGeminiFallback = false;
         if (local.length) {
           deliverGeneratedRecipes(local, 'local');
           showNotice(why + '. Here are quick on-device ideas from your kitchen that fit your diet and avoid list instead — tap ✨ Get recipes again in a minute for fresh AI recipes.');
