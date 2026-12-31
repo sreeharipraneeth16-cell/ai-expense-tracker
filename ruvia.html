@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF8F2" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="color-scheme" content="light" />
-  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'self' 'sha256-qF8CLl0PLDoaMW0fZXj8FCV4Sp0l778wMeetPUpBJM4=' 'sha256-McgKR72lQ5M85m6pEB4zxq39EALElLHWqvgHTn0ulIg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" id="ruviaCsp" content="default-src 'self'; script-src 'sha256-/4YwfnMGTDJ7IK9Z9M5/IpfpD+lm33FAYtKS2vDG9Eg=' 'sha256-McgKR72lQ5M85m6pEB4zxq39EALElLHWqvgHTn0ulIg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com https://thumb.wikimedia.org https://burst.shopifycdn.com https://images.rawpixel.com; connect-src 'self' https://generativelanguage.googleapis.com https://text.pollinations.ai https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183D32'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23FAF8F2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preconnect" href="https://burst.shopifycdn.com" crossorigin />
@@ -2702,6 +2702,256 @@ body.photo-lightbox-open{overflow:hidden}
   .photo-lightbox,.cook-step-position{display:none !important}
 }
 
+/* =========================================================
+   PERSONALISED DISCOVERY
+   Recommended for You, Recently viewed, cuisine / quick /
+   pantry / similar / novelty rails with shared reasons.
+   ========================================================= */
+.pr-shell{display:flex;flex-direction:column;min-width:0}
+.pr-block{position:relative;min-width:0}
+.pr-featured{
+  margin:0 0 clamp(38px,5vw,56px);padding:clamp(20px,3vw,30px);
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(250,246,238,.86));
+  border:1px solid var(--line);border-radius:30px;box-shadow:0 18px 46px rgba(24,61,50,.08);
+}
+.pr-eyebrow{
+  display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--terra-dark);margin-bottom:7px;
+}
+.pr-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr-clear-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:var(--white);color:var(--terra-dark);
+  border-radius:999px;padding:9px 15px;font-size:.76rem;font-weight:800;line-height:1.2;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease);
+}
+.pr-clear-btn:hover{background:var(--terra);border-color:var(--terra);color:#fff;transform:translateY(-1px)}
+.pr-clear-btn:active{transform:translateY(0) scale(.98)}
+.pr-rail-shell{position:relative;min-width:0}
+.pr-rail{
+  display:flex;align-items:stretch;gap:18px;min-width:0;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+  padding:4px 2px 18px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(24,61,50,.24) transparent;
+}
+.pr-rail::-webkit-scrollbar{height:8px}
+.pr-rail::-webkit-scrollbar-track{background:transparent}
+.pr-rail::-webkit-scrollbar-thumb{background:rgba(24,61,50,.22);border-radius:999px}
+.pr-rail::-webkit-scrollbar-thumb:hover{background:rgba(24,61,50,.36)}
+.pr-rail > .explore-card{
+  flex:0 0 clamp(250px,31.5%,332px);max-width:332px;min-width:0;
+  scroll-snap-align:start;
+}
+.pr-rail > .explore-card .explore-body{min-width:0}
+.pr-rail-btn{
+  position:absolute;top:39%;z-index:6;width:44px;height:44px;min-width:44px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--forest);
+  font-family:Georgia,serif;font-size:1.65rem;line-height:1;padding:0 0 4px;
+  box-shadow:0 12px 30px rgba(24,61,50,.18);
+  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease),opacity .18s var(--ease);
+}
+.pr-rail-btn.prev{left:-14px}
+.pr-rail-btn.next{right:-14px}
+.pr-rail-btn:hover:not(:disabled){
+  background:var(--forest);border-color:var(--forest);color:var(--white);transform:translateY(-1px);
+}
+[data-theme="dark"] .pr-rail-btn:hover:not(:disabled){background:var(--forest);border-color:var(--forest);color:#0C120D}
+.pr-rail-btn:disabled{opacity:.34;cursor:default}
+.pr-rail-shell:not(.is-scrollable) .pr-rail-btn{display:none}
+
+/* Shared honest reason chip on personalisation cards */
+.pr-reason{
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  max-width:100%;background:var(--sage-soft);color:var(--forest);
+  border:1px solid rgba(24,61,50,.08);border-radius:999px;
+  padding:4px 10px;font-size:.66rem;font-weight:800;letter-spacing:.01em;line-height:1.35;
+}
+.pr-reason span{color:var(--terra-dark);font-size:.72rem;line-height:1;flex-shrink:0}
+.explore-body .pr-reason{flex:0 0 auto}
+
+/* Recently viewed cards */
+.pr-viewed-card{
+  position:relative;display:flex;flex:0 0 clamp(250px,31.5%,332px);max-width:332px;min-width:0;
+  scroll-snap-align:start;background:var(--white);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(24,61,50,.07);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);
+}
+.pr-viewed-card:hover{transform:translateY(-4px);box-shadow:0 22px 52px rgba(24,61,50,.14);border-color:#DED5C5}
+.pr-viewed-open{
+  display:flex;flex-direction:column;width:100%;min-width:0;border:0;background:none;
+  padding:0;text-align:left;color:inherit;cursor:pointer;border-radius:inherit;
+}
+.pr-viewed-media{
+  position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#EAE4D7;flex-shrink:0;
+}
+.pr-viewed-media .explore-cuisine{left:10px;top:10px}
+.pr-viewed-media .explore-quick{right:10px;bottom:10px}
+.pr-viewed-open:hover .explore-img.is-loaded{transform:scale(1.055)}
+.pr-viewed-body{display:flex;flex-direction:column;gap:6px;padding:14px 15px 15px;min-width:0;width:100%}
+.pr-viewed-title{
+  font-family:'Fraunces',Georgia,serif;font-size:1.08rem;line-height:1.22;
+  color:var(--forest);letter-spacing:-.015em;overflow-wrap:anywhere;
+}
+.pr-viewed-meta{
+  display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;
+  font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.4;
+}
+.pr-viewed-meta b{color:var(--terra-dark);font-weight:800}
+.pr-viewed-meta span + span::before{
+  content:"";display:inline-block;width:3px;height:3px;border-radius:50%;
+  background:#C8C2B5;margin-right:8px;vertical-align:middle;
+}
+.pr-viewed-remove{
+  position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;min-width:40px;min-height:40px;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+  border:1px solid rgba(255,255,255,.65);border-radius:50%;
+  background:rgba(255,255,255,.94);color:var(--forest);font-size:1.15rem;line-height:1;
+  box-shadow:0 6px 18px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease);
+}
+.pr-viewed-remove:hover{background:var(--terra);border-color:var(--terra);color:#fff;transform:scale(1.06)}
+[data-theme="dark"] .pr-viewed-remove{background:rgba(27,33,29,.94);border-color:var(--line);color:var(--forest)}
+[data-theme="dark"] .pr-viewed-remove:hover{background:var(--terra);border-color:var(--terra);color:#151A16}
+
+/* Empty / prompt states inside personalisation sections */
+.pr-empty{
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  background:rgba(255,255,255,.78);border:1.5px dashed #D8D2C5;border-radius:22px;
+  padding:20px 22px;color:var(--muted);font-size:.9rem;line-height:1.6;
+}
+.pr-empty[hidden]{display:none !important}
+.pr-empty b{
+  font-family:'Fraunces',Georgia,serif;font-size:1.16rem;font-weight:600;
+  color:var(--forest);letter-spacing:-.01em;line-height:1.25;
+}
+.pr-empty p{margin:0;max-width:64ch}
+.pr-empty-cta{
+  display:inline-flex;align-items:center;gap:6px;margin-top:3px;
+  border-radius:999px;background:var(--forest);color:var(--white);
+  padding:10px 18px;font-weight:800;font-size:.8rem;text-decoration:none;
+  box-shadow:0 10px 24px rgba(24,61,50,.16);
+  transition:background .18s var(--ease),transform .18s var(--ease);
+}
+.pr-empty-cta:hover{background:var(--terra-dark);transform:translateY(-1px)}
+[data-theme="dark"] .pr-empty-cta{background:var(--forest);color:#0C120D}
+[data-theme="dark"] .pr-empty-cta:hover{background:var(--terra);color:#151A16}
+
+[data-theme="dark"] .pr-featured{background:linear-gradient(135deg,rgba(27,33,29,.96),rgba(25,31,27,.9));border-color:var(--line)}
+[data-theme="dark"] .pr-empty{background:rgba(27,33,29,.78);border-color:var(--line)}
+[data-theme="dark"] .pr-reason{border-color:var(--line)}
+[data-theme="dark"] .pr-clear-btn:hover{color:#151A16}
+[data-theme="dark"] .pr-viewed-meta span + span::before{background:#4A554D}
+
+@media (max-width:1020px){
+  .pr-rail > .explore-card,.pr-viewed-card{flex-basis:clamp(250px,44%,320px)}
+  .pr-rail-btn.prev{left:-10px}
+  .pr-rail-btn.next{right:-10px}
+}
+@media (max-width:640px){
+  .pr-featured{padding:18px 14px;border-radius:24px;margin-bottom:38px}
+  .pr-block .explore-block-head{gap:10px}
+  .pr-rail{gap:14px;padding:3px 2px 14px}
+  .pr-rail > .explore-card,.pr-viewed-card{flex-basis:min(84vw,310px);max-width:310px}
+  .pr-rail-btn{display:none !important}
+  .pr-rail-shell{overflow:visible}
+  .pr-clear-btn{padding:9px 13px}
+  .pr-empty{padding:17px 16px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pr-rail,.pr-viewed-card,.pr-rail-btn,.pr-clear-btn{scroll-behavior:auto !important}
+}
+@media print{
+  .pr-rail-btn,.pr-clear-btn,.pr-viewed-remove,.pr-empty-cta{display:none !important}
+  .pr-rail{overflow:visible !important;flex-wrap:wrap !important}
+  .pr-featured{box-shadow:none !important}
+}
+
+#profilePopName{overflow-wrap:anywhere}
+#profilePop .profile-link + .profile-link{margin-left:14px}
+/* =========================================================
+   OPTIONAL CLOUD SYNC, BACKUP & RESTORE
+   ========================================================= */
+.profile-cloud-card{grid-column:1 / -1;overflow:hidden}
+.cloud-hero{
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:28px 30px 26px;color:#FAF8F2;overflow:hidden;
+  background:
+    radial-gradient(520px 260px at 92% -30%,rgba(217,130,91,.42),transparent 68%),
+    radial-gradient(420px 240px at 4% 130%,rgba(168,185,160,.26),transparent 70%),
+    linear-gradient(135deg,#1D4A3B 0%,#183D32 48%,#102A22 100%);
+}
+.cloud-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background:radial-gradient(circle at 82px 18px,rgba(255,255,255,.12) 0 2px,transparent 2.5px) 0 0/26px 26px;
+}
+.cloud-hero > *{position:relative;z-index:1}
+.cloud-kicker{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#F3C3AB;margin-bottom:6px}
+.cloud-hero h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:0 0 8px;color:#FAF8F2}
+.cloud-hero p{margin:0;max-width:580px;color:rgba(255,255,255,.84);font-size:.9rem;line-height:1.55}
+.cloud-badge{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  padding:8px 14px;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.02em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#FAF8F2;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background .25s var(--ease),border-color .25s var(--ease);
+}
+.cloud-badge i{width:8px;height:8px;border-radius:50%;background:#A8B9A0;box-shadow:0 0 0 3px rgba(168,185,160,.25)}
+.cloud-badge[data-state="synced"] i{background:#7BD88F;box-shadow:0 0 0 3px rgba(123,216,143,.25)}
+.cloud-badge[data-state="syncing"] i{background:#F3C3AB;animation:cloudPulse 1s ease-in-out infinite}
+.cloud-badge[data-state="pending"] i,.cloud-badge[data-state="offline"] i{background:#F0B45E;box-shadow:0 0 0 3px rgba(240,180,94,.25)}
+.cloud-badge[data-state="error"] i{background:#F08C7A;box-shadow:0 0 0 3px rgba(240,140,122,.25)}
+@keyframes cloudPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.cloud-body{display:grid;gap:16px;padding-top:22px}
+.cloud-status{margin:0;font-size:.88rem;line-height:1.55;color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.cloud-panel{display:grid;gap:14px;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--ivory)}
+.cloud-panel[hidden]{display:none!important}
+.cloud-panel h4{margin:0;font-size:.98rem;color:var(--forest);font-family:inherit;font-weight:800;letter-spacing:-.01em}
+.cloud-help{margin:0;font-size:.8rem;line-height:1.6;color:var(--muted)}
+.cloud-help code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--forest)}
+.cloud-help a{color:var(--terra-dark);font-weight:700}
+.cloud-panel .profile-form{margin-top:0;gap:12px}
+.cloud-auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.cloud-account-top{display:flex;align-items:center;gap:14px;min-width:0}
+.cloud-avatar{width:46px;height:46px;flex-shrink:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--forest-2),var(--forest));color:#FAF8F2;font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;text-transform:uppercase;box-shadow:0 8px 20px rgba(24,61,50,.22)}
+.cloud-account-top strong{display:block;font-size:.98rem;color:var(--forest);line-height:1.3;word-break:break-word}
+.cloud-account-top div span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.cloud-msg{margin:0;min-height:1.2em;font-size:.84rem;font-weight:600;color:var(--forest);line-height:1.5}
+.cloud-msg[data-tone="error"]{color:#9E3B2A}
+.cloud-msg:empty{display:none}
+.cloud-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.action-btn.danger{border-color:#E7C3B8;color:#9E3B2A;background:#FDF3EF}
+.action-btn.danger:hover{background:#9E3B2A;border-color:#9E3B2A;color:#fff}
+.import-preview{display:grid;gap:10px;border:1px dashed #CBBFA9;border-radius:18px;padding:16px 18px;background:var(--ivory)}
+.import-preview[hidden]{display:none!important}
+.import-preview h4{margin:0;font-size:.92rem;color:var(--forest);font-family:inherit}
+.import-preview p{margin:0;font-size:.82rem;line-height:1.55;color:var(--muted)}
+.import-preview p strong{color:var(--ink)}
+.import-preview[data-tone="error"]{border-color:#E4B7AA;background:#FDF4F0}
+.import-preview[data-tone="error"] p{color:#8F3524}
+.import-check{display:flex;align-items:flex-start;gap:9px;font-size:.8rem;color:var(--ink);line-height:1.45;cursor:pointer}
+.import-check input{margin-top:2px;accent-color:var(--forest);width:16px;height:16px;flex-shrink:0}
+[data-theme="dark"] .cloud-panel{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .cloud-status,[data-theme="dark"] .import-preview{background:var(--ivory);border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .cloud-panel h4,[data-theme="dark"] .cloud-account-top strong,[data-theme="dark"] .cloud-msg{color:var(--forest)}
+[data-theme="dark"] .cloud-help code{background:var(--white)}
+[data-theme="dark"] .cloud-msg[data-tone="error"],[data-theme="dark"] .import-preview[data-tone="error"] p{color:#B5462F}
+[data-theme="dark"] .cloud-badge{background:rgba(21,26,22,.55);border-color:rgba(255,255,255,.2)}
+[data-theme="dark"] .action-btn.danger{background:#2E211D;border-color:#5B3D2E;color:#F3B497}
+@media (max-width:640px){
+  /* 16px form text stops iOS Safari auto-zooming when a field is focused. */
+  .cloud-panel input,.profile-card .profile-row input,.profile-card .profile-row select{font-size:16px}
+  .cloud-hero{padding:22px 18px 20px;align-items:flex-start;flex-direction:column;gap:14px}
+  .cloud-body{padding:16px 14px 18px}
+  .cloud-panel{padding:16px 14px;border-radius:18px}
+  .cloud-auth-grid{grid-template-columns:1fr}
+  .cloud-actions .action-btn,.cloud-panel .profile-actions .action-btn{flex:1 1 auto;justify-content:center;min-height:44px}
+  .import-preview{padding:14px}
+}
+
   </style>
 </head>
 <body id="top">
@@ -2720,18 +2970,19 @@ body.photo-lightbox-open{overflow:hidden}
         <a href="#recent">My Recipes</a>
         <a href="#profile">Profile</a>
         <div class="profile-wrap">
-          <button type="button" class="nav-profile-btn" id="profileBtn" aria-expanded="false" aria-controls="profilePop" aria-haspopup="true" aria-label="Open your guest profile menu"><span aria-hidden="true">🍃</span> Guest</button>
+          <button type="button" class="nav-profile-btn" id="profileBtn" aria-expanded="false" aria-controls="profilePop" aria-haspopup="true" aria-label="Open your guest profile menu"><span aria-hidden="true" id="profileBtnIcon">🍃</span> <span id="profileBtnLabel">Guest</span></button>
           <div class="profile-pop" id="profilePop" role="dialog" aria-label="Your local profile" hidden>
             <div class="profile-top">
-              <span class="profile-avatar" aria-hidden="true">🍃</span>
-              <div><strong>Guest cook</strong><span>No account needed</span></div>
+              <span class="profile-avatar" id="profilePopAvatar" aria-hidden="true">🍃</span>
+              <div><strong id="profilePopName">Guest cook</strong><span id="profilePopMeta">No account needed</span></div>
             </div>
-            <p class="profile-note">Ruvia keeps everything on this device. Your saved dishes and recent recipes never leave this browser.</p>
+            <p class="profile-note" id="profilePopNote">Ruvia keeps everything on this device. Your saved dishes and recent recipes never leave this browser.</p>
             <div class="profile-stats">
               <div><b id="profileFavCount">0</b><span>Saved</span></div>
               <div><b id="profileRecentCount">0</b><span>Recent</span></div>
             </div>
             <a class="profile-link" href="#recent">Open My Recipes →</a>
+            <a class="profile-link" href="#profileCloudCard" id="profilePopCloudLink">Cloud sync &amp; backup →</a>
           </div>
         </div>
         <a class="nav-cta" href="#create">Start cooking</a>
@@ -3082,6 +3333,122 @@ body.photo-lightbox-open{overflow:hidden}
       <div class="explore-state-slot" id="exploreHydrateError" role="alert" hidden></div>
 
       <div id="exploreCurated">
+        <div class="pr-shell" id="personalizationRoot" data-personalization="v1" data-cloud-sync="optional" hidden>
+          <p class="sr-only" id="personalizationStatus" role="status" aria-live="polite"></p>
+
+          <section class="explore-block pr-block" id="recentlyViewedSection" aria-labelledby="recentlyViewedTitle" hidden>
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">Pick up where you left off</span>
+                <h3 id="recentlyViewedTitle">Recently viewed</h3>
+                <p>Your latest opened recipes, newest first — kept only on this device.</p>
+              </div>
+              <div class="pr-head-actions">
+                <button type="button" class="pr-clear-btn" id="recentlyViewedClear" data-viewed-clear>Clear history</button>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="recentlyViewedRail" aria-controls="recentlyViewedRail" aria-label="Scroll recently viewed recipes left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail pr-viewed-rail" id="recentlyViewedRail" aria-label="Recently viewed recipes" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="recentlyViewedRail" aria-controls="recentlyViewedRail" aria-label="Scroll recently viewed recipes right"><span aria-hidden="true">›</span></button>
+            </div>
+          </section>
+
+          <section class="explore-block pr-block pr-featured" id="forYouSection" aria-labelledby="forYouTitle" tabindex="-1">
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">Made for your kitchen</span>
+                <h3 id="forYouTitle">Recommended for You</h3>
+                <p id="forYouSub">Personal picks built from your profile, saved recipes, recent views, time, skill and pantry.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="forYouRail" aria-controls="forYouRail" aria-label="Scroll recommended recipes left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="forYouRail" aria-label="Recommended recipes" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="forYouRail" aria-controls="forYouRail" aria-label="Scroll recommended recipes right"><span aria-hidden="true">›</span></button>
+            </div>
+            <div class="pr-empty" id="forYouEmpty" hidden></div>
+          </section>
+
+          <section class="explore-block pr-block" id="cuisineRecSection" aria-labelledby="cuisineRecTitle" tabindex="-1" hidden>
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">A cuisine close to your heart</span>
+                <h3 id="cuisineRecTitle">Because You Like Indian Food</h3>
+                <p id="cuisineRecSub">Hand-picked dishes from a cuisine you enjoy.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="cuisineRecRail" aria-controls="cuisineRecRail" aria-label="Scroll cuisine recommendations left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="cuisineRecRail" aria-label="Cuisine recommendations" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="cuisineRecRail" aria-controls="cuisineRecRail" aria-label="Scroll cuisine recommendations right"><span aria-hidden="true">›</span></button>
+            </div>
+          </section>
+
+          <section class="explore-block pr-block" id="quickMealsSection" aria-labelledby="quickMealsTitle" tabindex="-1">
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">On the table sooner</span>
+                <h3 id="quickMealsTitle">Quick Meals for You</h3>
+                <p id="quickMealsSub">Ready in 30 minutes or less.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="quickMealsRail" aria-controls="quickMealsRail" aria-label="Scroll quick meal recommendations left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="quickMealsRail" aria-label="Quick meal recommendations" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="quickMealsRail" aria-controls="quickMealsRail" aria-label="Scroll quick meal recommendations right"><span aria-hidden="true">›</span></button>
+            </div>
+            <div class="pr-empty" id="quickMealsEmpty" hidden></div>
+          </section>
+
+          <section class="explore-block pr-block" id="ingredientRecSection" aria-labelledby="ingredientRecTitle" tabindex="-1">
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">Cook from what you have</span>
+                <h3 id="ingredientRecTitle">Based on Your Ingredients</h3>
+                <p id="ingredientRecSub">Recipes that make the most of the ingredients in your kitchen.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell" id="ingredientRecShell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="ingredientRecRail" aria-controls="ingredientRecRail" aria-label="Scroll ingredient-based recommendations left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="ingredientRecRail" aria-label="Recipes using your ingredients" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="ingredientRecRail" aria-controls="ingredientRecRail" aria-label="Scroll ingredient-based recommendations right"><span aria-hidden="true">›</span></button>
+            </div>
+            <div class="pr-empty" id="ingredientRecEmpty" hidden></div>
+          </section>
+
+          <section class="explore-block pr-block" id="similarSection" aria-labelledby="similarTitle" tabindex="-1" hidden>
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">More of what you love</span>
+                <h3 id="similarTitle">Similar to Your Favourites</h3>
+                <p id="similarSub">Picked from shared cuisines, styles, meals and ingredients.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="similarRail" aria-controls="similarRail" aria-label="Scroll similar recipe recommendations left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="similarRail" aria-label="Similar recipe recommendations" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="similarRail" aria-controls="similarRail" aria-label="Scroll similar recipe recommendations right"><span aria-hidden="true">›</span></button>
+            </div>
+          </section>
+
+          <section class="explore-block pr-block" id="exploreNewSection" aria-labelledby="exploreNewTitle" tabindex="-1">
+            <div class="explore-block-head">
+              <div>
+                <span class="pr-eyebrow">Beyond the usual</span>
+                <h3 id="exploreNewTitle">Explore Something New</h3>
+                <p id="exploreNewSub">Fresh cuisines and styles outside your usual picks.</p>
+              </div>
+            </div>
+            <div class="pr-rail-shell">
+              <button type="button" class="pr-rail-btn prev" data-rail-dir="-1" data-rail-target="exploreNewRail" aria-controls="exploreNewRail" aria-label="Scroll new recipe ideas left"><span aria-hidden="true">‹</span></button>
+              <div class="pr-rail" id="exploreNewRail" aria-label="New recipe ideas" tabindex="0"></div>
+              <button type="button" class="pr-rail-btn next" data-rail-dir="1" data-rail-target="exploreNewRail" aria-controls="exploreNewRail" aria-label="Scroll new recipe ideas right"><span aria-hidden="true">›</span></button>
+            </div>
+            <div class="pr-empty" id="exploreNewEmpty" hidden></div>
+          </section>
+        </div>
+
         <section class="explore-block" aria-labelledby="trendingTitle">
           <div class="explore-block-head">
             <div>
@@ -3303,7 +3670,7 @@ body.photo-lightbox-open{overflow:hidden}
     <div class="section-head">
       <div class="section-label">Made for you</div>
       <h2>Your cooking profile.</h2>
-      <p>Your tastes, preferences and personal stats — all kept privately on this device.</p>
+      <p>Your tastes, preferences and personal stats — private on this device, with optional sync when you sign in.</p>
     </div>
 
     <div class="profile-grid">
@@ -3490,12 +3857,94 @@ body.photo-lightbox-open{overflow:hidden}
             </div>
             <div class="profile-actions">
               <button type="button" class="action-btn" id="profileExportBtn">Export my data</button>
+              <button type="button" class="action-btn ghost" id="profileImportBtn">Import backup</button>
+              <input type="file" id="profileImportFile" accept="application/json,.json" hidden />
               <button type="button" class="action-btn ghost" id="profileClearRecentBtn">Clear recently explored</button>
               <button type="button" class="action-btn ghost" id="profileClearSavedBtn">Clear saved recipes</button>
               <button type="button" class="action-btn ghost" id="profileResetPrefsBtn">Reset preferences</button>
             </div>
-            <p class="profile-note-text">Everything stays on this device. Ruvia sends only your ingredient list to the AI provider when you generate — never your profile data or API keys.</p>
+            <div class="import-preview" id="profileImportPreview" role="region" aria-label="Backup preview" hidden>
+              <h4 id="importPreviewTitle">Backup preview</h4>
+              <p id="importPreviewSummary"></p>
+              <label class="import-check" id="importReplaceRow"><input type="checkbox" id="importReplace" /> Replace my current data instead of merging it</label>
+              <div class="profile-actions">
+                <button type="button" class="action-btn" id="importConfirmBtn">Restore backup</button>
+                <button type="button" class="action-btn ghost" id="importCancelBtn">Cancel</button>
+              </div>
+            </div>
+            <p class="profile-note-text">Everything stays on this device unless you choose to sign in to cloud sync. Backups are plain JSON files you control. Ruvia sends only your ingredient list to the AI provider when you generate — never your profile data or API keys.</p>
           </div>
+        </div>
+      </article>
+
+      <article class="cookbook-card profile-card profile-cloud-card" id="profileCloudCard">
+        <div class="cloud-hero">
+          <div>
+            <span class="cloud-kicker">Optional cloud</span>
+            <h3>Cloud sync &amp; devices</h3>
+            <p>Keep your cookbook, favourites and preferences in step across devices. Off by default — local mode keeps working exactly as before.</p>
+          </div>
+          <span class="cloud-badge" id="cloudBadge" data-state="local"><i aria-hidden="true"></i><span id="cloudBadgeText">Local only</span></span>
+        </div>
+        <div class="dish-body cloud-body">
+          <p class="cloud-status" id="cloudStatus" role="status" aria-live="polite">Local mode — everything is stored on this device only.</p>
+
+          <div class="cloud-panel" id="cloudSetupPanel" hidden>
+            <h4>Connect a Supabase project</h4>
+            <p class="cloud-help">Create a free <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a> project, run <code>supabase/schema.sql</code> in its SQL editor, then paste the project URL and public anon (or publishable) key below. Only public client keys belong here — never paste a service-role or secret key.</p>
+            <div class="profile-form">
+              <div class="profile-row">
+                <label for="cloudProjectUrl">Project URL</label>
+                <input id="cloudProjectUrl" type="url" inputmode="url" placeholder="https://your-project.supabase.co" autocomplete="off" spellcheck="false" maxlength="200" />
+              </div>
+              <div class="profile-row">
+                <label for="cloudAnonKey">Public anon / publishable key</label>
+                <input id="cloudAnonKey" type="password" placeholder="eyJ… or sb_publishable_…" autocomplete="off" spellcheck="false" maxlength="4096" />
+              </div>
+              <div class="profile-actions">
+                <button type="button" class="action-btn" id="cloudConfigSaveBtn">Save cloud setup</button>
+                <button type="button" class="action-btn ghost" id="cloudConfigCancelBtn" hidden>Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cloud-panel" id="cloudAuthPanel" hidden>
+            <h4>Sign in or create an account</h4>
+            <div class="cloud-auth-grid">
+              <div class="profile-row">
+                <label for="cloudEmail">Email</label>
+                <input id="cloudEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="200" spellcheck="false" />
+              </div>
+              <div class="profile-row">
+                <label for="cloudPassword">Password</label>
+                <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" maxlength="128" />
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button type="button" class="action-btn" id="cloudSignInBtn">Sign in</button>
+              <button type="button" class="action-btn ghost" id="cloudSignUpBtn">Create account</button>
+              <button type="button" class="action-btn ghost" id="cloudConfigEditBtn">Change project</button>
+            </div>
+            <p class="cloud-help">Accounts are optional and handled directly by your Supabase project. Ruvia never sees your password. Recipe notes stay on this device and are never uploaded.</p>
+          </div>
+
+          <div class="cloud-panel cloud-account" id="cloudAccountPanel" hidden>
+            <div class="cloud-account-top">
+              <span class="cloud-avatar" id="cloudAvatar" aria-hidden="true">R</span>
+              <div>
+                <strong id="cloudAccountEmail">—</strong>
+                <span id="cloudAccountMeta">Signed in</span>
+              </div>
+            </div>
+            <div class="cloud-actions">
+              <button type="button" class="action-btn" id="cloudSyncNowBtn">Sync now</button>
+              <button type="button" class="action-btn ghost" id="cloudSignOutBtn">Sign out</button>
+              <button type="button" class="action-btn ghost danger" id="cloudDeleteBtn">Delete cloud account</button>
+            </div>
+            <p class="cloud-help">Syncs preferences, saved and personal recipes, favourites, collections, recently viewed and recently generated recipes. Recipe notes stay on this device and are never uploaded. Deleting your cloud account removes the account and its synced copy — data on this device is kept.</p>
+          </div>
+
+          <p class="cloud-msg" id="cloudMessage" role="status" aria-live="polite"></p>
         </div>
       </article>
     </div>
@@ -3844,7 +4293,7 @@ body.photo-lightbox-open{overflow:hidden}
       ingredients: 40, ingredientLen: 80, avoidTerms: 30, avoidLen: 60,
       query: 100, notes: 1000, name: 140, description: 600, step: 600,
       tip: 400, tipsLen: 400, collectionName: 42, collectionRecipes: 60,
-      collections: 30, saved: 30, recent: 9, favs: 100, shopping: 100,
+      collections: 30, saved: 30, recent: 9, viewed: 12, favs: 100, shopping: 100,
       keyLen: 200, profileName: 40, profileBio: 120, allergens: 240,
       ingredientQtyLen: 60, tipCount: 3, stepCount: 30, ingredientCount: 40, subsCount: 4
     });
@@ -4527,6 +4976,7 @@ body.photo-lightbox-open{overflow:hidden}
           } else if (filterName === 'meal') {
             selectedMeal = pickAllowed(val, RUviaAllowed.meals, 'Any');
           }
+          if (typeof refreshPersonalization === 'function') refreshPersonalization();
         });
       });
     }
@@ -4541,10 +4991,12 @@ body.photo-lightbox-open{overflow:hidden}
     timeFilter.addEventListener('change', (e) => {
       selectedTime = pickAllowed(e.target.value, RUviaAllowed.times, 'Any');
       e.target.value = selectedTime;
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
     });
     cuisineFilter.addEventListener('change', (e) => {
       selectedCuisine = pickAllowed(e.target.value, RUviaAllowed.generatorCuisines, 'Any');
       e.target.value = selectedCuisine;
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
     });
     spiceFilter.addEventListener('change', (e) => {
       selectedSpice = pickAllowed(e.target.value, RUviaAllowed.spices, 'Any');
@@ -4553,8 +5005,12 @@ body.photo-lightbox-open{overflow:hidden}
     if (difficultyFilter) difficultyFilter.addEventListener('change', (e) => {
       selectedDifficulty = pickAllowed(e.target.value, RUviaAllowed.difficulties, 'Any');
       e.target.value = selectedDifficulty;
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
     });
-    if (avoidInput) avoidInput.addEventListener('input', (e) => { customAvoidText = sanitizeAvoidText(e.target.value); });
+    if (avoidInput) avoidInput.addEventListener('input', (e) => {
+      customAvoidText = sanitizeAvoidText(e.target.value);
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
+    });
 
     function syncGoalToggles() {
       if (!goalToggles) return;
@@ -4570,6 +5026,7 @@ body.photo-lightbox-open{overflow:hidden}
       if (btn.dataset.goal === 'budget') selectedGoalBudget = !selectedGoalBudget;
       else if (btn.dataset.goal === 'highProtein') selectedGoalHighProtein = !selectedGoalHighProtein;
       syncGoalToggles();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
     });
 
     // ------------------------------------------------------------------
@@ -5763,6 +6220,7 @@ body.photo-lightbox-open{overflow:hidden}
         if (!clean.some(function (x) { return x.toLowerCase() === key; })) useFirst.delete(key);
       });
       renderSelectedChips();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
     }
     function addIngredient(item) {
       setIngredientList(getIngredientList().concat(item));
@@ -5794,6 +6252,7 @@ body.photo-lightbox-open{overflow:hidden}
         chip.querySelector('.use-first-btn').addEventListener('click', () => {
           if (useFirst.has(key)) useFirst.delete(key); else useFirst.add(key);
           renderSelectedChips();
+          if (typeof refreshPersonalization === 'function') refreshPersonalization();
         });
         chip.querySelector('.remove-chip').addEventListener('click', () => {
           setIngredientList(getIngredientList().filter(x => x.toLowerCase() !== key));
@@ -5837,6 +6296,8 @@ body.photo-lightbox-open{overflow:hidden}
       refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
       if (typeof renderProfileStats === 'function') renderProfileStats();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('favourites');
     }
     function favButton(name) {
       const active = getFavs().includes(name);
@@ -7124,7 +7585,10 @@ body.photo-lightbox-open{overflow:hidden}
     // ------------------------------------------------------------------
     // Card & curated section markup
     // ------------------------------------------------------------------
-    function exploreCardHtml(recipe, compact, highlightQuery) {
+    function exploreCardHtml(recipe, compact, highlightQuery, reason) {
+      const reasonHtml = reason
+        ? '<span class="pr-reason"><span aria-hidden="true">✦</span> ' + escapeHtml(reason) + '</span>'
+        : '';
       const tags = [];
       if (recipe.vegan) tags.push({ label: 'Vegan', cls: 'vegan' });
       else if (recipe.vegetarian) tags.push({ label: 'Vegetarian', cls: '' });
@@ -7156,6 +7620,7 @@ body.photo-lightbox-open{overflow:hidden}
           favButton(recipe.name) +
         '</div>' +
         '<div class="explore-body">' +
+          reasonHtml +
           '<div class="explore-tags">' + tagHtml + '</div>' +
           '<h4>' + (highlightQuery ? exploreHighlightHtml(recipe.name, highlightQuery) : escapeHtml(recipe.name)) + '</h4>' +
           '<p>' + escapeHtml(recipe.description) + '</p>' +
@@ -7319,7 +7784,1438 @@ body.photo-lightbox-open{overflow:hidden}
         grid.innerHTML = row.list.map(function (r) { return exploreCardHtml(r, true); }).join('');
       });
 
+      if (typeof renderPersonalization === 'function') renderPersonalization();
       enhanceExploreImages(document.getElementById('exploreCurated'));
+    }
+
+    // ------------------------------------------------------------------
+    // PERSONALISED DISCOVERY ENGINE
+    // Rule-based scoring over the local catalog. Every signal comes from
+    // the user's own device data (profile, saved, favourites, views, pantry
+    // and generator filters); nothing is random and nothing leaves the page.
+    // ------------------------------------------------------------------
+    const VIEWED_KEY = 'ruvia_viewed';
+    const PERSONALIZATION_VIEWED_ORIGINS = ['explore', 'generated', 'cookbook', 'recent', 'viewed', 'shared'];
+    const PERSONALIZATION_SECTION_CAP = 6;
+    let personalizationDirty = false;
+    let cloudSyncTimer = null;
+    let railSyncFrame = null;
+
+    // ---------- Recently viewed storage (efficient, capped, deduped) ----------
+    function sanitizeViewedEntry(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const source = (raw.recipe && typeof raw.recipe === 'object' && !Array.isArray(raw.recipe)) ? raw.recipe : raw;
+      const recipe = sanitizeRecipeSnapshot(source);
+      if (!recipe) return null;
+      let viewedAt = Number(raw.viewedAt);
+      if (!isFinite(viewedAt) || viewedAt <= 0) viewedAt = 0;
+      viewedAt = Math.min(viewedAt, 4102444800000);
+      const origin = pickAllowed(String(raw.origin || '').toLowerCase(), PERSONALIZATION_VIEWED_ORIGINS, 'explore');
+      return { recipe: recipe, viewedAt: viewedAt, origin: origin };
+    }
+
+    function sanitizeViewedList(value) {
+      if (!Array.isArray(value)) return [];
+      const out = [];
+      const seen = Object.create(null);
+      for (let i = 0; i < value.length && out.length < RUviaLimits.viewed; i++) {
+        const entry = sanitizeViewedEntry(value[i]);
+        if (!entry) continue;
+        const key = String(entry.recipe.name || '').toLowerCase();
+        if (!key || seen[key]) continue;
+        seen[key] = true;
+        out.push(entry);
+      }
+      out.sort(function (a, b) { return (b.viewedAt - a.viewedAt); });
+      return out.slice(0, RUviaLimits.viewed);
+    }
+
+    function getViewedRecipes() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(VIEWED_KEY) || '[]');
+        return sanitizeViewedList(raw);
+      } catch (e) { return []; }
+    }
+
+    function saveViewedList(list) {
+      const clean = sanitizeViewedList(list).slice(0, RUviaLimits.viewed);
+      try { localStorage.setItem(VIEWED_KEY, JSON.stringify(clean)); } catch (e) { /* storage full or blocked */ }
+      return clean;
+    }
+
+    function recordViewedRecipe(recipe, origin) {
+      const snapshot = sanitizeRecipeSnapshot(recipe);
+      if (!snapshot) return null;
+      const cleanOrigin = pickAllowed(String(origin || '').toLowerCase(), PERSONALIZATION_VIEWED_ORIGINS, 'explore');
+      const key = String(snapshot.name).toLowerCase();
+      const previous = getViewedRecipes();
+      const newestTime = previous.length ? previous[0].viewedAt : 0;
+      const now = Math.max(Date.now(), newestTime + 1);
+      const entry = { recipe: snapshot, viewedAt: now, origin: cleanOrigin };
+      const next = [entry].concat(previous.filter(function (item) {
+        return String(item.recipe.name || '').toLowerCase() !== key;
+      })).slice(0, RUviaLimits.viewed);
+      saveViewedList(next);
+      scheduleCloudSync('viewed');
+      return entry;
+    }
+
+    function removeViewedRecipe(name) {
+      const key = String(name || '').trim().toLowerCase();
+      if (!key) return false;
+      const previous = getViewedRecipes();
+      const next = previous.filter(function (item) {
+        return String(item.recipe.name || '').toLowerCase() !== key;
+      });
+      if (next.length === previous.length) return false;
+      saveViewedList(next);
+      refreshPersonalization();
+      scheduleCloudSync('viewed-removed');
+      return true;
+    }
+
+    function clearViewedHistory() {
+      const had = getViewedRecipes().length > 0;
+      try { localStorage.setItem(VIEWED_KEY, '[]'); } catch (e) {}
+      refreshPersonalization();
+      if (had) scheduleCloudSync('viewed-cleared');
+      return had;
+    }
+
+    function viewedTimeLabel(timestamp) {
+      const t = Number(timestamp);
+      if (!isFinite(t) || t <= 0) return 'Viewed recently';
+      const diff = Math.max(0, Date.now() - t);
+      const minute = 60000, hour = 3600000, day = 86400000;
+      if (diff < minute) return 'Just now';
+      if (diff < hour) return Math.floor(diff / minute) + ' min ago';
+      if (diff < day) return Math.floor(diff / hour) + ' hr ago';
+      if (diff < day * 2) return 'Yesterday';
+      if (diff < day * 7) return Math.floor(diff / day) + ' days ago';
+      const d = new Date(t);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return d.getDate() + ' ' + months[d.getMonth()];
+    }
+
+    // ---------- Optional cloud sync adapter (off unless a provider opts in) ----------
+    // Every local change funnels through here. The built-in optional Supabase
+    // sync uses cloudMarkDirty() below; third-party adapters can still opt in
+    // by defining window.ruviaCloudSync = { enabled: true, push(payload) {} }.
+    function scheduleCloudSync(reason) {
+      if (typeof cloudMarkDirty === 'function') {
+        try { cloudMarkDirty(reason); } catch (e) { /* cloud bookkeeping must never break local features */ }
+      }
+      const adapter = window.ruviaCloudSync;
+      if (!adapter || adapter.enabled !== true || typeof adapter.push !== 'function') return false;
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(function () {
+        cloudSyncTimer = null;
+        const current = window.ruviaCloudSync;
+        if (!current || current.enabled !== true || typeof current.push !== 'function') return;
+        try {
+          const result = current.push({
+            version: 1,
+            reason: sanitizeText(reason, 40),
+            updatedAt: Date.now(),
+            profile: getProfile(),
+            saved: getSavedRecipes(),
+            favourites: getFavs(),
+            recentlyViewed: getViewedRecipes()
+          });
+          if (result && typeof result.catch === 'function') result.catch(function () {});
+        } catch (e) { /* a failing provider must never break local discovery */ }
+      }, 250);
+      return true;
+    }
+
+    // ---------- Text / ingredient helpers ----------
+    function prKey(value) {
+      let text = String(value === null || value === undefined ? '' : value).toLowerCase();
+      try { text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+      return text.replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    function prNameKey(value) { return String(value || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+
+    const PR_TOKEN_ALIASES = Object.freeze({
+      tomatoes: 'tomato', potatoes: 'potato', berries: 'berry', strawberries: 'strawberry',
+      blueberries: 'blueberry', raspberries: 'raspberry', leaves: 'leaf', anchovies: 'anchovy',
+      cookies: 'cookie', peas: 'pea', chickpeas: 'chickpea', oats: 'oat', yoghurt: 'yogurt',
+      yogurts: 'yogurt', cilantro: 'coriander', chillies: 'chilli', chilis: 'chilli',
+      chili: 'chilli', chilies: 'chilli', shrimp: 'prawn', aubergines: 'aubergine',
+      courgette: 'zucchini', courgettes: 'zucchini', bell: 'pepper', capsicum: 'pepper',
+      scallions: 'spring onion', 'spring onions': 'spring onion', garbanzo: 'chickpea',
+      garbanzos: 'chickpea', 'greek yogurt': 'yogurt', 'greek yoghurt': 'yogurt'
+    });
+    const PR_TOKEN_STOPWORDS = Object.freeze(new Set([
+      'fresh', 'ground', 'dried', 'chopped', 'cooked', 'raw', 'ripe', 'large', 'small',
+      'medium', 'baby', 'plain', 'frozen', 'mixed', 'whole', 'boneless', 'skinless',
+      'low', 'fat', 'light', 'extra', 'virgin', 'fine', 'sea', 'of', 'and', 'or', 'the',
+      'a', 'an', 'to', 'taste', 'for', 'frying', 'pinch', 'handful', 'clove', 'cloves'
+    ]));
+    const PR_SIGNAL_STOPWORDS = Object.freeze(new Set(['salt', 'water']));
+
+    function prSingular(word) {
+      if (PR_TOKEN_ALIASES[word]) return PR_TOKEN_ALIASES[word];
+      if (word.length > 4 && /ies$/.test(word)) return word.slice(0, -3) + 'y';
+      if (word.length > 4 && /(oes|ches|shes|xes|zes)$/.test(word)) return word.slice(0, -2);
+      if (word.length > 3 && /s$/.test(word) && !/ss$/.test(word)) return word.slice(0, -1);
+      return word;
+    }
+    function prRawWords(value) {
+      let text = String(value === null || value === undefined ? '' : value).toLowerCase();
+      try { text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+      return text.replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+    }
+    function prPhraseAlias(words) {
+      const joined = words.join(' ');
+      if (PR_TOKEN_ALIASES[joined]) return PR_TOKEN_ALIASES[joined];
+      return null;
+    }
+    function prTokens(value) {
+      const raw = prRawWords(value);
+      const phrase = prPhraseAlias(raw);
+      if (phrase) return phrase.split(/\s+/).filter(function (w) { return !PR_TOKEN_STOPWORDS.has(w); });
+      const out = [];
+      const seen = Object.create(null);
+      for (let i = 0; i < raw.length; i++) {
+        let w = raw[i];
+        if (PR_TOKEN_STOPWORDS.has(w)) continue;
+        // two-word aliases such as "spring onions" or "greek yogurt"
+        if (i + 1 < raw.length) {
+          const pair = prPhraseAlias([w, raw[i + 1]]);
+          if (pair) {
+            pair.split(/\s+/).forEach(function (part) {
+              if (part && !seen[part] && !PR_TOKEN_STOPWORDS.has(part)) { seen[part] = true; out.push(part); }
+            });
+            i++;
+            continue;
+          }
+        }
+        w = prSingular(w);
+        if (!w || w.length < 2 || seen[w]) continue;
+        seen[w] = true;
+        out.push(w);
+      }
+      return out;
+    }
+
+    // ---------- Allergen / avoid-list rules ----------
+    // Each rule has a trigger regex (what the user may have typed) and a
+    // wider ingredient regex (what a recipe may contain). Free-from flags on
+    // catalog recipes protect recipes that are explicitly dairy/gluten-free.
+    const PR_AVOID_RULES = Object.freeze([
+      {
+        id: 'dairy',
+        trigger: /\b(dairy|lactose|milk|butter|cheese|cream|ghee|yogurt|yoghurt|paneer|whey|casein)\b/,
+        ingredients: /\b(milk|butter|cream|cheese|yogurt|yoghurt|ghee|paneer|parmesan|mozzarella|mascarpone|gruyere|gruyère|feta|halloumi|curd|whey|casein|kefir|ricotta)\b/,
+        exclude: /\b(coconut|oat|almond|soy|soya|rice|cashew|hemp|pea)\s+(milk|yogurt|yoghurt|cream)\b/,
+        flag: 'dairyFree'
+      },
+      {
+        id: 'gluten',
+        trigger: /\b(gluten|wheat|coeliac|celiac)\b/,
+        ingredients: /\b(spaghetti|pasta|penne|macaroni|lasagn[a-z]*|fettuccine|linguine|couscous|bread|baguette|sourdough|pita|roti|naan|flour|wheat|barley|rye|seitan|breadcrumb[s]?|granola|ladyfinger[s]?|biscuit[s]?|malt|ramen|miso|soy sauce)\b/,
+        flag: 'glutenFree'
+      },
+      {
+        id: 'peanut',
+        trigger: /\b(peanuts?|groundnuts?)\b/,
+        ingredients: /\b(peanuts?|groundnuts?|peanut butter)\b/
+      },
+      {
+        id: 'treenut',
+        trigger: /\b(tree nuts?|almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|brazil nuts?|pine nuts?|praline|marzipan)\b/,
+        ingredients: /\b(almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|brazil nuts?|pine nuts?|praline|marzipan|flaked almonds?)\b/
+      },
+      {
+        id: 'nuts',
+        trigger: /^nuts?$/,
+        ingredients: /\b(almonds?|cashews?|walnuts?|pecans?|pistachios?|hazelnuts?|macadamias?|brazil nuts?|pine nuts?|praline|marzipan|peanuts?|groundnuts?|flaked almonds?)\b/
+      },
+      {
+        id: 'sesame',
+        trigger: /\b(sesame|tahini)\b/,
+        ingredients: /\b(sesame|tahini)\b/
+      },
+      {
+        id: 'egg',
+        trigger: /\beggs?\b/,
+        ingredients: /\beggs?\b|\begg (yolks?|whites?)\b|\bmayonnaise\b|\bmayo\b|\bmeringue\b|\bomelette\b/
+      },
+      {
+        id: 'soy',
+        trigger: /\b(soy|soya|soja|soybean|edamame|tofu|tempeh|miso)\b/,
+        ingredients: /\b(soy|soya|soja|soybean|soy sauce|edamame|tofu|tempeh|miso)\b/
+      },
+      {
+        id: 'fish',
+        trigger: /\b(fish|anchovies?|anchovy|sardines?|mackerel|tuna|salmon|cod|trout|halibut|tilapia|sea bass|worcestershire)\b/,
+        ingredients: /\b(fish|fish sauce|anchovies?|anchovy|sardines?|mackerel|tuna|salmon|cod|trout|halibut|tilapia|sea bass|worcestershire)\b/
+      },
+      {
+        id: 'shellfish',
+        trigger: /\b(shellfish|prawns?|shrimp|crab|lobster|mussels?|clams?|oysters?|scallops?|squid|calamari|octopus|crayfish)\b/,
+        ingredients: /\b(shellfish|prawns?|shrimp|crab|lobster|mussels?|clams?|oysters?|scallops?|squid|calamari|octopus|crayfish)\b/
+      },
+      {
+        id: 'seafood',
+        trigger: /\bseafood\b/,
+        ingredients: /\b(fish|fish sauce|anchovies?|anchovy|sardines?|mackerel|tuna|salmon|cod|trout|halibut|tilapia|sea bass|worcestershire|shellfish|prawns?|shrimp|crab|lobster|mussels?|clams?|oysters?|scallops?|squid|calamari|octopus|crayfish)\b/
+      },
+      {
+        id: 'mustard',
+        trigger: /\bmustard\b/,
+        ingredients: /\bmustard\b/
+      },
+      {
+        id: 'celery',
+        trigger: /\b(celery|celeriac)\b/,
+        ingredients: /\b(celery|celeriac)\b/
+      },
+      {
+        id: 'sulphites',
+        trigger: /\b(sulphites?|sulfites?|sulphur dioxide|sulfur dioxide)\b/,
+        ingredients: /\b(sulphites?|sulfites?|white wine|red wine|wine vinegar|dried fruit)\b/
+      },
+      {
+        id: 'lupin',
+        trigger: /\blupin\b/,
+        ingredients: /\blupin|lupini\b/
+      },
+      {
+        id: 'alcohol',
+        trigger: /\b(alcohol|wine|beer|spirits?|liqueur)\b/,
+        ingredients: /\b(wine|beer|rum|vodka|brandy|liqueur|sherry|mirin|sake|bourbon|whisky|whiskey|prosecco|champagne)\b/
+      },
+      {
+        id: 'meat',
+        trigger: /\b(meat|red meat)\b/,
+        ingredients: /\b(chicken|beef|steak|lamb|pork|bacon|ham|sausage|turkey|duck|mince|prosciutto|salami|chorizo|gelatine|gelatin)\b/
+      },
+      {
+        id: 'nightshade',
+        trigger: /\bnightshades?\b/,
+        ingredients: /\b(tomato(es)?|pepper(s)?|aubergine|eggplant|potato(es)?|paprika|chilli|chili|chipotle|gochujang)\b/
+      }
+    ]);
+
+    function collectAvoidTerms(profile) {
+      const terms = [];
+      const seen = Object.create(null);
+      function addText(raw) {
+        sanitizeAvoidText(raw).split(/,\s*/).forEach(function (term) {
+          const clean = sanitizeText(term, RUviaLimits.avoidLen);
+          if (!clean) return;
+          const key = prKey(clean);
+          if (!key || seen[key]) return;
+          seen[key] = true;
+          if (terms.length < RUviaLimits.avoidTerms * 2) terms.push(clean);
+        });
+      }
+      if (profile) addText(profile.allergens);
+      addText(customAvoidText);
+      if (avoidInput && avoidInput.value) addText(avoidInput.value);
+      return terms;
+    }
+
+    function prGroupHitsRecipe(recipe, rule) {
+      if (rule.flag && recipe[rule.flag] === true) return false;
+      const names = [];
+      if (recipe.name) names.push(String(recipe.name));
+      (recipe.ingredients || []).forEach(function (ing) {
+        const item = typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '';
+        if (item) names.push(String(item));
+      });
+      for (let i = 0; i < names.length; i++) {
+        const text = prKey(names[i]);
+        if (!text) continue;
+        if (rule.exclude && rule.exclude.test(text)) continue;
+        if (rule.ingredients.test(text)) return true;
+      }
+      return false;
+    }
+
+    function prRecipeHaystackTokens(recipe) {
+      const parts = [recipe.name, recipe.description];
+      (recipe.ingredients || []).forEach(function (ing) {
+        parts.push(typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '');
+      });
+      const set = Object.create(null);
+      parts.forEach(function (part) {
+        prTokens(part).forEach(function (token) { set[token] = true; });
+      });
+      return set;
+    }
+
+    function recipeMatchesAvoidTerm(recipe, term) {
+      const key = prKey(term);
+      if (!key) return false;
+      const rules = PR_AVOID_RULES;
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i].trigger.test(key) && prGroupHitsRecipe(recipe, rules[i])) return true;
+      }
+      const wanted = prTokens(term);
+      if (!wanted.length) return false;
+      const haystack = prRecipeHaystackTokens(recipe);
+      for (let i = 0; i < wanted.length; i++) {
+        if (!haystack[wanted[i]]) return false;
+      }
+      return true;
+    }
+
+    function recipeAllergenConflicts(recipe, terms) {
+      const hits = [];
+      for (let i = 0; i < terms.length; i++) {
+        if (recipeMatchesAvoidTerm(recipe, terms[i])) hits.push(terms[i]);
+      }
+      return hits;
+    }
+
+    // ---------- Signal & scoring helpers ----------
+    function prTimeLimitFor(value) {
+      if (value === 'under 15 min') return 15;
+      if (value === 'under 30 min') return 30;
+      if (value === 'under 45 min') return 45;
+      if (value === 'under 1 hour') return 60;
+      return 0;
+    }
+    function prMealLabel(meal) {
+      const text = String(meal || '').trim();
+      return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+    }
+    function prDifficultyForSkill(skill) {
+      if (skill === 'Intermediate') return 'Medium';
+      if (skill === 'Advanced') return 'Hard';
+      return 'Easy';
+    }
+    function prTargetDifficulties(target) {
+      if (target === 'Hard') return ['Hard', 'Medium'];
+      if (target === 'Medium') return ['Medium', 'Easy'];
+      return ['Easy'];
+    }
+    function prDietRules(profile, genDiet) {
+      let level = 0; // 0 none, 1 vegetarian, 2 vegan
+      let highProtein = false;
+      const diet = profile && profile.diet;
+      if (diet === 'Vegetarian') level = Math.max(level, 1);
+      else if (diet === 'Vegan') level = Math.max(level, 2);
+      let genLabel = '';
+      if (genDiet === 'Veg' || genDiet === 'Egg') { level = Math.max(level, 1); genLabel = genDiet === 'Egg' ? 'eggetarian' : 'vegetarian'; }
+      else if (genDiet === 'High-protein veg') { level = Math.max(level, 1); highProtein = true; genLabel = 'high-protein vegetarian'; }
+      else if (genDiet === 'Vegan') { level = Math.max(level, 2); genLabel = 'vegan'; }
+      return {
+        level: level,
+        highProtein: highProtein,
+        label: level === 2 ? 'vegan' : (level === 1 ? (genLabel || 'vegetarian') : '')
+      };
+    }
+    function prRecipeFitsDiet(recipe, rules) {
+      if (!recipe || !rules) return true;
+      if (rules.level >= 2 && recipe.vegan !== true) return false;
+      if (rules.level >= 1 && recipe.vegetarian !== true) return false;
+      if (rules.highProtein && recipe.highProtein !== true) return false;
+      return true;
+    }
+
+    function buildPersonalizationContext() {
+      const catalog = (exploreHydrated && Array.isArray(exploreCatalog) && exploreCatalog.length) ? exploreCatalog : [];
+      const profile = getProfile();
+      const saved = getSavedRecipes();
+      const favs = getFavs();
+      const viewed = getViewedRecipes();
+      const recent = cookbookRecent();
+      const pantryList = getIngredientList();
+      const avoidTerms = collectAvoidTerms(profile);
+      const dietRules = prDietRules(profile, selectedDiet);
+      const catalogByName = Object.create(null);
+      catalog.forEach(function (r) { catalogByName[prNameKey(r.name)] = r; });
+
+      const ctx = {
+        catalog: catalog,
+        byName: catalogByName,
+        profile: profile,
+        saved: saved,
+        favs: favs,
+        viewed: viewed,
+        recent: recent,
+        avoidTerms: avoidTerms,
+        dietRules: dietRules,
+        eligible: [],
+        dietExcluded: 0,
+        allergenExcluded: 0,
+        cuisineWeights: Object.create(null),
+        cuisineLabels: Object.create(null),
+        profileCuisineKeys: Object.create(null),
+        styleWeights: Object.create(null),
+        styleLabels: Object.create(null),
+        mealWeights: Object.create(null),
+        ingredientWeights: Object.create(null),
+        pantry: [],
+        seen: Object.create(null),
+        favSeedNames: Object.create(null),
+        viewedSeedNames: Object.create(null),
+        seedRecipes: [],
+        knownCuisines: Object.create(null),
+        knownStyles: Object.create(null),
+        explicitTime: false,
+        prefTimeLabel: '',
+        timeLimit: 0,
+        quickLimit: 30,
+        targetDifficulty: 'Easy',
+        targetFromSkill: true,
+        skillLabel: profile.skill || 'Beginner',
+        explicitMeal: '',
+        scores: Object.create(null),
+        matches: Object.create(null),
+        hasTasteSignals: false,
+        hasAnySignals: false
+      };
+
+      function addCuisine(label, weight) {
+        const key = prKey(label);
+        if (!key || !weight) return;
+        const catalogMatch = catalog.find(function (r) { return prKey(r.cuisine) === key; });
+        const display = catalogMatch ? catalogMatch.cuisine : String(label);
+        ctx.cuisineWeights[key] = (ctx.cuisineWeights[key] || 0) + weight;
+        if (!ctx.cuisineLabels[key]) ctx.cuisineLabels[key] = display;
+      }
+      function addStyle(label, weight) {
+        const key = prKey(label);
+        if (!key || !weight) return;
+        ctx.styleWeights[key] = (ctx.styleWeights[key] || 0) + weight;
+        if (!ctx.styleLabels[key]) ctx.styleLabels[key] = String(label);
+      }
+      function addMeal(label, weight) {
+        const key = prKey(label);
+        if (!key || !weight) return;
+        ctx.mealWeights[key] = (ctx.mealWeights[key] || 0) + weight;
+      }
+      function addIngredients(list, weight) {
+        const factor = weight * 0.18;
+        (list || []).forEach(function (ing) {
+          const item = typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '';
+          prTokens(item).forEach(function (tok) {
+            if (PR_SIGNAL_STOPWORDS.has(tok)) return;
+            ctx.ingredientWeights[tok] = (ctx.ingredientWeights[tok] || 0) + factor;
+          });
+        });
+      }
+      function addRecipeSignal(recipe, weight) {
+        if (!recipe || !weight) return;
+        if (recipe.cuisine) addCuisine(recipe.cuisine, weight);
+        if (recipe.style) addStyle(recipe.style, weight * 0.7);
+        (recipe.meals || []).forEach(function (m) { addMeal(m, weight * 0.8); });
+        addIngredients(recipe.ingredients, weight);
+      }
+
+      // Explicit profile cuisine preferences.
+      if (profile.favCuisine && profile.favCuisine !== 'Any') {
+        addCuisine(profile.favCuisine, 6);
+        const fk = prKey(profile.favCuisine);
+        if (fk) ctx.profileCuisineKeys[fk] = true;
+      }
+      (profile.favCuisines || []).forEach(function (c) {
+        if (c && c !== 'Any') {
+          addCuisine(c, 5);
+          const fk = prKey(c);
+          if (fk) ctx.profileCuisineKeys[fk] = true;
+        }
+      });
+
+      // Generator dropdowns that represent an explicit current choice.
+      if (selectedCuisine && selectedCuisine !== 'Any') addCuisine(selectedCuisine, 4);
+      if (selectedMeal && selectedMeal !== 'Any') {
+        const mealKey = prKey(selectedMeal);
+        if (mealKey) { ctx.explicitMeal = mealKey; addMeal(mealKey, 5); }
+      }
+
+      // Saved recipes (strongest behavioural signal).
+      saved.forEach(function (r) {
+        ctx.seen[prNameKey(r.name)] = true;
+        ctx.seedRecipes.push({ recipe: r, weight: 3, source: 'saved' });
+        addRecipeSignal(r, 3);
+      });
+      // Favourites: match against the catalog where possible.
+      favs.forEach(function (name) {
+        const key = prNameKey(name);
+        if (!key) return;
+        ctx.seen[key] = true;
+        ctx.favSeedNames[key] = true;
+        const match = catalogByName[key] || null;
+        const recipe = match || { name: name, cuisine: '', style: '', meals: [], ingredients: [] };
+        ctx.seedRecipes.push({ recipe: recipe, weight: match ? 2.5 : 1.5, source: 'fav', catalogMatch: match });
+        if (match) addRecipeSignal(match, 2.5);
+      });
+      // Recently viewed: newest views carry slightly more weight.
+      viewed.forEach(function (entry, index) {
+        const key = prNameKey(entry.recipe.name);
+        if (!key) return;
+        ctx.seen[key] = true;
+        ctx.viewedSeedNames[key] = true;
+        const match = catalogByName[key] || null;
+        const weight = Math.max(1, 2.6 - index * 0.15);
+        ctx.seedRecipes.push({ recipe: match || entry.recipe, weight: weight, source: 'viewed', catalogMatch: match });
+        addRecipeSignal(entry.recipe, weight);
+      });
+      // Recently generated recipes contribute a gentle signal only.
+      recent.slice(0, 5).forEach(function (r) { addRecipeSignal(r, 0.7); });
+
+      // Cooking time preference: profile first; generator time only when explicit.
+      let prefLabel = (profile.prefTime && profile.prefTime !== 'Any') ? profile.prefTime : '';
+      if (!prefLabel && selectedTime && selectedTime !== 'Any' && selectedTime !== 'under 30 min') prefLabel = selectedTime;
+      ctx.prefTimeLabel = prefLabel;
+      ctx.explicitTime = !!prefLabel;
+      ctx.timeLimit = prTimeLimitFor(prefLabel);
+      ctx.quickLimit = ctx.timeLimit || 30;
+
+      // Skill / difficulty target.
+      if (profile.prefDifficulty && profile.prefDifficulty !== 'Any') {
+        ctx.targetDifficulty = profile.prefDifficulty;
+        ctx.targetFromSkill = false;
+      } else if (selectedDifficulty && selectedDifficulty !== 'Any') {
+        ctx.targetDifficulty = selectedDifficulty;
+        ctx.targetFromSkill = false;
+      } else {
+        ctx.targetDifficulty = prDifficultyForSkill(profile.skill);
+        ctx.targetFromSkill = true;
+      }
+      if (ctx.targetDifficulty === 'Hard') ctx.targetDifficulty = 'Medium'; // catalog tops out at Medium
+
+      // Pantry entries with use-first weights.
+      pantryList.forEach(function (label) {
+        const tokens = prTokens(label);
+        if (!tokens.length) return;
+        ctx.pantry.push({ label: label, key: String(label).toLowerCase(), first: useFirst.has(String(label).toLowerCase()), tokens: tokens });
+      });
+
+      // Hard filters: diet first, then allergens. Neither is ever overridden.
+      catalog.forEach(function (recipe) {
+        if (!prRecipeFitsDiet(recipe, dietRules)) { ctx.dietExcluded++; return; }
+        if (avoidTerms.length && recipeAllergenConflicts(recipe, avoidTerms).length) { ctx.allergenExcluded++; return; }
+        ctx.eligible.push(recipe);
+      });
+
+      // Known cuisines / styles for novelty.
+      Object.keys(ctx.cuisineWeights).forEach(function (k) { ctx.knownCuisines[k] = true; });
+      Object.keys(ctx.styleWeights).forEach(function (k) { ctx.knownStyles[k] = true; });
+
+      ctx.hasTasteSignals = Object.keys(ctx.cuisineWeights).length > 0 ||
+        Object.keys(ctx.styleWeights).length > 0 || Object.keys(ctx.mealWeights).length > 0 ||
+        Object.keys(ctx.ingredientWeights).length > 0 || ctx.saved.length > 0 || ctx.favs.length > 0 ||
+        ctx.viewed.length > 0 || ctx.pantry.length > 0;
+      ctx.hasAnySignals = ctx.hasTasteSignals;
+
+      // Per-recipe pantry match + score.
+      ctx.eligible.forEach(function (recipe) {
+        const match = matchRecipeToPantry(recipe, ctx.pantry);
+        ctx.matches[recipe.id] = match;
+        ctx.scores[recipe.id] = scoreRecipeForUser(recipe, ctx, match);
+      });
+      return ctx;
+    }
+
+    function matchRecipeToPantry(recipe, pantry) {
+      const empty = { matched: [], count: 0, firstCount: 0, coverage: 0 };
+      if (!pantry || !pantry.length) return empty;
+      const ingTokens = (recipe.ingredients || []).map(function (ing) {
+        return prTokens(typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '');
+      }).filter(function (tokens) { return tokens.length > 0; });
+      if (!ingTokens.length) return empty;
+      const matched = [];
+      let firstCount = 0;
+      pantry.forEach(function (entry) {
+        const hit = ingTokens.some(function (rt) {
+          return entry.tokens.every(function (tok) { return rt.indexOf(tok) >= 0; });
+        });
+        if (hit) {
+          matched.push(entry);
+          if (entry.first) firstCount++;
+        }
+      });
+      matched.sort(function (a, b) { return (b.first ? 1 : 0) - (a.first ? 1 : 0); });
+      return {
+        matched: matched,
+        count: matched.length,
+        firstCount: firstCount,
+        coverage: matched.length / ingTokens.length
+      };
+    }
+
+    function scoreRecipeForUser(recipe, ctx, match) {
+      let score = 0;
+      const popularity = Number(recipe.popularity);
+      score += (isFinite(popularity) ? Math.max(0, Math.min(100, popularity)) : 50) * 0.16;
+
+      const ck = prKey(recipe.cuisine);
+      if (ck && ctx.cuisineWeights[ck]) score += Math.min(20, ctx.cuisineWeights[ck] * 1.6);
+      const sk = prKey(recipe.style);
+      if (sk && ctx.styleWeights[sk]) score += Math.min(8, ctx.styleWeights[sk] * 0.8);
+      (recipe.meals || []).forEach(function (meal) {
+        const mk = prKey(meal);
+        if (mk && ctx.mealWeights[mk]) score += Math.min(10, ctx.mealWeights[mk] * 0.9);
+      });
+
+      // Flavour/ingredient affinity from saved, favourite and viewed recipes.
+      let affinity = 0;
+      const seenTokens = Object.create(null);
+      (recipe.ingredients || []).forEach(function (ing) {
+        const item = typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '';
+        prTokens(item).forEach(function (tok) {
+          if (seenTokens[tok] || PR_SIGNAL_STOPWORDS.has(tok)) return;
+          seenTokens[tok] = true;
+          if (ctx.ingredientWeights[tok]) affinity += ctx.ingredientWeights[tok];
+        });
+      });
+      score += Math.min(8, affinity * 0.9);
+
+      // Pantry overlap: more matched ingredients + higher coverage + use-first bonus.
+      if (match && match.count) {
+        score += Math.min(12, match.count * 2.0);
+        score += Math.min(10, match.coverage * 10);
+        score += Math.min(6, match.firstCount * 2.5);
+      }
+
+      // Time preference.
+      if (ctx.explicitTime && ctx.timeLimit) {
+        if (recipe.totalTime <= ctx.timeLimit) {
+          score += 7;
+          if (ctx.timeLimit - recipe.totalTime >= 10) score += 1.5;
+        } else {
+          score -= Math.min(9, (recipe.totalTime - ctx.timeLimit) * 0.35);
+        }
+      }
+
+      // Skill / preferred difficulty.
+      const targets = prTargetDifficulties(ctx.targetDifficulty);
+      if (recipe.difficulty === targets[0]) score += 5;
+      else if (targets[1] && recipe.difficulty === targets[1]) score += 2;
+
+      // Smart generator goals, when active.
+      if (selectedGoalBudget && recipe.budget) score += 2;
+      if (selectedGoalHighProtein && recipe.highProtein) score += 2;
+
+      // Already seen (saved / favourited / viewed) recipes rank low if allowed as fallback.
+      const nameKey = prNameKey(recipe.name);
+      if (ctx.seen[nameKey]) score -= 24;
+      return score;
+    }
+
+    function rankRecipesByScore(list, ctx) {
+      return list.slice().sort(function (a, b) {
+        const diff = (ctx.scores[b.id] || 0) - (ctx.scores[a.id] || 0);
+        if (Math.abs(diff) > 0.0001) return diff;
+        const popDiff = (Number(b.popularity) || 0) - (Number(a.popularity) || 0);
+        if (popDiff) return popDiff;
+        return String(a.name).localeCompare(String(b.name));
+      });
+    }
+
+    // ---------- Reason chips (honest, never personal names or notes) ----------
+    function prPantryReason(match, maxLabels) {
+      if (!match || !match.count) return '';
+      const limit = maxLabels || 2;
+      if (match.matched.length > limit) return 'Uses ' + match.matched.length + ' of your ingredients';
+      const labels = match.matched.slice(0, limit).map(function (entry) {
+        const text = String(entry.label || '');
+        return text.length > 22 ? text.slice(0, 20) + '…' : text;
+      });
+      return 'Uses your ' + labels.join(' & ');
+    }
+
+    function prCuisineReason(recipe, ctx) {
+      const ck = prKey(recipe.cuisine);
+      if (!ck) return '';
+      if (ctx.profileCuisineKeys[ck]) return 'Matches your favourite cuisine';
+      if (ctx.cuisineWeights[ck] >= 1) return 'Because you like ' + (ctx.cuisineLabels[ck] || recipe.cuisine) + ' food';
+      return '';
+    }
+
+    function prMealReason(recipe, ctx) {
+      const meals = recipe.meals || [];
+      if (ctx.explicitMeal && meals.indexOf(ctx.explicitMeal) >= 0) return 'Great for ' + prMealLabel(ctx.explicitMeal);
+      for (let i = 0; i < meals.length; i++) {
+        const mk = prKey(meals[i]);
+        if (mk && ctx.mealWeights[mk] >= 1) return 'Great for ' + prMealLabel(meals[i]);
+      }
+      return '';
+    }
+
+    function prTimeReason(recipe, ctx) {
+      if (!ctx.explicitTime || !ctx.timeLimit) return '';
+      if (recipe.totalTime > ctx.timeLimit) return '';
+      const label = ctx.prefTimeLabel || ('under ' + ctx.timeLimit + ' min');
+      return 'Fits your ' + label.replace(/\s+/g, '-') + ' preference';
+    }
+
+    function prDifficultyReason(recipe, ctx) {
+      const targets = prTargetDifficulties(ctx.targetDifficulty);
+      if (recipe.difficulty !== targets[0]) return '';
+      if (ctx.targetFromSkill) return recipe.difficulty + ' — fits your ' + (ctx.skillLabel || 'skill') + ' level';
+      return 'Matches your ' + recipe.difficulty + ' difficulty preference';
+    }
+
+    function prRecommendedReason(recipe, ctx) {
+      const match = ctx.matches[recipe.id];
+      return prCuisineReason(recipe, ctx) ||
+        prMealReason(recipe, ctx) ||
+        prTimeReason(recipe, ctx) ||
+        prPantryReason(match, 2) ||
+        (selectedGoalHighProtein && recipe.highProtein ? 'High-protein pick' : '') ||
+        (selectedGoalBudget && recipe.budget ? 'Budget-friendly pick' : '') ||
+        (recipe.highProtein ? 'A high-protein favourite' : '') ||
+        (recipe.healthy ? 'A feel-good everyday pick' : '') ||
+        (recipe.budget ? 'Kind to your weekly budget' : '') ||
+        prDifficultyReason(recipe, ctx) ||
+        'Popular with home cooks';
+    }
+
+    // ---------- Section selection (no repeats across rails) ----------
+    function prTakeRanked(candidates, max, ctx, opts) {
+      opts = opts || {};
+      const limit = Math.max(0, max | 0);
+      if (!limit) return [];
+      const pool = candidates.filter(function (r) {
+        return (!opts.used || !opts.used[r.id]) && !(opts.blocked && opts.blocked[r.id]);
+      });
+      const ranked = rankRecipesByScore(pool, ctx);
+      // Keep a small reserve of unseen recipes for Explore Something New.
+      let allowed = limit;
+      if (opts.used && opts.unseenPool && opts.reserveForNew > 0) {
+        const unseenLeft = opts.unseenPool.filter(function (r) { return !opts.used[r.id]; }).length;
+        allowed = Math.min(allowed, Math.max(0, unseenLeft - opts.reserveForNew));
+      }
+      if (allowed <= 0) return [];
+      if (!opts.diverse) return ranked.slice(0, allowed);
+      const picked = [];
+      const cuisineCounts = Object.create(null);
+      const perCuisine = opts.perCuisine || 2;
+      ranked.forEach(function (r) {
+        if (picked.length >= allowed) return;
+        const key = prKey(r.cuisine) || 'other';
+        if ((cuisineCounts[key] || 0) >= perCuisine) return;
+        cuisineCounts[key] = (cuisineCounts[key] || 0) + 1;
+        picked.push(r);
+      });
+      if (picked.length < allowed) {
+        ranked.forEach(function (r) {
+          if (picked.length >= allowed || picked.indexOf(r) >= 0) return;
+          picked.push(r);
+        });
+      }
+      return picked;
+    }
+
+    function prPickAndMark(candidates, max, ctx, used, opts) {
+      const picks = prTakeRanked(candidates, max, ctx, Object.assign({ used: used }, opts || {}));
+      picks.forEach(function (r) { used[r.id] = true; });
+      return picks;
+    }
+
+    function prSeedSimilarity(candidate, seedRecipe) {
+      let sim = 0;
+      if (candidate.cuisine && seedRecipe.cuisine && prKey(candidate.cuisine) === prKey(seedRecipe.cuisine)) sim += 4;
+      if (candidate.style && seedRecipe.style && prKey(candidate.style) === prKey(seedRecipe.style)) sim += 2.5;
+      (candidate.meals || []).forEach(function (meal) {
+        if ((seedRecipe.meals || []).indexOf(meal) >= 0) sim += 0.7;
+      });
+      const seedTokens = Object.create(null);
+      (seedRecipe.ingredients || []).forEach(function (ing) {
+        prTokens(typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '').forEach(function (tok) {
+          if (!PR_SIGNAL_STOPWORDS.has(tok)) seedTokens[tok] = true;
+        });
+      });
+      let shared = 0;
+      const own = Object.create(null);
+      (candidate.ingredients || []).forEach(function (ing) {
+        prTokens(typeof ing === 'string' ? ing : (ing && (ing.item || ing.name)) || '').forEach(function (tok) {
+          if (own[tok] || !seedTokens[tok] || PR_SIGNAL_STOPWORDS.has(tok)) return;
+          own[tok] = true;
+          shared++;
+        });
+      });
+      sim += Math.min(4, shared * 0.8);
+      if (candidate.difficulty && seedRecipe.difficulty && candidate.difficulty === seedRecipe.difficulty) sim += 0.4;
+      if (typeof candidate.totalTime === 'number' && typeof seedRecipe.totalTime === 'number' &&
+          Math.abs(candidate.totalTime - seedRecipe.totalTime) <= 10) sim += 0.4;
+      return sim;
+    }
+
+    function buildPersonalizationSections(ctx) {
+      const used = Object.create(null);
+      const sections = {
+        recommended: [], recommendedReason: {},
+        cuisine: null,
+        quick: [],
+        ingredients: [],
+        similar: null,
+        exploreNew: []
+      };
+      const eligible = ctx.eligible;
+      const usable = eligible.filter(function (r) { return !ctx.seen[prNameKey(r.name)]; });
+      const unseenPool = usable;
+      // Small eligible pools get a lighter Recommended rail so every other
+      // rail still has a fair share; a small reserve keeps novelty alive.
+      const adaptiveCap = unseenPool.length >= 18
+        ? PERSONALIZATION_SECTION_CAP
+        : (unseenPool.length >= 8 ? 4 : Math.max(1, Math.min(3, unseenPool.length)));
+      const reserveForNew = unseenPool.length >= 18 ? 2 : (unseenPool.length >= 8 ? 1 : 0);
+      const reserveOpts = { unseenPool: unseenPool, reserveForNew: reserveForNew };
+
+      const cuisineKeys = Object.keys(ctx.cuisineWeights).filter(function (k) { return ctx.cuisineWeights[k] > 0; })
+        .sort(function (a, b) {
+          return (ctx.cuisineWeights[b] - ctx.cuisineWeights[a]) ||
+            ((ctx.profileCuisineKeys[b] ? 1 : 0) - (ctx.profileCuisineKeys[a] ? 1 : 0));
+        });
+      // Keep the two best dishes of the strongest cuisine for its own rail so
+      // Recommended for You cannot drain "Because You Like X Food".
+      const cuisineReserve = Object.create(null);
+      for (let ci = 0; ci < cuisineKeys.length; ci++) {
+        const reserveCandidates = usable.filter(function (r) { return prKey(r.cuisine) === cuisineKeys[ci]; });
+        if (reserveCandidates.length < 2) continue;
+        rankRecipesByScore(reserveCandidates, ctx).slice(0, 2).forEach(function (r) { cuisineReserve[r.id] = true; });
+        break;
+      }
+
+      // Real pantry matches get first claim on their best dishes so the
+      // "Based on Your Ingredients" rail never comes up empty just because
+      // Recommended, cuisine or Quick Meals used every matching dish first.
+      const pantryReserve = Object.create(null);
+      if (ctx.pantry.length) {
+        const pantryCandidates = usable.filter(function (r) {
+          const m = ctx.matches[r.id];
+          return m && m.count > 0;
+        });
+        if (pantryCandidates.length) {
+          const rankedPantry = rankRecipesByScore(pantryCandidates, ctx);
+          const pickedPantry = [];
+          const pantryCuisine = Object.create(null);
+          rankedPantry.forEach(function (r) {
+            if (pickedPantry.length >= 4) return;
+            const k = prKey(r.cuisine) || 'other';
+            if ((pantryCuisine[k] || 0) >= 2) return;
+            pantryCuisine[k] = (pantryCuisine[k] || 0) + 1;
+            pickedPantry.push(r);
+          });
+          if (pickedPantry.length < 4) {
+            rankedPantry.forEach(function (r) {
+              if (pickedPantry.length >= 4 || pickedPantry.indexOf(r) >= 0) return;
+              pickedPantry.push(r);
+            });
+          }
+          // Never reserve so many that Recommended loses its own body of picks.
+          const maxReserve = Math.max(0, Math.min(4, usable.length - Math.max(adaptiveCap, 6)));
+          pickedPantry.slice(0, maxReserve).forEach(function (r) { pantryReserve[r.id] = true; });
+        }
+      }
+      const recommendedBlocked = Object.assign({}, cuisineReserve, pantryReserve);
+
+      // 1. Recommended for You — unseen first, with a fallback if the user has
+      // already saved/viewed every eligible recipe.
+      let recPool = usable;
+      let recOpts = Object.assign({ diverse: true, perCuisine: 2, blocked: recommendedBlocked }, reserveOpts);
+      let recCap = adaptiveCap;
+      if (!recPool.length) { recPool = eligible; recOpts = { diverse: true, perCuisine: 2 }; recCap = PERSONALIZATION_SECTION_CAP; }
+      let recPicks = prPickAndMark(recPool, recCap, ctx, used, recOpts);
+      if (!recPicks.length && usable.length) {
+        recPicks = prPickAndMark(usable, recCap, ctx, used, Object.assign({ diverse: true, perCuisine: 2 }, reserveOpts));
+      }
+      sections.recommended = recPicks;
+      recPicks.forEach(function (r) { sections.recommendedReason[r.id] = prRecommendedReason(r, ctx); });
+
+      // 2. Because You Like {cuisine} Food — only when a real cuisine signal
+      // exists and at least two eligible, unused dishes back it up.
+      for (let i = 0; i < cuisineKeys.length; i++) {
+        const ck = cuisineKeys[i];
+        const candidates = usable.filter(function (r) { return prKey(r.cuisine) === ck; });
+        if (candidates.length < 2) continue;
+        const picks = prTakeRanked(candidates, 4, ctx, Object.assign({ used: used, diverse: true, perCuisine: 1, blocked: pantryReserve }, reserveOpts));
+        if (picks.length >= 2) {
+          picks.forEach(function (r) { used[r.id] = true; });
+          const label = ctx.cuisineLabels[ck] || picks[0].cuisine;
+          sections.cuisine = { cuisine: label, picks: picks, reason: 'Because you like ' + label + ' food' };
+          break;
+        }
+      }
+
+      // 3. Quick Meals for You — respects the preferred time limit, or 30 min.
+      const quickPool = usable.filter(function (r) { return r.totalTime <= ctx.quickLimit; });
+      sections.quick = prPickAndMark(quickPool, 4, ctx, used,
+        Object.assign({ diverse: true, perCuisine: 2, blocked: pantryReserve }, reserveOpts));
+
+      // 4. Based on Your Ingredients — only real pantry matches.
+      const ingredientPool = usable.filter(function (r) {
+        const m = ctx.matches[r.id];
+        return m && m.count > 0;
+      });
+      sections.ingredients = prPickAndMark(ingredientPool, 4, ctx, used,
+        Object.assign({ diverse: true, perCuisine: 2 }, reserveOpts));
+
+      // 5. Similar to Your Favourites (or "More Like What You Viewed" when
+      // there are no saved/favourite signals yet).
+      const favSeedWeight = ctx.seedRecipes.filter(function (s) { return s.source === 'saved' || s.source === 'fav'; });
+      const viewedSeeds = ctx.seedRecipes.filter(function (s) { return s.source === 'viewed'; });
+      const useFavSeeds = favSeedWeight.length > 0;
+      const seeds = useFavSeeds ? favSeedWeight : viewedSeeds;
+      if (seeds.length && usable.length) {
+        const simMap = Object.create(null);
+        usable.forEach(function (r) {
+          if (used[r.id]) return;
+          let sim = 0;
+          let bestSeed = null;
+          let bestVal = 0;
+          seeds.forEach(function (seed) {
+            const value = prSeedSimilarity(r, seed.recipe) * (seed.weight || 1);
+            sim += value;
+            if (value > bestVal) { bestVal = value; bestSeed = seed; }
+          });
+          if (sim > 0.5) {
+            simMap[r.id] = { total: sim * 2 + (ctx.scores[r.id] || 0) * 0.25, bestSeed: bestSeed };
+          }
+        });
+        let simList = usable.filter(function (r) { return !!simMap[r.id] && !used[r.id]; });
+        simList.sort(function (a, b) {
+          const diff = simMap[b.id].total - simMap[a.id].total;
+          if (Math.abs(diff) > 0.0001) return diff;
+          return (ctx.scores[b.id] || 0) - (ctx.scores[a.id] || 0);
+        });
+        const slots = 4;
+        // Respect the reserve kept for Explore Something New.
+        const reserveRemaining = reserveForNew > 0
+          ? Math.max(0, unseenPool.filter(function (r) { return !used[r.id]; }).length - reserveForNew)
+          : slots;
+        const picks = simList.slice(0, Math.min(slots, reserveRemaining));
+        if (picks.length) {
+          picks.forEach(function (r) { used[r.id] = true; });
+          const first = picks[0];
+          const info = simMap[first.id];
+          const seedRecipe = info && info.bestSeed ? info.bestSeed.recipe : null;
+          let reason;
+          if (useFavSeeds) {
+            if (seedRecipe && seedRecipe.cuisine && prKey(seedRecipe.cuisine) === prKey(first.cuisine)) {
+              reason = 'Similar to your ' + first.cuisine + ' favourites';
+            } else {
+              reason = 'Matches your favourites’ style';
+            }
+          } else {
+            if (seedRecipe && seedRecipe.cuisine && prKey(seedRecipe.cuisine) === prKey(first.cuisine)) {
+              reason = 'More ' + first.cuisine + ' like what you viewed';
+            } else {
+              reason = 'More like what you viewed';
+            }
+          }
+          sections.similar = {
+            title: useFavSeeds ? 'Similar to Your Favourites' : 'More Like What You Viewed',
+            subtitle: useFavSeeds
+              ? 'More dishes that share the cuisines, styles, meals and ingredients you love.'
+              : 'Because you explored these flavours recently — here are close neighbours.',
+            preview: 'e.g. ' + reason,
+            picks: picks,
+            info: simMap,
+            source: useFavSeeds ? 'favourites' : 'viewed'
+          };
+        }
+      }
+
+      // 6. Explore Something New — novel cuisines/styles, never seen or repeated.
+      const newCandidates = usable.filter(function (r) { return !used[r.id]; });
+      if (newCandidates.length) {
+        const noveltyScores = Object.create(null);
+        newCandidates.forEach(function (r) {
+          const ck = prKey(r.cuisine);
+          const sk = prKey(r.style);
+          const cuisineNovel = ck && !ctx.knownCuisines[ck];
+          const styleNovel = sk && !ctx.knownStyles[sk];
+          noveltyScores[r.id] = (ctx.scores[r.id] || 0) * 0.35 + (cuisineNovel ? 16 : 0) + (styleNovel ? 5 : 0);
+        });
+        const rankedNovel = newCandidates.slice().sort(function (a, b) {
+          const diff = noveltyScores[b.id] - noveltyScores[a.id];
+          if (Math.abs(diff) > 0.0001) return diff;
+          return String(a.name).localeCompare(String(b.name));
+        });
+        const picks = [];
+        const cuisineCounts = Object.create(null);
+        rankedNovel.forEach(function (r) {
+          if (picks.length >= PERSONALIZATION_SECTION_CAP) return;
+          const ck = prKey(r.cuisine) || 'other';
+          if (cuisineCounts[ck]) return;
+          cuisineCounts[ck] = 1;
+          picks.push(r);
+        });
+        if (picks.length < PERSONALIZATION_SECTION_CAP) {
+          rankedNovel.forEach(function (r) {
+            if (picks.length >= PERSONALIZATION_SECTION_CAP || picks.indexOf(r) >= 0) return;
+            picks.push(r);
+          });
+        }
+        picks.forEach(function (r) { used[r.id] = true; });
+        sections.exploreNew = picks;
+      }
+
+      sections.finalReasons = Object.create(null);
+      return sections;
+    }
+
+    function prNewReason(recipe, ctx) {
+      const ck = prKey(recipe.cuisine);
+      const sk = prKey(recipe.style);
+      if (ck && !ctx.knownCuisines[ck] && recipe.cuisine) return 'New cuisine for you: ' + recipe.cuisine;
+      if (sk && !ctx.knownStyles[sk] && recipe.style) return 'New style to try: ' + recipe.style;
+      return 'A fresh idea for you';
+    }
+
+    // ---------- Rendering ----------
+    function prViewedCardHtml(entry) {
+      const recipe = entry.recipe;
+      const name = recipe.name;
+      const timeNumber = parseOptionalMinutes(recipe.totalTime) || parseOptionalMinutes(recipe.time);
+      const timeText = timeNumber ? timeNumber + ' min' : (recipe.time || 'Recipe');
+      const cuisine = recipe.cuisine || 'Recipe';
+      const imgSrc = safeDishImageUrl(recipe.image) || dishImage(name);
+      return '<article class="pr-viewed-card" data-viewed-name="' + escapeHtml(name) + '">' +
+        '<button type="button" class="pr-viewed-open" data-viewed-open="' + escapeHtml(name) + '" aria-label="Reopen ' + escapeHtml(name) + '">' +
+          '<span class="pr-viewed-media">' +
+            '<span class="explore-skeleton" aria-hidden="true"></span>' +
+            '<img class="explore-img" ' + responsiveImageAttrs(imgSrc, {
+              widths: [480, 720, 960], fallback: 720,
+              sizes: '(max-width: 640px) 84vw, (max-width: 1020px) 44vw, 332px',
+              width: 720, height: 450
+            }) + ' alt="' + escapeHtml(name + ' — ' + cuisine + ' dish') + '" />' +
+            '<span class="explore-cuisine">' + escapeHtml(cuisine) + '</span>' +
+            '<span class="explore-quick">' + escapeHtml(timeText) + '</span>' +
+          '</span>' +
+          '<span class="pr-viewed-body">' +
+            '<b class="pr-viewed-title">' + escapeHtml(name) + '</b>' +
+            '<span class="pr-viewed-meta"><b>' + escapeHtml(timeText) + '</b><span>Viewed ' + escapeHtml(viewedTimeLabel(entry.viewedAt)) + '</span></span>' +
+          '</span>' +
+        '</button>' +
+        '<button type="button" class="pr-viewed-remove" data-viewed-remove="' + escapeHtml(name) + '" aria-label="Remove ' + escapeHtml(name) + ' from recently viewed" title="Remove from history">×</button>' +
+      '</article>';
+    }
+
+    function prRenderRail(railId, cards, emptyId, emptyHtml) {
+      const rail = document.getElementById(railId);
+      const empty = emptyId ? document.getElementById(emptyId) : null;
+      if (rail) rail.innerHTML = cards || '';
+      if (empty) {
+        if (emptyHtml) { empty.innerHTML = emptyHtml; empty.hidden = false; }
+        else { empty.innerHTML = ''; empty.hidden = true; }
+      }
+      if (emptyId === 'ingredientRecEmpty') {
+        const shell = document.getElementById('ingredientRecShell');
+        if (shell) shell.hidden = !!emptyHtml;
+      }
+    }
+
+    function prEmptyHtml(title, body, actionLabel) {
+      return '<b>' + escapeHtml(title) + '</b><p>' + escapeHtml(body) + '</p>' +
+        (actionLabel ? '<a class="pr-empty-cta" href="#create" data-pr-focus-ingredient>' + escapeHtml(actionLabel) + '</a>' : '');
+    }
+
+    function announcePersonalization(message) {
+      const el = document.getElementById('personalizationStatus');
+      if (!el) return;
+      el.textContent = '';
+      // Force a fresh announcement even when the message repeats.
+      setTimeout(function () { if (el) el.textContent = String(message || ''); }, 20);
+    }
+
+    function renderPersonalization() {
+      const root = document.getElementById('personalizationRoot');
+      if (!root) return;
+      if (!exploreHydrated || !Array.isArray(exploreCatalog) || !exploreCatalog.length) {
+        root.hidden = true;
+        return;
+      }
+      const ctx = buildPersonalizationContext();
+      const sections = buildPersonalizationSections(ctx);
+
+      // Recently viewed (latest first, stored locally and capped).
+      const viewed = getViewedRecipes();
+      const viewedSection = document.getElementById('recentlyViewedSection');
+      const viewedRail = document.getElementById('recentlyViewedRail');
+      if (viewedRail) viewedRail.innerHTML = viewed.map(prViewedCardHtml).join('');
+      if (viewedSection) viewedSection.hidden = viewed.length === 0;
+
+      // Recommended for You.
+      const forYouRail = document.getElementById('forYouRail');
+      if (forYouRail) {
+        forYouRail.innerHTML = sections.recommended.map(function (recipe) {
+          return exploreCardHtml(recipe, false, '', sections.recommendedReason[recipe.id] || 'Recommended for you');
+        }).join('');
+      }
+      const forYouEmpty = document.getElementById('forYouEmpty');
+      if (forYouEmpty) {
+        if (!sections.recommended.length) {
+          let reason = 'No recipes match your current dietary and allergen filters.';
+          if (ctx.dietExcluded || ctx.allergenExcluded) reason = 'Every recipe was filtered out by your dietary or allergen settings. Adjust them in your profile or fine-tune panel to see picks again.';
+          else reason = 'The recipe collection is taking a moment to settle. Try again shortly.';
+          forYouEmpty.innerHTML = prEmptyHtml('No picks to show yet', reason, 'Review preferences');
+          // The empty action should go to Profile preferences, not the ingredient box.
+          const cta = forYouEmpty.querySelector('.pr-empty-cta');
+          if (cta) { cta.setAttribute('href', '#profile'); cta.removeAttribute('data-pr-focus-ingredient'); cta.textContent = 'Open preferences'; }
+          forYouEmpty.hidden = false;
+        } else {
+          forYouEmpty.innerHTML = '';
+          forYouEmpty.hidden = true;
+        }
+      }
+      const forYouSub = document.getElementById('forYouSub');
+      if (forYouSub) {
+        if (!ctx.hasTasteSignals) {
+          forYouSub.textContent = 'A thoughtful start — crowd-pleasing recipes suited to your profile. Save, view or add ingredients to sharpen these picks.';
+        } else {
+          const active = [];
+          if (ctx.dietRules.label) active.push(ctx.dietRules.label);
+          if (Object.keys(ctx.cuisineWeights).length) active.push('favourite cuisines');
+          if (ctx.saved.length || ctx.favs.length) active.push('saved recipes');
+          if (ctx.viewed.length) active.push('recent views');
+          if (ctx.pantry.length) active.push('your ingredients');
+          if (ctx.explicitTime) active.push(ctx.prefTimeLabel + ' time');
+          if (ctx.explicitMeal) active.push(ctx.explicitMeal + ' meals');
+          forYouSub.textContent = 'Ranked from ' + (active.length ? active.join(', ') : 'your profile') + ' and adjusted for your skill level. Nothing here is random.';
+        }
+      }
+
+      // Because You Like {cuisine} Food.
+      const cuisineSection = document.getElementById('cuisineRecSection');
+      if (cuisineSection) {
+        if (sections.cuisine && sections.cuisine.picks.length >= 2) {
+          const cuisine = sections.cuisine.cuisine;
+          const title = document.getElementById('cuisineRecTitle');
+          if (title) title.textContent = 'Because You Like ' + cuisine + ' Food';
+          const sub = document.getElementById('cuisineRecSub');
+          if (sub) sub.textContent = 'More ' + cuisine + ' dishes picked for your tastes — none repeated in your other rails.';
+          const rail = document.getElementById('cuisineRecRail');
+          if (rail) rail.innerHTML = sections.cuisine.picks.map(function (recipe) {
+            return exploreCardHtml(recipe, false, '', 'Because you like ' + cuisine + ' food');
+          }).join('');
+          cuisineSection.hidden = false;
+        } else {
+          cuisineSection.hidden = true;
+          const rail = document.getElementById('cuisineRecRail');
+          if (rail) rail.innerHTML = '';
+        }
+      }
+
+      // Quick Meals for You.
+      const quickSub = document.getElementById('quickMealsSub');
+      if (quickSub) {
+        if (ctx.explicitTime) quickSub.textContent = 'Ready within ' + ctx.quickLimit + ' minutes — matched to your ' + (ctx.prefTimeLabel || '').replace(/\s+/g, '-') + ' time preference.';
+        else quickSub.textContent = 'Ready in 30 minutes or less — a sensible default you can tune with a time preference in Profile.';
+      }
+      prRenderRail('quickMealsRail',
+        sections.quick.map(function (recipe) {
+          const reason = ctx.explicitTime ? 'Fits your ' + (ctx.prefTimeLabel || 'time').replace(/\s+/g, '-') + ' time' : 'Ready in ' + recipe.totalTime + ' min';
+          return exploreCardHtml(recipe, false, '', reason);
+        }).join(''),
+        'quickMealsEmpty',
+        sections.quick.length ? '' :
+          prEmptyHtml('Nothing quick fits those filters yet', 'No recipe within ' + ctx.quickLimit + ' minutes matches your current dietary and allergen settings. Adjust them to see quicker picks.', 'Review preferences')
+      );
+      const quickEmpty = document.getElementById('quickMealsEmpty');
+      if (quickEmpty && !quickEmpty.hidden) {
+        const cta = quickEmpty.querySelector('.pr-empty-cta');
+        if (cta) { cta.setAttribute('href', '#profile'); cta.removeAttribute('data-pr-focus-ingredient'); cta.textContent = 'Open preferences'; }
+      }
+
+      // Based on Your Ingredients.
+      const ingSub = document.getElementById('ingredientRecSub');
+      if (ingSub) {
+        if (!ctx.pantry.length) ingSub.textContent = 'Add the ingredients you have and Ruvia will surface recipes that actually use them.';
+        else ingSub.textContent = 'Matching ' + ctx.pantry.length + ' ingredient' + (ctx.pantry.length === 1 ? '' : 's') + ' from your kitchen' + (ctx.pantry.some(function (p) { return p.first; }) ? ' — items marked “use first” count extra.' : '.');
+      }
+      let ingEmpty = '';
+      if (!ctx.pantry.length) {
+        ingEmpty = prEmptyHtml('Tell Ruvia what’s in your kitchen', 'Add a few ingredients above and this rail will fill with real matches — including dishes that use up the items you mark “use first”.', 'Add ingredients');
+      } else if (!sections.ingredients.length) {
+        ingEmpty = prEmptyHtml('No extra ingredient matches to show', 'Recipes that use your ingredients are either already featured in the rails above or don’t fit your current dietary and allergen settings. Add another ingredient or loosen a filter.', 'Edit ingredients');
+      }
+      prRenderRail('ingredientRecRail',
+        sections.ingredients.map(function (recipe) {
+          return exploreCardHtml(recipe, false, '', prPantryReason(ctx.matches[recipe.id], 2) || 'Uses your ingredients');
+        }).join(''),
+        'ingredientRecEmpty', ingEmpty);
+
+      // Similar to Your Favourites / More Like What You Viewed.
+      const similarSection = document.getElementById('similarSection');
+      if (similarSection) {
+        if (sections.similar && sections.similar.picks.length) {
+          const title = document.getElementById('similarTitle');
+          if (title) title.textContent = sections.similar.title;
+          const sub = document.getElementById('similarSub');
+          if (sub) sub.textContent = sections.similar.subtitle;
+          const rail = document.getElementById('similarRail');
+          if (rail) {
+            rail.innerHTML = sections.similar.picks.map(function (recipe) {
+              const info = sections.similar.info[recipe.id];
+              const seed = info && info.bestSeed ? info.bestSeed.recipe : null;
+              let reason;
+              if (sections.similar.source === 'favourites') {
+                reason = seed && seed.cuisine && prKey(seed.cuisine) === prKey(recipe.cuisine)
+                  ? 'Similar to your ' + recipe.cuisine + ' favourites'
+                  : 'Matches your favourites’ style';
+              } else {
+                reason = seed && seed.cuisine && prKey(seed.cuisine) === prKey(recipe.cuisine)
+                  ? 'More ' + recipe.cuisine + ' like what you viewed'
+                  : 'More like what you viewed';
+              }
+              return exploreCardHtml(recipe, false, '', reason);
+            }).join('');
+          }
+          similarSection.hidden = false;
+        } else {
+          similarSection.hidden = true;
+          const rail = document.getElementById('similarRail');
+          if (rail) rail.innerHTML = '';
+        }
+      }
+
+      // Explore Something New.
+      const newSub = document.getElementById('exploreNewSub');
+      if (newSub) {
+        newSub.textContent = ctx.hasTasteSignals
+          ? 'Cuisines and styles beyond your usual signals — never a repeat from the rails above.'
+          : 'A spread of cuisines and styles from across the Ruvia kitchen — a easy way to find a new favourite.';
+      }
+      prRenderRail('exploreNewRail',
+        sections.exploreNew.map(function (recipe) {
+          return exploreCardHtml(recipe, false, '', prNewReason(recipe, ctx));
+        }).join(''),
+        'exploreNewEmpty',
+        sections.exploreNew.length ? '' :
+          prEmptyHtml('You’ve explored the whole menu that fits', 'Every eligible recipe is already saved, viewed or shown in the rails above. Clear your filters or check back as the collection grows.')
+      );
+
+      root.hidden = false;
+      enhanceExploreImages(root);
+      syncPersonalizationRails();
+    }
+
+    function refreshPersonalization(force) {
+      if (!exploreHydrated) { personalizationDirty = true; return; }
+      if (!force && document.body && document.body.classList.contains('viewing-details')) {
+        personalizationDirty = true;
+        return;
+      }
+      renderPersonalization();
+      personalizationDirty = false;
+    }
+
+    // ---------- Carousel controls ----------
+    function syncPersonalizationRail(rail) {
+      if (!rail) return;
+      const shell = rail.closest('.pr-rail-shell');
+      if (!shell) return;
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const scrollable = maxScroll > 4;
+      shell.classList.toggle('is-scrollable', scrollable);
+      const prev = shell.querySelector('.pr-rail-btn.prev');
+      const next = shell.querySelector('.pr-rail-btn.next');
+      if (prev) prev.disabled = !scrollable || rail.scrollLeft <= 2;
+      if (next) next.disabled = !scrollable || rail.scrollLeft >= maxScroll - 2;
+    }
+    function syncPersonalizationRails() {
+      const root = document.getElementById('personalizationRoot');
+      if (!root) return;
+      root.querySelectorAll('.pr-rail').forEach(syncPersonalizationRail);
+    }
+    function schedulePersonalizationRailSync() {
+      if (typeof requestAnimationFrame === 'function') {
+        if (railSyncFrame) cancelAnimationFrame(railSyncFrame);
+        railSyncFrame = requestAnimationFrame(function () {
+          railSyncFrame = null;
+          syncPersonalizationRails();
+        });
+      } else {
+        syncPersonalizationRails();
+      }
+    }
+    function scrollPersonalizationRail(railId, direction) {
+      const rail = document.getElementById(railId);
+      if (!rail) return false;
+      const dir = direction < 0 ? -1 : 1;
+      const card = rail.querySelector('.explore-card, .pr-viewed-card');
+      const step = card ? Math.max(200, Math.round(card.getBoundingClientRect().width + 18)) : Math.max(220, Math.round(rail.clientWidth * 0.8));
+      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (typeof rail.scrollBy === 'function') rail.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
+      else rail.scrollLeft = (rail.scrollLeft || 0) + dir * step;
+      syncPersonalizationRail(rail);
+      return true;
+    }
+
+    function initPersonalization() {
+      const discover = document.getElementById('discover');
+      if (discover) {
+        discover.addEventListener('click', function (e) {
+          const removeBtn = e.target.closest('[data-viewed-remove]');
+          if (removeBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const name = removeBtn.getAttribute('data-viewed-remove') || '';
+            const rail = document.getElementById('recentlyViewedRail');
+            const allBtns = rail ? Array.prototype.slice.call(rail.querySelectorAll('[data-viewed-remove]')) : [];
+            const idx = allBtns.indexOf(removeBtn);
+            removeViewedRecipe(name);
+            announcePersonalization('Removed ' + name + ' from recently viewed.');
+            const after = document.querySelectorAll('#recentlyViewedRail [data-viewed-remove]');
+            if (after.length) focusElement(after[Math.min(Math.max(idx, 0), after.length - 1)], true);
+            else {
+              const focusTarget = document.getElementById('forYouSection') || document.getElementById('discover');
+              if (focusTarget) focusElement(focusTarget, true);
+            }
+            return;
+          }
+          const openBtn = e.target.closest('[data-viewed-open]');
+          if (openBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const name = openBtn.getAttribute('data-viewed-open') || '';
+            const entry = getViewedRecipes().find(function (item) {
+              return String(item.recipe.name || '').toLowerCase() === String(name).toLowerCase();
+            });
+            if (!entry) {
+              refreshPersonalization();
+              announcePersonalization('That recipe is no longer in your history.');
+              return;
+            }
+            openRecipeDetails(entry.recipe, 'viewed', openBtn);
+            return;
+          }
+          const clearBtn = e.target.closest('[data-viewed-clear]');
+          if (clearBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const had = clearViewedHistory();
+            announcePersonalization(had ? 'Recently viewed history cleared.' : 'Recently viewed history is already empty.');
+            const target = document.getElementById('forYouSection') || document.getElementById('discover');
+            if (target) focusElement(target, true);
+            return;
+          }
+          const railBtn = e.target.closest('[data-rail-dir]');
+          if (railBtn) {
+            e.preventDefault();
+            scrollPersonalizationRail(railBtn.getAttribute('data-rail-target'), parseInt(railBtn.getAttribute('data-rail-dir'), 10) || 1);
+            return;
+          }
+          const focusIngredient = e.target.closest('[data-pr-focus-ingredient]');
+          if (focusIngredient) {
+            setTimeout(function () {
+              const input = document.getElementById('ingredientInput');
+              if (input) focusElement(input, true);
+            }, 320);
+          }
+        });
+        discover.addEventListener('scroll', function (e) {
+          const target = e.target;
+          if (target && target.classList && target.classList.contains('pr-rail')) {
+            syncPersonalizationRail(target);
+          }
+        }, true);
+      }
+      window.addEventListener('resize', schedulePersonalizationRailSync);
+      // Re-sync arrow disabled states after fonts / images settle.
+      setTimeout(schedulePersonalizationRailSync, 300);
+      setTimeout(schedulePersonalizationRailSync, 1200);
     }
 
     // ------------------------------------------------------------------
@@ -8049,6 +9945,8 @@ body.photo-lightbox-open{overflow:hidden}
       recent = recent.slice(0, RUviaLimits.recent);
       try { localStorage.setItem('ruvia_recent', JSON.stringify(recent)); } catch (e) {}
       renderCookbook();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('recent');
     }
 
     // Saved recipes — full recipe objects, separate from the favourite names
@@ -8082,6 +9980,8 @@ body.photo-lightbox-open{overflow:hidden}
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
       if (typeof renderProfileStats === 'function') renderProfileStats();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('saved');
       return true;
     }
     function removeRecipeFromSaved(recipe) {
@@ -8092,6 +9992,8 @@ body.photo-lightbox-open{overflow:hidden}
       if (typeof refreshProfileCounts === 'function') refreshProfileCounts();
       if (typeof renderCookbook === 'function') renderCookbook();
       if (typeof renderProfileStats === 'function') renderProfileStats();
+      if (typeof refreshPersonalization === 'function') refreshPersonalization();
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('saved');
       return true;
     }
     // ---------------------------------------------
@@ -8117,6 +10019,7 @@ body.photo-lightbox-open{overflow:hidden}
     function saveCollections(list) {
       const clean = sanitizeCollections(list);
       try { localStorage.setItem(COOKBOOK_KEY, JSON.stringify(clean)); } catch (e) {}
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('collections');
       return clean;
     }
 
@@ -8374,6 +10277,34 @@ body.photo-lightbox-open{overflow:hidden}
       });
     }
 
+    // The Saved / Favourites / Recently generated / Collections tabs are real
+    // buttons: clicking (or arrow keys) switches the visible panel and refreshes
+    // the visible count for that panel.
+    function bindCookbookTabs() {
+      const tabs = Array.prototype.slice.call(document.querySelectorAll('[data-cookbook-tab]'));
+      if (!tabs.length) return;
+      function activateTab(btn, moveFocus) {
+        const tab = btn.getAttribute('data-cookbook-tab');
+        switchCookbookTab(tab);
+        renderCookbook();
+        if (moveFocus) focusElement(btn, true);
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () { activateTab(btn, false); });
+        btn.addEventListener('keydown', function (e) {
+          const idx = tabs.indexOf(btn);
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          activateTab(tabs[next], true);
+        });
+      });
+    }
+
     function bindCookbookToolbar() {
       const input = document.getElementById('cookbookSearchInput');
       const clear = document.getElementById('cookbookSearchClear');
@@ -8583,6 +10514,7 @@ body.photo-lightbox-open{overflow:hidden}
       if (activePanel) {
         const grid = activePanel.querySelector('.cookbook-grid');
         if (grid) n = grid.querySelectorAll('.cookbook-card').length;
+        else if (activePanel.id === 'cookbookCollections') n = activePanel.querySelectorAll('.cookbook-collection').length;
       }
       if (countEl) countEl.textContent = String(n);
     }
@@ -8767,6 +10699,8 @@ body.photo-lightbox-open{overflow:hidden}
         const p = readProfileForm();
         renderProfileForm();
         renderProfileStats();
+        if (typeof refreshPersonalization === 'function') refreshPersonalization();
+        if (typeof scheduleCloudSync === 'function') scheduleCloudSync('profile');
         showCookbookToast('Profile saved for ' + p.name + '.');
       });
       if (prefsSaveBtn) prefsSaveBtn.addEventListener('click', function () {
@@ -8774,6 +10708,8 @@ body.photo-lightbox-open{overflow:hidden}
         applyProfilePreferencesToGenerator(p);
         renderProfileForm();
         renderProfileStats();
+        if (typeof refreshPersonalization === 'function') refreshPersonalization();
+        if (typeof scheduleCloudSync === 'function') scheduleCloudSync('preferences');
         showCookbookToast('Cooking preferences saved.');
       });
       if (themeSel) themeSel.addEventListener('change', function () {
@@ -8781,14 +10717,16 @@ body.photo-lightbox-open{overflow:hidden}
         themeSel.value = t;
         try { localStorage.setItem('ruvia_theme', t); } catch (e) {}
         document.documentElement.setAttribute('data-theme', t);
+        if (typeof scheduleCloudSync === 'function') scheduleCloudSync('theme');
       });
 
       if (exportBtn) exportBtn.addEventListener('click', function () {
-        const payload = {
+        const payload = (typeof buildBackupPayload === 'function') ? buildBackupPayload() : {
           profile: getProfile(),
           saved: getSavedRecipes(),
           favourites: getFavs(),
           recent: cookbookRecent(),
+          recentlyViewed: typeof getViewedRecipes === 'function' ? getViewedRecipes() : [],
           generated: getGenerations(),
           exportedAt: new Date().toISOString()
         };
@@ -8801,6 +10739,7 @@ body.photo-lightbox-open{overflow:hidden}
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+        if (typeof setCloudMessage === 'function') setCloudMessage('Backup exported as ruvia-personal-data.json.', 'ok');
       });
 
       if (clearRecentBtn) clearRecentBtn.addEventListener('click', function () {
@@ -8808,6 +10747,8 @@ body.photo-lightbox-open{overflow:hidden}
           try { localStorage.setItem('ruvia_recent', '[]'); } catch (e) {}
           renderCookbook();
           renderProfileStats();
+          if (typeof refreshPersonalization === 'function') refreshPersonalization();
+          if (typeof scheduleCloudSync === 'function') scheduleCloudSync('recent-cleared');
           showCookbookToast('Cleared your recently explored recipes.');
         });
       });
@@ -8816,6 +10757,8 @@ body.photo-lightbox-open{overflow:hidden}
           try { localStorage.setItem('ruvia_saved', '[]'); } catch (e) {}
           renderCookbook();
           renderProfileStats();
+          if (typeof refreshPersonalization === 'function') refreshPersonalization();
+          if (typeof scheduleCloudSync === 'function') scheduleCloudSync('saved-cleared');
           showCookbookToast('Cleared your saved recipes.');
         });
       });
@@ -8826,6 +10769,8 @@ body.photo-lightbox-open{overflow:hidden}
           applyProfilePreferencesToGenerator(p);
           renderProfileForm();
           renderProfileStats();
+          if (typeof refreshPersonalization === 'function') refreshPersonalization();
+          if (typeof scheduleCloudSync === 'function') scheduleCloudSync('preferences-reset');
           showCookbookToast('Preferences reset to defaults.');
         });
       });
@@ -8838,6 +10783,1329 @@ body.photo-lightbox-open{overflow:hidden}
       if (themeSel) themeSel.value = savedTheme;
       renderProfileForm();
       applyProfilePreferencesToGenerator(getProfile());
+
+      // Lets backup restore and cloud sync refresh the visible forms after
+      // writing to localStorage without re-binding any listeners.
+      window.ruviaRefreshProfileForms = function () {
+        renderProfileForm();
+        let t = 'light';
+        try { t = pickAllowed(localStorage.getItem('ruvia_theme'), RUviaAllowed.themes, 'light'); } catch (e) { t = 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        if (themeSel) themeSel.value = t;
+        applyProfilePreferencesToGenerator(getProfile());
+      };
+    }
+
+    // ------------------------------------------------------------------
+    // BACKUP, RESTORE & OPTIONAL SUPABASE CLOUD SYNC
+    // Local-first: nothing in this section contacts a network service
+    // unless the visitor connects their own Supabase project and signs in.
+    // No secrets live in this file — only the visitor's public anon or
+    // publishable key, kept in their own browser, and their own session.
+    // Recipe notes stay on this device and are never part of cloud payloads.
+    // ------------------------------------------------------------------
+    const CLOUD_CONFIG_KEY = 'ruvia_cloud_config';
+    const CLOUD_SESSION_KEY = 'ruvia_cloud_session';
+    const CLOUD_META_KEY = 'ruvia_cloud_meta';
+    const CLOUD_CONFLICT_KEY = 'ruvia_cloud_conflict_backup';
+    const CLOUD_BACKUP_MAX_BYTES = 2 * 1024 * 1024;
+    const CLOUD_UI = {
+      initialized: false, setupOpen: false, syncing: false, authBusy: false,
+      queued: false, currentSync: null, autoTimer: null, phase: 'idle',
+      lastError: '', message: '', messageTone: '', importPending: null
+    };
+
+    function cloudStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function cloudStorageSet(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+    }
+    function cloudStorageRemove(key) {
+      try { localStorage.removeItem(key); } catch (e) { /* storage blocked */ }
+    }
+    function cloudJsonGet(key, fallback) {
+      try {
+        const raw = cloudStorageGet(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return (parsed === null || parsed === undefined) ? fallback : parsed;
+      } catch (e) { return fallback; }
+    }
+    function cloudTimeAgo(ms) {
+      const t = Number(ms);
+      if (!isFinite(t) || t <= 0) return '';
+      const diff = Math.max(0, Date.now() - t);
+      if (diff < 60000) return 'just now';
+      if (diff < 3600000) return Math.floor(diff / 60000) + ' min ago';
+      if (diff < 86400000) return Math.floor(diff / 3600000) + ' hr ago';
+      try { return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+      catch (e) { return new Date(t).toISOString().slice(0, 10); }
+    }
+    function getStoredTheme() {
+      try { return pickAllowed(localStorage.getItem('ruvia_theme'), RUviaAllowed.themes, 'light'); } catch (e) { return 'light'; }
+    }
+
+    // ---------- Backup payload (local file export) ----------
+    function buildBackupPayload() {
+      return {
+        app: 'ruvia',
+        schema: 2,
+        exportedAt: new Date().toISOString(),
+        profile: getProfile(),
+        saved: getSavedRecipes(),
+        favourites: getFavs(),
+        recent: cookbookRecent(),
+        recentlyViewed: getViewedRecipes(),
+        collections: getCollections(),
+        generated: getGenerations(),
+        theme: getStoredTheme(),
+        notes: getRecipeNotesMap(),
+        shopping: getShoppingList()
+      };
+    }
+
+    // ---------- Cloud payload (never contains recipe notes or shopping list) ----------
+    function buildCloudPayload() {
+      return {
+        schema: 2,
+        profile: getProfile(),
+        saved: getSavedRecipes(),
+        favourites: getFavs(),
+        recent: cookbookRecent(),
+        recentlyViewed: getViewedRecipes(),
+        collections: getCollections(),
+        generated: getGenerations(),
+        theme: getStoredTheme()
+      };
+    }
+
+    function backupHasRecognisedFields(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
+      if (raw.app !== undefined && String(raw.app).toLowerCase() !== 'ruvia') return false;
+      return ['profile', 'saved', 'favourites', 'recent', 'recentlyViewed', 'collections', 'generated', 'theme', 'notes', 'shopping', 'exportedAt']
+        .some(function (k) { return Object.prototype.hasOwnProperty.call(raw, k); });
+    }
+
+    function sanitizeBackupPayload(raw) {
+      const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+      const shopping = [];
+      if (Array.isArray(src.shopping)) {
+        for (let i = 0; i < src.shopping.length && shopping.length < RUviaLimits.shopping; i++) {
+          const item = sanitizeShoppingEntry(src.shopping[i]);
+          if (item) shopping.push(item);
+        }
+      }
+      const generatedRaw = parseInt(src.generated, 10);
+      return {
+        profile: sanitizeProfileValue((src.profile && typeof src.profile === 'object' && !Array.isArray(src.profile)) ? src.profile : {}),
+        saved: sanitizeRecipeList(src.saved, RUviaLimits.saved),
+        favourites: sanitizeFavList(src.favourites),
+        recent: sanitizeRecipeList(src.recent, RUviaLimits.recent),
+        recentlyViewed: sanitizeViewedList(src.recentlyViewed),
+        collections: sanitizeCollections(src.collections),
+        generated: isFinite(generatedRaw) ? Math.max(0, Math.min(1000000, generatedRaw)) : 0,
+        theme: pickAllowed(src.theme, RUviaAllowed.themes, 'light'),
+        notes: sanitizeNotesMap(src.notes),
+        shopping: shopping
+      };
+    }
+
+    function sanitizeCloudPayload(raw) {
+      const p = sanitizeBackupPayload(raw);
+      return {
+        schema: 2,
+        profile: p.profile,
+        saved: p.saved,
+        favourites: p.favourites,
+        recent: p.recent,
+        recentlyViewed: p.recentlyViewed,
+        collections: p.collections,
+        generated: p.generated,
+        theme: p.theme
+      };
+    }
+
+    function backupSummary(p) {
+      const parts = [];
+      parts.push(p.saved.length + (p.saved.length === 1 ? ' saved recipe' : ' saved recipes'));
+      parts.push(p.favourites.length + (p.favourites.length === 1 ? ' favourite' : ' favourites'));
+      if (p.collections.length) parts.push(p.collections.length + (p.collections.length === 1 ? ' collection' : ' collections'));
+      if (p.recent.length) parts.push(p.recent.length + ' recently generated');
+      if (p.recentlyViewed.length) parts.push(p.recentlyViewed.length + ' recently viewed');
+      const noteCount = Object.keys(p.notes).length;
+      if (noteCount) parts.push(noteCount + (noteCount === 1 ? ' recipe note' : ' recipe notes'));
+      if (p.shopping.length) parts.push(p.shopping.length + (p.shopping.length === 1 ? ' shopping item' : ' shopping items'));
+      return parts.join(' · ');
+    }
+
+    function parseBackupText(text) {
+      const rawText = String(text === null || text === undefined ? '' : text);
+      if (!rawText.trim()) return { ok: false, error: 'That file is empty. Choose a Ruvia backup JSON file.' };
+      if (rawText.length > CLOUD_BACKUP_MAX_BYTES) return { ok: false, error: 'That backup is larger than 2 MB — it does not look like a Ruvia backup.' };
+      let raw;
+      try { raw = JSON.parse(rawText); } catch (e) {
+        return { ok: false, error: 'That file is not valid JSON. Choose the ruvia-personal-data.json file you exported.' };
+      }
+      if (!backupHasRecognisedFields(raw)) {
+        return { ok: false, error: 'That JSON file is not a Ruvia backup (no profile, saved recipes or favourites found).' };
+      }
+      const payload = sanitizeBackupPayload(raw);
+      const exportedAt = typeof raw.exportedAt === 'string' ? sanitizeText(raw.exportedAt, 40) : '';
+      return { ok: true, payload: payload, exportedAt: exportedAt, summary: backupSummary(payload) };
+    }
+
+    // ---------- Merge helpers used by import (merge mode) & sync conflicts ----------
+    function mergeRecipeLists(current, incoming, cap, stampKey) {
+      const byName = Object.create(null);
+      (current || []).concat(incoming || []).forEach(function (r) {
+        if (!r || !r.name) return;
+        const name = String(r.name).toLowerCase();
+        const stamp = Number(r[stampKey]) || 0;
+        const prev = byName[name];
+        if (!prev || stamp >= (Number(prev[stampKey]) || 0)) byName[name] = r;
+      });
+      const list = Object.keys(byName).map(function (k) { return byName[k]; });
+      list.sort(function (a, b) { return (Number(b[stampKey]) || 0) - (Number(a[stampKey]) || 0); });
+      return sanitizeRecipeList(list, cap);
+    }
+
+    function mergeViewedLists(current, incoming) {
+      const byName = Object.create(null);
+      (current || []).concat(incoming || []).forEach(function (entry) {
+        if (!entry || !entry.recipe) return;
+        const name = String(entry.recipe.name || '').toLowerCase();
+        if (!name) return;
+        const stamp = Number(entry.viewedAt) || 0;
+        const prev = byName[name];
+        if (!prev || stamp >= (Number(prev.viewedAt) || 0)) {
+          byName[name] = { recipe: entry.recipe, viewedAt: stamp, origin: entry.origin || 'explore' };
+        }
+      });
+      return sanitizeViewedList(Object.keys(byName).map(function (k) { return byName[k]; })
+        .sort(function (a, b) { return b.viewedAt - a.viewedAt; }));
+    }
+
+    function mergeCollections(current, incoming) {
+      const out = [];
+      const byName = Object.create(null);
+      const usedIds = Object.create(null);
+      function add(col) {
+        if (!col || !col.name) return;
+        const name = String(col.name).trim().toLowerCase();
+        if (!name) return;
+        if (!byName[name]) {
+          let id = String(col.id || '');
+          if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || usedIds[id]) {
+            let n = out.length;
+            id = 'col_' + n;
+            while (usedIds[id]) { n++; id = 'col_' + n; }
+          }
+          usedIds[id] = true;
+          const entry = { id: id, name: col.name, recipes: (col.recipes || []).slice() };
+          if (col.createdAt) entry.createdAt = col.createdAt;
+          byName[name] = entry;
+          out.push(entry);
+        } else {
+          const existing = byName[name];
+          (col.recipes || []).forEach(function (r) {
+            if (!existing.recipes.some(function (x) { return String(x).toLowerCase() === String(r).toLowerCase(); })) {
+              existing.recipes.push(r);
+            }
+          });
+        }
+      }
+      (current || []).forEach(add);
+      (incoming || []).forEach(add);
+      return sanitizeCollections(out);
+    }
+
+    function mergeNotesMaps(current, incoming) {
+      const out = {};
+      Object.keys(current || {}).forEach(function (k) { out[k] = current[k]; });
+      Object.keys(incoming || {}).forEach(function (k) {
+        const a = out[k];
+        const b = incoming[k];
+        if (!a || (Number(b.updatedAt) || 0) >= (Number(a.updatedAt) || 0)) out[k] = b;
+      });
+      return sanitizeNotesMap(out);
+    }
+
+    function mergeShoppingLists(current, incoming) {
+      const out = [];
+      const seen = Object.create(null);
+      (current || []).concat(incoming || []).forEach(function (item) {
+        if (!item) return;
+        const key = String(item.key || item.name || '').toLowerCase() + '|' + String(item.name || '').toLowerCase() + '|' + String(item.recipe || '').toLowerCase();
+        if (seen[key]) {
+          if (item.checked) seen[key].checked = true;
+          return;
+        }
+        const copy = Object.assign({}, item);
+        seen[key] = copy;
+        out.push(copy);
+      });
+      return out.slice(0, RUviaLimits.shopping);
+    }
+
+    function profileLooksUntouched(p) {
+      return JSON.stringify(sanitizeProfileValue(p)) === JSON.stringify(sanitizeProfileValue(defaultProfile()));
+    }
+
+    function safeUiRefresh(fn) {
+      try { if (typeof fn === 'function') fn(); } catch (e) { /* a refresh must never break restore/sync */ }
+    }
+
+    function applyLocalDataRefresh() {
+      document.documentElement.setAttribute('data-theme', getStoredTheme());
+      safeUiRefresh(window.ruviaRefreshProfileForms);
+      safeUiRefresh(function () { if (typeof renderCookbook === 'function') renderCookbook(); });
+      safeUiRefresh(function () { if (typeof renderProfileStats === 'function') renderProfileStats(); });
+      safeUiRefresh(function () { if (typeof refreshProfileCounts === 'function') refreshProfileCounts(); });
+      safeUiRefresh(function () { if (typeof refreshPersonalization === 'function') refreshPersonalization(); });
+      safeUiRefresh(function () { if (typeof renderShoppingList === 'function') renderShoppingList(); });
+    }
+
+    // merge = keep the best of both sides; replace = overwrite local data with the backup.
+    function applyBackupPayload(payload, replace) {
+      const incoming = sanitizeBackupPayload(payload);
+      if (replace) {
+        cloudStorageSet(PROFILE_KEY, JSON.stringify(incoming.profile));
+        cloudStorageSet(SAVED_RECIPES_KEY, JSON.stringify(incoming.saved));
+        cloudStorageSet('ruvia_favs', JSON.stringify(incoming.favourites));
+        cloudStorageSet('ruvia_recent', JSON.stringify(incoming.recent));
+        cloudStorageSet(VIEWED_KEY, JSON.stringify(incoming.recentlyViewed));
+        cloudStorageSet(COOKBOOK_KEY, JSON.stringify(incoming.collections));
+        cloudStorageSet(GENERATIONS_KEY, String(incoming.generated));
+        cloudStorageSet('ruvia_theme', incoming.theme);
+        cloudStorageSet(RECIPE_NOTES_KEY, JSON.stringify(incoming.notes));
+        cloudStorageSet(SHOPPING_KEY, JSON.stringify(incoming.shopping));
+      } else {
+        if (profileLooksUntouched(getProfile())) {
+          cloudStorageSet(PROFILE_KEY, JSON.stringify(incoming.profile));
+        }
+        cloudStorageSet(SAVED_RECIPES_KEY, JSON.stringify(mergeRecipeLists(getSavedRecipes(), incoming.saved, RUviaLimits.saved, 'savedAt')));
+        cloudStorageSet('ruvia_favs', JSON.stringify(sanitizeFavList(getFavs().concat(incoming.favourites))));
+        cloudStorageSet('ruvia_recent', JSON.stringify(mergeRecipeLists(cookbookRecent(), incoming.recent, RUviaLimits.recent, 'at')));
+        cloudStorageSet(VIEWED_KEY, JSON.stringify(mergeViewedLists(getViewedRecipes(), incoming.recentlyViewed)));
+        cloudStorageSet(COOKBOOK_KEY, JSON.stringify(mergeCollections(getCollections(), incoming.collections)));
+        cloudStorageSet(GENERATIONS_KEY, String(Math.max(getGenerations(), incoming.generated)));
+        if (getStoredTheme() === 'light' && incoming.theme === 'dark') cloudStorageSet('ruvia_theme', 'dark');
+        cloudStorageSet(RECIPE_NOTES_KEY, JSON.stringify(mergeNotesMaps(getRecipeNotesMap(), incoming.notes)));
+        cloudStorageSet(SHOPPING_KEY, JSON.stringify(mergeShoppingLists(getShoppingList(), incoming.shopping)));
+      }
+      applyLocalDataRefresh();
+      if (typeof scheduleCloudSync === 'function') scheduleCloudSync('restore');
+    }
+
+
+    // ---------- Supabase configuration validation ----------
+    function normalizeCloudProjectUrl(raw) {
+      const text = String(raw === null || raw === undefined ? '' : raw).trim();
+      if (!text) return '';
+      let u;
+      try { u = new URL(text); } catch (e) { return ''; }
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+      const host = u.hostname.toLowerCase();
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.supabase\.co$/.test(host)) return '';
+      if (u.pathname && u.pathname !== '/') return '';
+      if (u.search || u.hash) return '';
+      return 'https://' + host;
+    }
+
+    function cloudBase64UrlDecode(part) {
+      let s = String(part || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      const bin = atob(s);
+      try {
+        return decodeURIComponent(Array.prototype.map.call(bin, function (c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+      } catch (e) { return bin; }
+    }
+
+    // Accepts a legacy anon JWT or a new sb_publishable_ key. Rejects anything
+    // that decodes to service_role and anything that looks like a secret key.
+    function inspectSupabaseKey(raw, projectUrl) {
+      const key = String(raw === null || raw === undefined ? '' : raw).trim();
+      if (!key) return { ok: false, error: 'Paste your public anon or publishable key from Supabase → Project Settings → API.' };
+      if (key.length > 4096 || /\s/.test(key) || !/^[A-Za-z0-9._-]+$/.test(key)) {
+        return { ok: false, error: 'That does not look like a Supabase key. Copy the full anon or publishable key without spaces.' };
+      }
+      if (/^sb_secret_/i.test(key)) {
+        return { ok: false, error: 'That is a secret key. Never put a secret or service-role key in a browser app — use the public anon or publishable key.' };
+      }
+      if (/^sb_publishable_[A-Za-z0-9_-]{8,}$/.test(key)) return { ok: true, kind: 'publishable', key: key };
+      const parts = key.split('.');
+      if (parts.length === 3) {
+        let payload = null;
+        try { payload = JSON.parse(cloudBase64UrlDecode(parts[1])); } catch (e) { payload = null; }
+        if (!payload || typeof payload !== 'object') {
+          return { ok: false, error: 'That key is not a readable Supabase token. Copy the anon key from Project Settings → API.' };
+        }
+        const role = String(payload.role || '');
+        if (role === 'service_role') {
+          return { ok: false, error: 'Never use a service_role key in the browser. Use the public anon key from Project Settings → API instead.' };
+        }
+        if (role !== 'anon') {
+          return { ok: false, error: 'Use the public anon key (role "anon") from Project Settings → API.' };
+        }
+        if (payload.ref && projectUrl) {
+          const host = normalizeCloudProjectUrl(projectUrl).replace(/^https:\/\//, '');
+          const ref = host.split('.')[0];
+          if (ref && String(payload.ref).toLowerCase() !== ref) {
+            return { ok: false, error: 'That anon key belongs to a different Supabase project. Copy the key from the same project as the URL.' };
+          }
+        }
+        return { ok: true, kind: 'anon', key: key };
+      }
+      return { ok: false, error: 'Paste the public anon key (starts with "eyJ") or a publishable key (starts with "sb_publishable_").' };
+    }
+
+    function readCloudConfig() {
+      const raw = cloudJsonGet(CLOUD_CONFIG_KEY, null);
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const url = normalizeCloudProjectUrl(raw.url);
+      if (!url) return null;
+      const info = inspectSupabaseKey(raw.anonKey, url);
+      if (!info.ok) return null;
+      return { url: url, anonKey: info.key, kind: info.kind };
+    }
+    function writeCloudConfig(url, anonKey) {
+      cloudStorageSet(CLOUD_CONFIG_KEY, JSON.stringify({ url: url, anonKey: anonKey, savedAt: Date.now() }));
+    }
+
+    function sanitizeCloudSession(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const access = String(raw.access_token || '');
+      if (!access || access.length > 8192 || /\s/.test(access)) return null;
+      const user = raw.user && typeof raw.user === 'object' ? raw.user : null;
+      if (!user) return null;
+      const id = sanitizeText(user.id, 64);
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return null;
+      let expiresAt = Number(raw.expires_at);
+      if (!isFinite(expiresAt) || expiresAt <= 0) expiresAt = Math.floor(Date.now() / 1000) + (Number(raw.expires_in) || 3600);
+      return {
+        access_token: access,
+        refresh_token: String(raw.refresh_token || '').slice(0, 2048),
+        expires_at: Math.min(expiresAt, 4102444800),
+        user: { id: id, email: sanitizeText(user.email, 200) || 'account' }
+      };
+    }
+    function readCloudSession() { return sanitizeCloudSession(cloudJsonGet(CLOUD_SESSION_KEY, null)); }
+    function saveCloudSession(session) {
+      if (!session) { cloudStorageRemove(CLOUD_SESSION_KEY); return; }
+      cloudStorageSet(CLOUD_SESSION_KEY, JSON.stringify(session));
+    }
+    function sessionFromAuthResponse(data) {
+      if (!data || typeof data !== 'object') return null;
+      const src = (data.session && typeof data.session === 'object') ? data.session : data;
+      const user = src.user || data.user;
+      if (!src.access_token || !user) return null;
+      return sanitizeCloudSession({
+        access_token: src.access_token,
+        refresh_token: src.refresh_token,
+        expires_at: src.expires_at,
+        expires_in: src.expires_in,
+        user: user
+      });
+    }
+
+    function sanitizeCloudMeta(raw) {
+      const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+      let deviceId = sanitizeText(src.deviceId, 64);
+      if (!/^[A-Za-z0-9_-]+$/.test(deviceId)) deviceId = '';
+      function ts(v) {
+        const n = Number(v);
+        return (isFinite(n) && n > 0) ? Math.min(n, 4102444800000) : 0;
+      }
+      const base = (src.base && typeof src.base === 'object' && !Array.isArray(src.base)) ? src.base : null;
+      return {
+        deviceId: deviceId, lastSyncedAt: ts(src.lastSyncedAt), dirty: src.dirty === true,
+        dirtyAt: ts(src.dirtyAt), lastConflictAt: ts(src.lastConflictAt), base: base,
+        reason: sanitizeText(src.reason, 40)
+      };
+    }
+    function readCloudMeta() { return sanitizeCloudMeta(cloudJsonGet(CLOUD_META_KEY, null)); }
+    function writeCloudMeta(meta) {
+      const clean = sanitizeCloudMeta(meta);
+      cloudStorageSet(CLOUD_META_KEY, JSON.stringify(clean));
+      return clean;
+    }
+    function cloudDeviceId() {
+      const meta = readCloudMeta();
+      if (meta.deviceId) return meta.deviceId;
+      let id = '';
+      try {
+        if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+          const arr = new Uint8Array(9);
+          crypto.getRandomValues(arr);
+          id = Array.prototype.map.call(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }
+      } catch (e) { id = ''; }
+      if (!id) id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      meta.deviceId = 'dev_' + id;
+      writeCloudMeta(meta);
+      return meta.deviceId;
+    }
+
+    // ---------- Supabase REST / GoTrue client (no external scripts) ----------
+    function cloudError(code, message, status) {
+      const err = new Error(message || 'Cloud request failed.');
+      err.cloudCode = code || 'error';
+      err.status = status || 0;
+      return err;
+    }
+
+    function cloudMessageForResponse(status, data) {
+      const body = (data && typeof data === 'object') ? data : {};
+      const code = String(body.error_code || body.error || body.code || '').toLowerCase();
+      const desc = sanitizeText(body.error_description || body.msg || body.message || '', 200);
+      if (code === 'invalid_grant' && /refresh/i.test(desc)) return 'Your session expired. Sign in again.';
+      if (code === 'invalid_credentials' || code === 'invalid_grant' || /invalid login credentials/i.test(desc)) return 'Email or password is incorrect.';
+      if (code === 'user_already_exists' || /already registered|already exists/i.test(desc)) return 'An account with that email already exists. Try signing in instead.';
+      if (code === 'weak_password' || /password should be|password is too short/i.test(desc)) return 'That password is too weak. Use at least 6 characters.';
+      if (code === 'email_not_confirmed' || /email not confirmed/i.test(desc)) return 'Check your inbox and confirm your email first, then sign in.';
+      if (code === 'email_address_invalid' || /unable to validate email|invalid email/i.test(desc)) return 'Enter a valid email address.';
+      if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || status === 429 || /rate limit|too many/i.test(desc)) return 'Too many attempts right now. Wait a minute and try again.';
+      if (status === 401) return desc || 'The project rejected the request (401). Check the project URL and public anon key.';
+      if (status === 404) return 'Cloud table or function not found. Run supabase/schema.sql in your Supabase SQL editor.';
+      if (status === 403 || code === '42501' || /row-level security|permission denied/i.test(desc)) return 'The project refused access. Check that supabase/schema.sql was run and that you are using the public anon key.';
+      if (code === '23505') return 'Another device saved changes at the same time. Retrying…';
+      if (status >= 500) return 'The cloud service had a problem. Your changes stay on this device and sync can be retried.';
+      if (desc) return desc;
+      return 'Cloud request failed (' + status + '). Try again in a moment.';
+    }
+
+    async function cloudFetch(cfg, path, options) {
+      options = options || {};
+      const headers = Object.assign({ apikey: cfg.anonKey }, options.headers || {});
+      if (options.token) headers.Authorization = 'Bearer ' + options.token;
+      const init = { method: options.method || 'GET', headers: headers, cache: 'no-store' };
+      if (options.body !== undefined) init.body = (typeof options.body === 'string') ? options.body : JSON.stringify(options.body);
+      let timer = null;
+      if (typeof AbortController !== 'undefined') {
+        const controller = new AbortController();
+        init.signal = controller.signal;
+        timer = setTimeout(function () { try { controller.abort(); } catch (e) {} }, options.timeout || 15000);
+      }
+      let res, text;
+      try {
+        res = await fetch(cfg.url + path, init);
+        text = await res.text();
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (offline) throw cloudError('offline', 'You appear to be offline. Changes stay on this device and will sync when you reconnect.');
+        if (err && err.name === 'AbortError') throw cloudError('timeout', 'The cloud service took too long to respond. Please try again.');
+        throw cloudError('network', 'Could not reach the cloud service. Check your connection and try again.');
+      }
+      if (timer) clearTimeout(timer);
+      let data = null;
+      if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+      if (!res.ok) throw cloudError('http', cloudMessageForResponse(res.status, data), res.status);
+      return data;
+    }
+
+    async function cloudRefreshSession(cfg) {
+      const current = readCloudSession();
+      if (!current || !current.refresh_token) throw cloudError('session', 'Your session expired. Sign in again.');
+      let data;
+      try {
+        data = await cloudFetch(cfg, '/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: { refresh_token: current.refresh_token }, token: null, timeout: 15000
+        });
+      } catch (err) {
+        if (err && (err.status === 400 || err.status === 401)) {
+          saveCloudSession(null);
+          throw cloudError('session', 'Your session expired. Sign in again.', err.status);
+        }
+        throw err;
+      }
+      const next = sessionFromAuthResponse(data);
+      if (!next) throw cloudError('session', 'Your session expired. Sign in again.');
+      if ((!next.user.email || next.user.email === 'account') && current.user.email) next.user.email = current.user.email;
+      saveCloudSession(next);
+      return next;
+    }
+
+    async function cloudAuthedFetch(cfg, path, options) {
+      options = options || {};
+      let session = readCloudSession();
+      if (!session) throw cloudError('signed-out', 'Sign in to sync.', 401);
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (session.expires_at && session.expires_at - 60 <= nowSec) session = await cloudRefreshSession(cfg);
+      const call = function (sess) {
+        return cloudFetch(cfg, path, Object.assign({}, options, { token: sess.access_token }));
+      };
+      try { return await call(session); }
+      catch (err) {
+        if (err && err.status === 401) {
+          session = await cloudRefreshSession(cfg);
+          return await call(session);
+        }
+        throw err;
+      }
+    }
+
+    async function cloudSignIn(email, password) {
+      const cfg = readCloudConfig();
+      if (!cfg) throw cloudError('no-config', 'Save your Supabase project URL and public key first.');
+      const data = await cloudFetch(cfg, '/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: { email: email, password: password }, token: null
+      });
+      const session = sessionFromAuthResponse(data);
+      if (!session) throw cloudError('auth', 'Sign in did not return a session. Check your email confirmation settings.');
+      saveCloudSession(session);
+      return session;
+    }
+
+    async function cloudSignUp(email, password) {
+      const cfg = readCloudConfig();
+      if (!cfg) throw cloudError('no-config', 'Save your Supabase project URL and public key first.');
+      const data = await cloudFetch(cfg, '/auth/v1/signup', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: { email: email, password: password }, token: null
+      });
+      const session = sessionFromAuthResponse(data);
+      if (session) { saveCloudSession(session); return { session: session, needsConfirmation: false }; }
+      if (data && (data.user || data.id || data.identities)) return { session: null, needsConfirmation: true };
+      throw cloudError('auth', 'Could not create the account. Check your email and password and try again.');
+    }
+
+    async function cloudSignOutRemote() {
+      const cfg = readCloudConfig();
+      const session = readCloudSession();
+      if (cfg && session && session.access_token) {
+        try { await cloudFetch(cfg, '/auth/v1/logout', { method: 'POST', token: session.access_token }); } catch (e) { /* best-effort */ }
+      }
+      saveCloudSession(null);
+    }
+
+
+    // ---------- Sync engine: pull → compare with last synced baseline → push / adopt / merge ----------
+    function cloudMarkDirty(reason) {
+      const session = readCloudSession();
+      if (!session) return false;
+      const meta = readCloudMeta();
+      meta.dirty = true;
+      meta.dirtyAt = Date.now();
+      meta.reason = sanitizeText(reason, 40) || 'change';
+      writeCloudMeta(meta);
+      if (CLOUD_UI.initialized) renderCloudUI();
+      cloudScheduleAutoSync();
+      return true;
+    }
+
+    function cloudScheduleAutoSync() {
+      if (!readCloudSession()) return;
+      if (CLOUD_UI.autoTimer) clearTimeout(CLOUD_UI.autoTimer);
+      CLOUD_UI.autoTimer = setTimeout(function () {
+        CLOUD_UI.autoTimer = null;
+        if (!readCloudSession() || CLOUD_UI.syncing) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) { renderCloudUI(); return; }
+        syncCloudNow({ reason: 'auto', silent: true });
+      }, 900);
+    }
+
+    function cloudPayloadsEqual(a, b) {
+      try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; }
+    }
+
+    function cloudPayloadHasData(p) {
+      if (!p) return false;
+      return (p.saved && p.saved.length > 0) || (p.favourites && p.favourites.length > 0) ||
+        (p.recent && p.recent.length > 0) || (p.recentlyViewed && p.recentlyViewed.length > 0) ||
+        (p.collections && p.collections.length > 0) || (Number(p.generated) > 0) ||
+        p.theme === 'dark' || !profileLooksUntouched(p.profile);
+    }
+
+    function cloudDerivedState() {
+      const cfg = readCloudConfig();
+      const session = readCloudSession();
+      if (!cfg) return 'local';
+      if (!session) return 'signed-out';
+      if (CLOUD_UI.syncing) return 'syncing';
+      const meta = readCloudMeta();
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      if (offline) return 'offline';
+      if (CLOUD_UI.phase === 'error') return 'error';
+      if (meta.dirty) return 'pending';
+      if (meta.lastSyncedAt > 0) return 'synced';
+      return 'ready';
+    }
+
+    function cloudSaveConflictBackup(meta, local, remote) {
+      try {
+        cloudStorageSet(CLOUD_CONFLICT_KEY, JSON.stringify({
+          at: Date.now(), lastSyncedAt: Number(meta.lastSyncedAt) || 0,
+          local: sanitizeCloudPayload(local), remote: sanitizeCloudPayload(remote)
+        }));
+      } catch (e) { /* safety copy is best-effort */ }
+    }
+
+    function mergeProfile3(base, local, remote, hasBase) {
+      const l = sanitizeProfileValue(local);
+      const r = sanitizeProfileValue(remote);
+      if (!hasBase) {
+        if (profileLooksUntouched(l) && !profileLooksUntouched(r)) return r;
+        return l;
+      }
+      const b = sanitizeProfileValue(base);
+      const out = {};
+      Object.keys(l).forEach(function (key) {
+        const changed = JSON.stringify(l[key]) !== JSON.stringify(b[key]);
+        out[key] = changed ? l[key] : r[key];
+      });
+      return sanitizeProfileValue(out);
+    }
+
+    function mergeFavourites3(base, local, remote, hasBase) {
+      if (!hasBase) return sanitizeFavList((local || []).concat(remote || []));
+      const b = base || [], l = local || [], r = remote || [];
+      const has = function (list, lower) {
+        return list.some(function (n) { return String(n).toLowerCase() === lower; });
+      };
+      const removed = Object.create(null);
+      b.forEach(function (n) {
+        const k = String(n).toLowerCase();
+        if (!has(l, k) || !has(r, k)) removed[k] = 1;
+      });
+      const out = [];
+      const seen = Object.create(null);
+      l.concat(r).forEach(function (n) {
+        const k = String(n).toLowerCase();
+        if (!k || removed[k] || seen[k]) return;
+        seen[k] = 1;
+        out.push(n);
+      });
+      return sanitizeFavList(out);
+    }
+
+    // Three-way section merge. `baseRaw` is the last payload both sides agreed on,
+    // or null when this device and the cloud have never synced before.
+    function cloudMergePayloads(baseRaw, localRaw, remoteRaw) {
+      const local = sanitizeCloudPayload(localRaw);
+      const remote = sanitizeCloudPayload(remoteRaw);
+      const hasBase = !!(baseRaw && typeof baseRaw === 'object' && !Array.isArray(baseRaw));
+      const base = sanitizeCloudPayload(baseRaw || {});
+      const eq = function (a, b) { return JSON.stringify(a) === JSON.stringify(b); };
+      function choose(key, mergeFn) {
+        const l = local[key], r = remote[key], b = base[key];
+        if (!hasBase) return mergeFn ? mergeFn(b, l, r) : l;
+        const lChanged = !eq(l, b);
+        const rChanged = !eq(r, b);
+        if (lChanged && !rChanged) return l;
+        if (!lChanged && rChanged) return r;
+        if (!lChanged && !rChanged) return r;
+        return mergeFn ? mergeFn(b, l, r) : l;
+      }
+      return {
+        schema: 2,
+        profile: mergeProfile3(base.profile, local.profile, remote.profile, hasBase),
+        saved: choose('saved', function (b, l, r) { return mergeRecipeLists(l, r, RUviaLimits.saved, 'savedAt'); }),
+        favourites: choose('favourites', function (b, l, r) { return mergeFavourites3(b, l, r, hasBase); }),
+        recent: choose('recent', function (b, l, r) { return mergeRecipeLists(l, r, RUviaLimits.recent, 'at'); }),
+        recentlyViewed: choose('recentlyViewed', function (b, l, r) { return mergeViewedLists(l, r); }),
+        collections: choose('collections', function (b, l, r) { return mergeCollections(l, r); }),
+        generated: choose('generated', function (b, l, r) { return Math.max(Number(l) || 0, Number(r) || 0, Number(b) || 0); }),
+        theme: choose('theme', function (b, l, r) { return l; })
+      };
+    }
+
+    function applyCloudPayload(payload) {
+      const clean = sanitizeCloudPayload(payload);
+      cloudStorageSet(PROFILE_KEY, JSON.stringify(clean.profile));
+      cloudStorageSet(SAVED_RECIPES_KEY, JSON.stringify(clean.saved));
+      cloudStorageSet('ruvia_favs', JSON.stringify(clean.favourites));
+      cloudStorageSet('ruvia_recent', JSON.stringify(clean.recent));
+      cloudStorageSet(VIEWED_KEY, JSON.stringify(clean.recentlyViewed));
+      cloudStorageSet(COOKBOOK_KEY, JSON.stringify(clean.collections));
+      cloudStorageSet(GENERATIONS_KEY, String(clean.generated));
+      cloudStorageSet('ruvia_theme', clean.theme);
+      applyLocalDataRefresh();
+    }
+
+    function cloudCommitSyncMeta(meta, payload, updatedAt) {
+      const next = sanitizeCloudMeta(meta);
+      // The push may have just generated the device id in storage after the
+      // caller read its meta snapshot — keep that stable id instead of
+      // overwriting it with an empty value.
+      if (!next.deviceId) next.deviceId = cloudDeviceId();
+      next.base = sanitizeCloudPayload(payload);
+      next.lastSyncedAt = Math.max(1, Number(updatedAt) || Date.now());
+      next.dirty = false;
+      next.dirtyAt = 0;
+      next.reason = '';
+      writeCloudMeta(next);
+      return next;
+    }
+
+    // Conditional write: insert only if no row exists, update only if the remote
+    // row is still at the version we pulled. An empty result means another device
+    // wrote in between — the caller retries and merges instead of overwriting it.
+    async function cloudPushPayload(cfg, session, payload, expectedUpdatedAt) {
+      const clean = sanitizeCloudPayload(payload);
+      const updatedAt = Math.max(Date.now(), (Number(expectedUpdatedAt) || 0) + 1);
+      const deviceId = cloudDeviceId();
+      let data;
+      if (expectedUpdatedAt === null || expectedUpdatedAt === undefined) {
+        data = await cloudAuthedFetch(cfg, '/rest/v1/ruvia_user_data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=representation' },
+          body: { user_id: session.user.id, payload: clean, updated_at: updatedAt, device_id: deviceId, schema_version: 2 }
+        });
+      } else {
+        data = await cloudAuthedFetch(cfg, '/rest/v1/ruvia_user_data?user_id=eq.' + encodeURIComponent(session.user.id) + '&updated_at=eq.' + encodeURIComponent(String(expectedUpdatedAt)), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: { payload: clean, updated_at: updatedAt, device_id: deviceId, schema_version: 2 }
+        });
+      }
+      if (!Array.isArray(data) || !data.length) throw cloudError('conflict', 'Another device saved changes at the same time. Retrying…');
+      return { updatedAt: Number(data[0] && data[0].updated_at) || updatedAt, row: data[0] };
+    }
+
+    function cloudAdoptRemote(meta, remotePayload, remoteUpdatedAt) {
+      applyCloudPayload(remotePayload);
+      cloudCommitSyncMeta(meta, remotePayload, remoteUpdatedAt || Date.now());
+      setCloudMessage('Updated this device with the latest cloud copy.', 'ok', true);
+      return { ok: true, status: 'synced', outcome: 'downloaded' };
+    }
+
+    async function runCloudSyncOnce(cfg, options) {
+      const session = readCloudSession();
+      if (!session) throw cloudError('signed-out', 'Sign in to sync.');
+      const rows = await cloudAuthedFetch(cfg, '/rest/v1/ruvia_user_data?select=payload,updated_at,device_id&user_id=eq.' + encodeURIComponent(session.user.id), { method: 'GET' });
+      if (!Array.isArray(rows)) throw cloudError('http', 'Unexpected response from the cloud database. Check that supabase/schema.sql was run.');
+      const remote = rows.length ? rows[0] : null;
+      const meta = readCloudMeta();
+      const local = buildCloudPayload();
+      const base = (meta.base && typeof meta.base === 'object') ? sanitizeCloudPayload(meta.base) : null;
+      const remotePayload = (remote && remote.payload && typeof remote.payload === 'object') ? sanitizeCloudPayload(remote.payload) : null;
+      const remoteUpdatedAt = remote ? (Number(remote.updated_at) || 0) : 0;
+      const remoteChanged = !!remotePayload && (!base || !cloudPayloadsEqual(remotePayload, base));
+      const localChanged = meta.lastSyncedAt > 0
+        ? (meta.dirty === true || (base ? !cloudPayloadsEqual(local, base) : false))
+        : cloudPayloadHasData(local);
+
+      if (!remotePayload) {
+        // Nothing in the cloud yet — upload this device's data.
+        const pushed = await cloudPushPayload(cfg, session, local, null);
+        cloudCommitSyncMeta(meta, local, pushed.updatedAt);
+        setCloudMessage('Synced to the cloud for the first time.', 'ok', true);
+        return { ok: true, status: 'synced', outcome: 'uploaded' };
+      }
+
+      if (remoteChanged && localChanged) {
+        const merged = cloudMergePayloads(base, local, remotePayload);
+        cloudSaveConflictBackup(meta, local, remotePayload);
+        applyCloudPayload(merged);
+        const pushed = await cloudPushPayload(cfg, session, merged, remoteUpdatedAt);
+        const next = cloudCommitSyncMeta(meta, merged, pushed.updatedAt);
+        next.lastConflictAt = Date.now();
+        writeCloudMeta(next);
+        setCloudMessage('Merged changes from another device. A copy of this device’s earlier data was kept locally as a safety backup.', 'ok', true);
+        return { ok: true, status: 'synced', outcome: 'merged' };
+      }
+
+      if (remoteChanged && !localChanged) {
+        return cloudAdoptRemote(meta, remotePayload, remoteUpdatedAt);
+      }
+
+      if (localChanged) {
+        const pushed = await cloudPushPayload(cfg, session, local, remoteUpdatedAt);
+        cloudCommitSyncMeta(meta, local, pushed.updatedAt);
+        if (!options || !options.silent) setCloudMessage('Synced. Your cloud copy is up to date.', 'ok', true);
+        return { ok: true, status: 'synced', outcome: 'uploaded' };
+      }
+
+      if (!base || !meta.lastSyncedAt) {
+        cloudCommitSyncMeta(meta, remotePayload, remoteUpdatedAt || Date.now());
+      }
+      if (!options || !options.silent) setCloudMessage('Everything is already in sync.', 'ok', true);
+      return { ok: true, status: 'synced', outcome: 'uptodate' };
+    }
+
+    function syncCloudNow(options) {
+      options = options || {};
+      const cfg = readCloudConfig();
+      if (!cfg) { renderCloudUI(); return Promise.resolve({ ok: false, status: 'local' }); }
+      if (!readCloudSession()) { renderCloudUI(); return Promise.resolve({ ok: false, status: 'signed-out' }); }
+      if (CLOUD_UI.syncing) { CLOUD_UI.queued = true; return CLOUD_UI.currentSync || Promise.resolve({ ok: false, status: 'busy' }); }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setCloudMessage('You are offline. Changes are saved on this device and will sync automatically when you reconnect.', 'error', true);
+        renderCloudUI();
+        return Promise.resolve({ ok: false, status: 'offline' });
+      }
+      if (CLOUD_UI.autoTimer) { clearTimeout(CLOUD_UI.autoTimer); CLOUD_UI.autoTimer = null; }
+      CLOUD_UI.syncing = true;
+      CLOUD_UI.queued = false;
+      CLOUD_UI.phase = 'idle';
+      CLOUD_UI.lastError = '';
+      if (!options.silent) setCloudMessage('Syncing with your cloud cookbook…', '', true);
+      renderCloudUI();
+      CLOUD_UI.currentSync = (async function () {
+        let result = { ok: false, status: 'error' };
+        try {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              result = await runCloudSyncOnce(cfg, options);
+              break;
+            } catch (err) {
+              if (err && err.cloudCode === 'conflict' && attempt < 2) continue;
+              throw err;
+            }
+          }
+        } catch (err) {
+          const code = err && err.cloudCode ? err.cloudCode : 'error';
+          const msg = (err && err.message) ? err.message : 'Sync failed. Try again in a moment.';
+          CLOUD_UI.lastError = msg;
+          if (code === 'offline' || code === 'network' || code === 'timeout') {
+            CLOUD_UI.phase = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'error';
+          } else if (code === 'session' || code === 'signed-out') {
+            CLOUD_UI.phase = 'idle';
+          } else {
+            CLOUD_UI.phase = 'error';
+          }
+          setCloudMessage(msg, 'error', true);
+          result = { ok: false, status: code, error: msg };
+        } finally {
+          CLOUD_UI.syncing = false;
+          CLOUD_UI.currentSync = null;
+          renderCloudUI();
+        }
+        if (CLOUD_UI.queued) {
+          CLOUD_UI.queued = false;
+          setTimeout(function () { if (readCloudSession()) syncCloudNow({ reason: 'queued', silent: true }); }, 60);
+        }
+        return result;
+      })();
+      return CLOUD_UI.currentSync;
+    }
+
+
+    // ---------- Cloud UI ----------
+    function setCloudMessage(message, tone, quiet) {
+      CLOUD_UI.message = sanitizeText(message, 400);
+      CLOUD_UI.messageTone = tone || '';
+      const el = document.getElementById('cloudMessage');
+      if (el) {
+        el.textContent = CLOUD_UI.message;
+        el.setAttribute('data-tone', CLOUD_UI.messageTone);
+      }
+      if (quiet) renderCloudUI();
+    }
+
+    function renderCloudUI() {
+      const cfg = readCloudConfig();
+      const session = readCloudSession();
+      const meta = readCloudMeta();
+      const state = cloudDerivedState();
+      const signedIn = !!(cfg && session);
+
+      const badge = document.getElementById('cloudBadge');
+      const badgeText = document.getElementById('cloudBadgeText');
+      const labels = {
+        'local': 'Local only', 'signed-out': 'Not signed in', 'syncing': 'Syncing…',
+        'offline': 'Offline', 'error': 'Sync issue', 'pending': 'Changes pending',
+        'synced': 'Synced', 'ready': 'Signed in'
+      };
+      if (badge) badge.setAttribute('data-state', state);
+      if (badgeText) badgeText.textContent = labels[state] || 'Local only';
+
+      const showSetup = !cfg || CLOUD_UI.setupOpen;
+      const setupPanel = document.getElementById('cloudSetupPanel');
+      const authPanel = document.getElementById('cloudAuthPanel');
+      const accountPanel = document.getElementById('cloudAccountPanel');
+      const cancelCfg = document.getElementById('cloudConfigCancelBtn');
+      if (setupPanel) setupPanel.hidden = !showSetup;
+      if (authPanel) authPanel.hidden = !(cfg && !session && !CLOUD_UI.setupOpen);
+      if (accountPanel) accountPanel.hidden = !(signedIn && !CLOUD_UI.setupOpen);
+      if (cancelCfg) cancelCfg.hidden = !(cfg && CLOUD_UI.setupOpen);
+
+      const statusEl = document.getElementById('cloudStatus');
+      let statusText = '';
+      if (!cfg) {
+        statusText = 'Local mode — everything is stored on this device only. Connect a Supabase project below if you want optional cloud sync.';
+      } else if (!session) {
+        statusText = 'Cloud is set up but you are signed out. Local mode is active — sign in to sync across your devices.';
+      } else {
+        const parts = [];
+        if (state === 'syncing') parts.push('Syncing with ' + cfg.url.replace(/^https:\/\//, '') + '…');
+        else if (state === 'offline') parts.push('Offline — changes stay on this device and sync when you reconnect');
+        else if (state === 'error') parts.push('The last sync had a problem — your local data is safe');
+        else if (state === 'pending') parts.push('Changes are waiting to sync');
+        else if (state === 'synced') parts.push('Up to date');
+        else parts.push('Signed in — first sync pending');
+        if (meta.lastSyncedAt > 0) parts.push('last synced ' + cloudTimeAgo(meta.lastSyncedAt));
+        if (meta.dirty) parts.push('unsynced local changes');
+        if (meta.lastConflictAt > 0 && (Date.now() - meta.lastConflictAt) < 7 * 86400000) {
+          parts.push('merged changes from another device ' + cloudTimeAgo(meta.lastConflictAt));
+        }
+        statusText = parts.join(' · ') + '.';
+      }
+      if (statusEl) statusEl.textContent = statusText;
+
+      if (signedIn) {
+        const email = session.user.email || 'account';
+        const emailEl = document.getElementById('cloudAccountEmail');
+        const metaEl = document.getElementById('cloudAccountMeta');
+        const avEl = document.getElementById('cloudAvatar');
+        if (emailEl) emailEl.textContent = email;
+        if (metaEl) metaEl.textContent = 'Connected to ' + cfg.url.replace(/^https:\/\//, '');
+        if (avEl) avEl.textContent = (email.charAt(0) || 'R').toUpperCase();
+      }
+
+      const msgEl = document.getElementById('cloudMessage');
+      if (msgEl) {
+        msgEl.textContent = CLOUD_UI.message;
+        msgEl.setAttribute('data-tone', CLOUD_UI.messageTone || '');
+      }
+      const syncBtn = document.getElementById('cloudSyncNowBtn');
+      const signInBtn = document.getElementById('cloudSignInBtn');
+      const signUpBtn = document.getElementById('cloudSignUpBtn');
+      const signOutBtn = document.getElementById('cloudSignOutBtn');
+      const deleteBtn = document.getElementById('cloudDeleteBtn');
+      const saveCfgBtn = document.getElementById('cloudConfigSaveBtn');
+      if (syncBtn) {
+        syncBtn.disabled = CLOUD_UI.syncing;
+        syncBtn.textContent = CLOUD_UI.syncing ? 'Syncing…' : 'Sync now';
+      }
+      if (signInBtn) signInBtn.disabled = CLOUD_UI.authBusy || CLOUD_UI.syncing;
+      if (signUpBtn) signUpBtn.disabled = CLOUD_UI.authBusy || CLOUD_UI.syncing;
+      if (signOutBtn) signOutBtn.disabled = CLOUD_UI.authBusy || CLOUD_UI.syncing;
+      if (deleteBtn) deleteBtn.disabled = CLOUD_UI.authBusy || CLOUD_UI.syncing;
+      if (saveCfgBtn) saveCfgBtn.disabled = false;
+
+      // Navbar profile button + popover reflect account state.
+      const btnLabel = document.getElementById('profileBtnLabel');
+      const btnIcon = document.getElementById('profileBtnIcon');
+      const profileBtn = document.getElementById('profileBtn');
+      const pop = document.getElementById('profilePop');
+      const popName = document.getElementById('profilePopName');
+      const popMeta = document.getElementById('profilePopMeta');
+      const popNote = document.getElementById('profilePopNote');
+      const popAv = document.getElementById('profilePopAvatar');
+      const email = signedIn ? (session.user.email || 'account') : '';
+      if (btnLabel) btnLabel.textContent = signedIn ? 'Account' : 'Guest';
+      if (btnIcon) btnIcon.textContent = signedIn ? '☁' : '🍃';
+      if (profileBtn) profileBtn.setAttribute('aria-label', signedIn ? 'Open your account menu' : 'Open your guest profile menu');
+      if (pop) pop.setAttribute('aria-label', signedIn ? 'Your account and local profile' : 'Your local profile');
+      if (popName) popName.textContent = signedIn ? email : 'Guest cook';
+      if (popMeta) popMeta.textContent = signedIn ? 'Cloud sync on · ' + (labels[state] || 'Signed in') : 'No account needed';
+      if (popAv) popAv.textContent = signedIn ? '☁' : '🍃';
+      if (popNote) {
+        popNote.textContent = signedIn
+          ? 'Signed in as ' + email + '. Saved recipes and preferences sync through your own Supabase project; recipe notes stay on this device.'
+          : 'Ruvia keeps everything on this device. Your saved dishes and recent recipes never leave this browser.';
+      }
+    }
+
+    // ---------- Cloud actions ----------
+    function cloudShowSetup(prefill) {
+      const cfg = readCloudConfig();
+      const urlEl = document.getElementById('cloudProjectUrl');
+      const keyEl = document.getElementById('cloudAnonKey');
+      if (prefill) {
+        if (urlEl) urlEl.value = cfg ? cfg.url : '';
+        if (keyEl) keyEl.value = cfg ? cfg.anonKey : '';
+      }
+      CLOUD_UI.setupOpen = true;
+      renderCloudUI();
+      if (prefill && urlEl) focusElement(urlEl, true);
+    }
+
+    function cloudHandleSaveConfig() {
+      const urlEl = document.getElementById('cloudProjectUrl');
+      const keyEl = document.getElementById('cloudAnonKey');
+      const url = normalizeCloudProjectUrl(urlEl && urlEl.value);
+      if (!url) {
+        setCloudMessage('Enter your Supabase project URL, for example https://your-project.supabase.co (https only).', 'error');
+        if (urlEl) focusElement(urlEl, true);
+        return;
+      }
+      const info = inspectSupabaseKey(keyEl && keyEl.value, url);
+      if (!info.ok) {
+        setCloudMessage(info.error, 'error');
+        if (keyEl) focusElement(keyEl, true);
+        return;
+      }
+      const previous = readCloudConfig();
+      const changed = !previous || previous.url !== url || previous.anonKey !== info.key;
+      if (changed) {
+        saveCloudSession(null);
+        const m = readCloudMeta();
+        m.base = null; m.lastSyncedAt = 0; m.dirty = false; m.dirtyAt = 0; m.lastConflictAt = 0;
+        writeCloudMeta(m);
+      }
+      writeCloudConfig(url, info.key);
+      CLOUD_UI.setupOpen = false;
+      CLOUD_UI.phase = 'idle';
+      CLOUD_UI.lastError = '';
+      if (keyEl) keyEl.value = '';
+      setCloudMessage('Cloud project saved. Sign in or create an account to sync — local mode keeps working until you do.', 'ok', true);
+    }
+
+    async function cloudHandleAuth(kind) {
+      if (CLOUD_UI.authBusy || CLOUD_UI.syncing) return;
+      const cfg = readCloudConfig();
+      if (!cfg) { setCloudMessage('Save your Supabase project URL and public key first.', 'error'); return; }
+      const emailEl = document.getElementById('cloudEmail');
+      const passEl = document.getElementById('cloudPassword');
+      const email = String((emailEl && emailEl.value) || '').trim().toLowerCase();
+      const password = String((passEl && passEl.value) || '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+        setCloudMessage('Enter a valid email address.', 'error');
+        if (emailEl) focusElement(emailEl, true);
+        return;
+      }
+      if (password.length < 6 || password.length > 128) {
+        setCloudMessage('Use a password with at least 6 characters.', 'error');
+        if (passEl) focusElement(passEl, true);
+        return;
+      }
+      CLOUD_UI.authBusy = true;
+      CLOUD_UI.phase = 'idle';
+      CLOUD_UI.lastError = '';
+      setCloudMessage(kind === 'signup' ? 'Creating your account…' : 'Signing in…', '', true);
+      try {
+        if (kind === 'signup') {
+          const out = await cloudSignUp(email, password);
+          if (passEl) passEl.value = '';
+          if (out.needsConfirmation) {
+            CLOUD_UI.authBusy = false;
+            setCloudMessage('Account created. Check your email to confirm it, then sign in.', 'ok', true);
+            return;
+          }
+          CLOUD_UI.authBusy = false;
+          setCloudMessage('Account created and signed in. Syncing your cookbook…', 'ok', true);
+          await syncCloudNow({ reason: 'sign-up' });
+        } else {
+          await cloudSignIn(email, password);
+          if (passEl) passEl.value = '';
+          CLOUD_UI.authBusy = false;
+          setCloudMessage('Signed in. Syncing your cookbook…', 'ok', true);
+          await syncCloudNow({ reason: 'sign-in' });
+        }
+      } catch (err) {
+        CLOUD_UI.authBusy = false;
+        setCloudMessage((err && err.message) || 'Could not sign in. Try again.', 'error', true);
+      }
+    }
+
+    async function cloudHandleSignOut() {
+      if (CLOUD_UI.authBusy || CLOUD_UI.syncing) return;
+      CLOUD_UI.authBusy = true;
+      renderCloudUI();
+      const meta = readCloudMeta();
+      const wasDirty = meta.dirty === true;
+      try { await cloudSignOutRemote(); } catch (e) { saveCloudSession(null); }
+      CLOUD_UI.authBusy = false;
+      CLOUD_UI.phase = 'idle';
+      CLOUD_UI.lastError = '';
+      setCloudMessage(wasDirty
+        ? 'Signed out. Unsynced local changes stay on this device.'
+        : 'Signed out. Local mode is active and your data stays on this device.', 'ok', true);
+    }
+
+    async function cloudHandleDeleteAccount() {
+      const cfg = readCloudConfig();
+      const session = readCloudSession();
+      if (!cfg || !session || CLOUD_UI.authBusy || CLOUD_UI.syncing) return;
+      CLOUD_UI.authBusy = true;
+      setCloudMessage('Deleting your cloud account and synced data…', '', true);
+      try {
+        await cloudAuthedFetch(cfg, '/rest/v1/rpc/delete_my_account', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: {}
+        });
+        saveCloudSession(null);
+        const meta = readCloudMeta();
+        meta.base = null; meta.lastSyncedAt = 0; meta.dirty = false; meta.dirtyAt = 0; meta.lastConflictAt = 0;
+        writeCloudMeta(meta);
+        cloudStorageRemove(CLOUD_CONFLICT_KEY);
+        CLOUD_UI.authBusy = false;
+        CLOUD_UI.phase = 'idle';
+        CLOUD_UI.lastError = '';
+        setCloudMessage('Cloud account and synced data deleted. Data on this device was kept in local mode.', 'ok', true);
+      } catch (err) {
+        CLOUD_UI.authBusy = false;
+        setCloudMessage((err && err.message) || 'Could not delete the cloud account. Try again.', 'error', true);
+      }
+    }
+
+    // ---------- Backup import UI ----------
+    function bindBackupImport() {
+      const importBtn = document.getElementById('profileImportBtn');
+      const fileInput = document.getElementById('profileImportFile');
+      const preview = document.getElementById('profileImportPreview');
+      const titleEl = document.getElementById('importPreviewTitle');
+      const summaryEl = document.getElementById('importPreviewSummary');
+      const replaceRow = document.getElementById('importReplaceRow');
+      const replaceBox = document.getElementById('importReplace');
+      const confirmBtn = document.getElementById('importConfirmBtn');
+      const cancelBtn = document.getElementById('importCancelBtn');
+      if (!importBtn || !fileInput) return;
+
+      function resetImport(clearInput, keepMessage) {
+        CLOUD_UI.importPending = null;
+        if (preview) {
+          preview.hidden = true;
+          preview.removeAttribute('data-tone');
+          if (!keepMessage) preview.removeAttribute('data-keep');
+        }
+        if (replaceBox) replaceBox.checked = false;
+        if (replaceRow) replaceRow.hidden = false;
+        if (confirmBtn) {
+          confirmBtn.hidden = false;
+          confirmBtn.dataset.armed = '';
+          confirmBtn.textContent = 'Restore backup';
+        }
+        if (cancelBtn) cancelBtn.textContent = 'Cancel';
+        if (clearInput) { try { fileInput.value = ''; } catch (e) {} }
+      }
+      function showImportError(message) {
+        CLOUD_UI.importPending = null;
+        if (!preview) return;
+        preview.hidden = false;
+        preview.setAttribute('data-tone', 'error');
+        if (titleEl) titleEl.textContent = 'Could not read that backup';
+        if (summaryEl) summaryEl.textContent = message;
+        if (replaceRow) replaceRow.hidden = true;
+        if (confirmBtn) confirmBtn.hidden = true;
+        if (cancelBtn) cancelBtn.textContent = 'Close';
+      }
+      importBtn.addEventListener('click', function () {
+        resetImport(true);
+        try { fileInput.click(); } catch (e) {}
+      });
+      fileInput.addEventListener('change', function () {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (file.size > CLOUD_BACKUP_MAX_BYTES) {
+          showImportError('That file is larger than 2 MB — it does not look like a Ruvia backup.');
+          try { fileInput.value = ''; } catch (e) {}
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = function () { showImportError('The file could not be read. Try exporting it again.'); };
+        reader.onload = function () {
+          const parsed = parseBackupText(String(reader.result || ''));
+          if (!parsed.ok) { showImportError(parsed.error); return; }
+          CLOUD_UI.importPending = parsed;
+          if (!preview) return;
+          preview.hidden = false;
+          preview.removeAttribute('data-tone');
+          if (titleEl) titleEl.textContent = 'Backup preview';
+          if (summaryEl) {
+            summaryEl.textContent = '';
+            const strong = document.createElement('strong');
+            strong.textContent = parsed.summary;
+            summaryEl.appendChild(strong);
+            summaryEl.appendChild(document.createTextNode(
+              ' · profile “' + parsed.payload.profile.name + '”' + (parsed.exportedAt ? ' · exported ' + parsed.exportedAt : '')
+            ));
+          }
+          if (replaceRow) replaceRow.hidden = false;
+          if (replaceBox) replaceBox.checked = false;
+          if (confirmBtn) {
+            confirmBtn.hidden = false;
+            confirmBtn.dataset.armed = '';
+            confirmBtn.textContent = 'Restore backup';
+          }
+          if (cancelBtn) cancelBtn.textContent = 'Cancel';
+        };
+        reader.readAsText(file);
+      });
+      if (confirmBtn) confirmBtn.addEventListener('click', function () {
+        if (!CLOUD_UI.importPending) return;
+        armTwoStep(confirmBtn, 'Restore backup', function () {
+          const pending = CLOUD_UI.importPending;
+          if (!pending) return;
+          const replace = !!(replaceBox && replaceBox.checked);
+          applyBackupPayload(pending.payload, replace);
+          const summary = pending.summary;
+          CLOUD_UI.importPending = null;
+          if (preview) { preview.hidden = false; preview.removeAttribute('data-tone'); }
+          if (titleEl) titleEl.textContent = 'Backup restored';
+          if (summaryEl) summaryEl.textContent = (replace ? 'Replaced your data with: ' : 'Merged your backup: ') + summary + '.';
+          if (replaceRow) replaceRow.hidden = true;
+          if (confirmBtn) confirmBtn.hidden = true;
+          if (cancelBtn) cancelBtn.textContent = 'Close';
+          try { fileInput.value = ''; } catch (e) {}
+          showCookbookToast('Backup restored.');
+          setCloudMessage('Backup restored from file.', 'ok', true);
+        });
+      });
+      if (cancelBtn) cancelBtn.addEventListener('click', function () {
+        resetImport(true);
+        focusElement(importBtn, true);
+      });
+    }
+
+    function bindCloud() {
+      if (CLOUD_UI.initialized) return;
+      CLOUD_UI.initialized = true;
+      const saveCfg = document.getElementById('cloudConfigSaveBtn');
+      if (saveCfg) saveCfg.addEventListener('click', cloudHandleSaveConfig);
+      const cancelCfg = document.getElementById('cloudConfigCancelBtn');
+      if (cancelCfg) cancelCfg.addEventListener('click', function () {
+        CLOUD_UI.setupOpen = false;
+        const keyEl = document.getElementById('cloudAnonKey');
+        if (keyEl) keyEl.value = '';
+        renderCloudUI();
+        const editBtn = document.getElementById('cloudConfigEditBtn');
+        if (editBtn) focusElement(editBtn, true);
+      });
+      const editCfg = document.getElementById('cloudConfigEditBtn');
+      if (editCfg) editCfg.addEventListener('click', function () {
+        CLOUD_UI.message = '';
+        cloudShowSetup(true);
+      });
+      const signInBtn = document.getElementById('cloudSignInBtn');
+      if (signInBtn) signInBtn.addEventListener('click', function () { cloudHandleAuth('signin'); });
+      const signUpBtn = document.getElementById('cloudSignUpBtn');
+      if (signUpBtn) signUpBtn.addEventListener('click', function () { cloudHandleAuth('signup'); });
+      const passEl = document.getElementById('cloudPassword');
+      if (passEl) passEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cloudHandleAuth('signin'); }
+      });
+      const syncBtn = document.getElementById('cloudSyncNowBtn');
+      if (syncBtn) syncBtn.addEventListener('click', function () { syncCloudNow({ reason: 'manual' }); });
+      const signOutBtn = document.getElementById('cloudSignOutBtn');
+      if (signOutBtn) signOutBtn.addEventListener('click', function () { cloudHandleSignOut(); });
+      const delBtn = document.getElementById('cloudDeleteBtn');
+      if (delBtn) delBtn.addEventListener('click', function () {
+        armTwoStep(delBtn, 'Delete cloud account & synced data?', function () { cloudHandleDeleteAccount(); });
+      });
+
+      window.addEventListener('online', function () {
+        CLOUD_UI.phase = 'idle';
+        if (readCloudSession()) syncCloudNow({ reason: 'online', silent: true });
+        else renderCloudUI();
+      });
+      window.addEventListener('offline', function () {
+        setCloudMessage('You are offline. Local mode keeps working; cloud sync will resume when you reconnect.', 'error', true);
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && readCloudSession() && readCloudMeta().dirty && !CLOUD_UI.syncing) cloudScheduleAutoSync();
+      });
+      window.addEventListener('storage', function (e) {
+        if (!e || !e.key) return;
+        if (e.key === CLOUD_CONFIG_KEY || e.key === CLOUD_SESSION_KEY || e.key === CLOUD_META_KEY) renderCloudUI();
+      });
+      bindBackupImport();
+      renderCloudUI();
+      // Pull/sync quietly when the page opens while signed in.
+      if (readCloudSession() && readCloudConfig()) {
+        setTimeout(function () {
+          if (readCloudSession() && readCloudConfig() && typeof navigator !== 'undefined' && navigator.onLine !== false) {
+            syncCloudNow({ reason: 'startup', silent: true });
+          }
+        }, 350);
+      }
     }
 
     // Mobile nav + hero CTA focus
@@ -9278,6 +12546,7 @@ body.photo-lightbox-open{overflow:hidden}
       if (photoLightboxOpen) closePhotoLightbox(false);
 
       detailsOrigin = origin || 'generated';
+      if (typeof recordViewedRecipe === 'function') recordViewedRecipe(recipe, detailsOrigin);
       const activeEl = document.activeElement;
       let opener = returnEl || null;
       if (!opener && activeEl && activeEl !== document.body && activeEl !== document.documentElement) {
@@ -9286,7 +12555,7 @@ body.photo-lightbox-open{overflow:hidden}
       detailsReturnEl = opener;
       const backBtn = document.getElementById('detailsBack');
       if (backBtn) {
-        backBtn.textContent = detailsOrigin === 'explore'
+        backBtn.textContent = (detailsOrigin === 'explore' || detailsOrigin === 'viewed')
           ? '← Back to Explore'
           : (detailsOrigin === 'cookbook' || detailsOrigin === 'recent' ? '← Back to My Recipes' : '← Back to recipes');
       }
@@ -10556,6 +13825,7 @@ body.photo-lightbox-open{overflow:hidden}
       clearDetailTimers();
       document.getElementById('detailsView').classList.remove('open');
       document.body.classList.remove('viewing-details');
+      if (typeof refreshPersonalization === 'function') refreshPersonalization(true);
       if (/^#recipe=/i.test(String(location.hash || ''))) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
       }
@@ -10569,6 +13839,9 @@ body.photo-lightbox-open{overflow:hidden}
             if (origin === 'explore') {
               target = document.getElementById('exploreResults');
               if (!target) target = document.getElementById('discover');
+            } else if (origin === 'viewed') {
+              const viewedSection = document.getElementById('recentlyViewedSection');
+              target = (viewedSection && !viewedSection.hidden) ? viewedSection : document.getElementById('discover');
             } else if (origin === 'cookbook' || origin === 'recent') {
               target = document.getElementById('recent');
             } else {
@@ -10655,12 +13928,15 @@ body.photo-lightbox-open{overflow:hidden}
     initFilterButtons();
     syncGoalToggles();
     renderSelectedChips();
+    if (typeof initPersonalization === 'function') initPersonalization();
     initExplore();
     bindCookbookActions();
+    bindCookbookTabs();
     bindCookbookToolbar();
     bindCookbookCollections();
     bindCookbookCreate();
     bindProfile();
+    if (typeof bindCloud === 'function') bindCloud();
     switchCookbookTab('saved');
     renderCookbook();
     renderProfileStats();
