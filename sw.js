@@ -4,7 +4,7 @@
    - Never touches API calls or other origins.
 */
 
-const CACHE_NAME = "expenses-tracker-v1";
+const CACHE_NAME = "expenses-tracker-v2";
 
 function baseUrl() {
   try {

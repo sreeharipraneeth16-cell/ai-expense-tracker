@@ -1,8 +1,8 @@
 # Expenses Tracker
 
-**Expenses Tracker** is a dark, fintech-style expense tracker for India that reads bank SMS with **Claude** and turns them into clean, editable transactions. It also scans bills, takes dictation, and works without an API key for those two features.
+**Expenses Tracker** is a private, premium personal-finance app for India that reads bank SMS with **Claude** and turns them into clean, editable transactions. It also scans bills, takes dictation, tracks budgets, shows on-device insights and forecasts, and builds a monthly report — all of which work without an API key.
 
-Everything is one HTML file — no build step, no framework, no backend needed for normal use. Your transactions and API key stay in **your own browser**.
+It has a **light and a dark theme** (it follows your system setting unless you pick one), works on phones, tablets and desktops, and is still one HTML file — no build step, no framework, no backend needed for normal use. Your transactions and API key stay in **your own browser**.
 
 **Live website:** https://sreeharipraneeth16-cell.github.io/ai-expense-tracker/
 
@@ -10,14 +10,19 @@ Everything is one HTML file — no build step, no framework, no backend needed f
 
 ## Features
 
+- **Dashboard built from your real data.** Total balance, income, expenses, monthly savings and savings rate for the chosen period, plus a period-balance card, recent months table, spending card, recent transactions, category breakdown and an interactive **Income vs expenses** chart you can switch between **Daily, Weekly, Monthly and Yearly**. Every figure and chart is recalculated whenever a transaction changes.
+- **Period filter.** View one month or **All time**; the history table has search, type/category filters and sorting.
+- **Smart budgets.** Set one overall monthly limit and/or limits per category. Each budget shows actual vs limit, a progress bar, what is left and a status; alerts appear at **70%, 90% and 100%**, overspending is highlighted, and budgets can be edited, deleted or reset. A month picker shows performance for any month you have data for.
+- **AI insights, on your device.** Plain-language observations about your habits, flexible spending, unusual patterns, month-over-month changes, possible recurring payments and saving targets. Next-month spending is shown as an **estimate** with a range and is labelled as such.
+- **Auto monthly report.** A full report is generated on-device for any month: totals, budget performance, category and month comparison, insights and estimates. Download it as a text file, or optionally ask Claude for a short written summary — only aggregated totals are sent, never merchant names or individual transactions.
 - **Paste bank SMS → structured transactions.** Claude extracts the date, merchant, amount, debit/credit and category, and skips OTPs, ads and balance alerts.
 - **Review before saving.** After Categorize (or an on-device bill scan), every result shows on a review screen with date, merchant, amount, type and category — all editable, with checkboxes. Suspicious rows (missing date, odd amount, "Other" category, possible duplicate) are flagged **Needs review** and start unchecked when they look like a duplicate. Saving still goes through the normal add/edit logic.
 - **Dictate instead of typing.** Tap 🎤 **Dictate** in AI import, or 🎤 **Speak** next to the merchant field in Add transaction, and talk — your words appear in the box. Uses the browser's speech recognition; no API key.
 - **Scan a bill by photo.** Take a picture (or drop/paste an image) and the app fills in the shop, total, date and category — **no API key needed**. Add a key and Claude reads it instead for better accuracy. On-device reading is labelled **may be less accurate** and the result is always shown on the review screen first.
 - **Editable table.** Change any category from a dropdown, or edit/delete from Recent activity.
-- **Summary dashboard.** Total spent/received, spending donut, daily/monthly trend chart and category bars.
 - **Manual entry** for cash spends.
-- **Auto-saved** in `localStorage`, with **CSV export**.
+- **Auto-saved** in `localStorage`, with **CSV export**, JSON backup/restore, optional app lock and an installable PWA.
+- **Guided first run.** A four-step quick-start guide opens on an empty ledger (and lives under **Quick start guide** in the sidebar). Illustrated empty states, a notification centre and clear success/warning/error toasts are used throughout.
 - **Optional live SMS auto-import** (local server + Android forwarding app).
 
 Categories: Food, Groceries, Transport, Shopping, Bills & Recharge, Health, Entertainment, Education, Rent, Transfers, Other.
@@ -91,13 +96,18 @@ The **Merchant / description** field has its own **🎤 Speak** button, so a cas
 
 ## Backup, restore, lock and data safety
 
-- **Backup:** Downloads a JSON file with all transactions and learned category rules. The API key and app lock PIN are **never** included.
-- **Restore:** Pick a backup file → **Merge** (keep current data, skip duplicates) or **Replace everything** (after confirmation). Files are validated before use; unknown/invalid rows are skipped.
+- **Backup:** Downloads a JSON file with all transactions, learned category rules and budgets (overall + per-category limits). The API key, app lock PIN and budget alert history are **never** included.
+- **Restore:** Pick a backup file → **Merge** (keep current data, skip duplicates, fill budgets that are missing) or **Replace everything** (after confirmation). Files are validated before use; unknown/invalid rows are skipped. Older backups without budgets still restore fine.
 - **Reminder:** A gentle banner asks you to back up if the last backup is 14+ days old.
 - **Storage protection:** One button asks the browser for persistent storage (`navigator.storage.persist`). Clearing browser site data or using a private window still deletes everything — keep a JSON backup.
-- **Delete all:** Removes transactions, learned rules, API key, settings and app lock from this browser (with a two-step confirmation).
+- **Delete all:** Removes transactions, budgets, budget alert history, learned category rules, backup-reminder state, auto-import settings, the API key, the saved theme preference, the onboarding flag and app lock from this browser (with a two-step confirmation). Backup files you already downloaded are not touched.
 
-Optional **App lock**: PIN screen that encrypts stored data with **AES-GCM** using a key derived from the PIN with **PBKDF2-SHA-256**. The PIN is never stored. If you forget the PIN, you can restore a JSON backup (which turns the lock off and replaces the locked data).
+Optional **App lock**: PIN screen that encrypts stored data with **AES-GCM** using a key derived from the PIN with **PBKDF2-SHA-256**. The PIN is never stored. If you forget the PIN, you can restore a JSON backup (which turns the lock off and replaces the locked data). The period you were viewing is kept when you lock and unlock again in the same session.
+
+### Theme
+
+- **Light** and **dark** themes share the same layout and components. The app starts in your system's preferred scheme and remembers your choice the next time you open it.
+- Toggle it with the sun/moon button in the top bar (or the mobile top bar). The browser theme colour and the PWA manifest colours follow the design.
 
 ---
 
@@ -181,19 +191,23 @@ Headers sent to Anthropic: `x-api-key`, `anthropic-version: 2023-06-01`, `anthro
 
 ## Test checklist (what was tested)
 
-- Paste SMS → review screen → save (edit date/amount/category, uncheck rows, duplicates flagged).
-- On-device bill scan → review screen → save/cancel; billing result flagged suspicious when needed.
-- Manual add / edit / delete from table and Recent activity; category change remembered per merchant.
-- Backup download → parse → merge with duplicates skipped → restore; Replace flow with confirmation.
-- CSV export (BOM + quoting) still works.
-- Mobile layout (390 px) with no horizontal overflow; responsive review grid.
-- App lock: enable → encrypted payload in storage → unlock with right/wrong PIN.
-- Auto-import switch: OFF on load, opt-in modal required, status updates.
+Automated tests cover the app's JavaScript in jsdom and run the real UI in headless Chrome at 1440, 1024, 768, 390 and 360 px in light and dark themes:
+
+- Onboarding guide, theme toggle, period filter, dashboard totals, charts (daily/weekly/monthly/yearly, category donut and bars) updating after every change.
+- Manual add/edit/delete, form validation, search/filter/sort, inline category change and learned rules.
+- SMS paste → review screen → save (edit date/amount/category, uncheck rows, duplicates flagged) and AI categorisation request/response handling, including failures.
+- Bill upload (preview, type checks, remove photo), on-device OCR path, review screen.
+- Budgets: overall + category budgets, progress, alerts at 70/90/100%, overspend, edit/delete/reset, month picker and budget report.
+- Insights, next-month forecast and monthly report (on-device, download, aggregated payload for Claude, estimates labelled).
+- Backup download → restore (merge / replace, validation, budgets), CSV export (BOM + quoting), delete-all flow, privacy preview.
+- App lock: PIN validation, AES-GCM vault, lock/unlock, wrong PIN, reload, turn off, lock-screen restore.
+- Responsive layout at 360–1440 px: bottom navigation, drawer, modals, no horizontal overflow, focus handling and keyboard escape/enter.
+- Notifications, backup reminder, toasts, empty states, auto-import switch: OFF on load, opt-in modal required, status updates.
 
 ---
 
 ## Limitations and manual actions
 
-- Known limitations: CSP `unsafe-inline` (single-file app); on-device OCR is less accurate; app lock protects browser access but not full device control; no light theme (dark-only design was kept as-is).
+- Known limitations: CSP `unsafe-inline` (single-file app); on-device OCR is less accurate; app lock protects browser access but not full device control; insights, forecasts, ranges and saving targets are statistical estimates from your own history and can be wrong — the actual figures are always the ones calculated from your saved transactions; budgets are per calendar month and stored in this browser only; budget alerts fire once per level per month per budget (the alert history is not included in backups, so a restored backup may re-send an active alert).
 - Manual actions you may need to take: rotate any Anthropic key that was ever shared/exposed (none was found in the repo or history).
 - Auto-import requires the local Python server; the hosted site shows **Local only**.
